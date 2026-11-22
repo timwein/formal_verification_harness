@@ -1,0 +1,87 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0080",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Bellamy Foods Corporation",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2025-07-28",
+  "start_date": "2025-08-11",
+  "end_date": "2026-01-09",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 59600000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 25550000,
+          "target_date": "2025-09-04"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 8500000,
+          "target_date": "2025-10-24"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 25550000,
+          "target_date": "2025-12-12"
+        }
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2025-09-08",
+      "effective_date": "2025-09-12",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M2",
+              "amount": 11050000
+            },
+            {
+              "id": "M3",
+              "amount": 23000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2025-10-20",
+      "effective_date": "2025-10-20",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M2",
+              "target_date": "2025-11-14"
+            },
+            {
+              "id": "M3",
+              "target_date": "2026-01-02"
+            }
+          ]
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-02-03"
+        }
+      ]
+    }
+  ]
+}

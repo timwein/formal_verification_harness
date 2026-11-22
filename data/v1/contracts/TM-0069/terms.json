@@ -1,0 +1,40 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0069",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Bellamy Foods Corporation",
+  "project_name": "Reporting and Analytics Uplift",
+  "agreement_date": "2026-03-02",
+  "start_date": "2026-03-16",
+  "end_date": "2026-07-13",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 26500
+        },
+        {
+          "role": "Senior Consultant",
+          "rate": 23000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 15500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 10000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 60100000
+    }
+  ],
+  "change_orders": []
+}

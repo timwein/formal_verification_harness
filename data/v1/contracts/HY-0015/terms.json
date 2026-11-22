@@ -1,0 +1,72 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0015",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Wexford Hollow University",
+  "project_name": "Subscription Billing Launch and Run Support",
+  "agreement_date": "2025-07-08",
+  "start_date": "2025-07-21",
+  "end_date": "2026-05-12",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 6500000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 1750000,
+          "target_date": "2025-08-25"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 2900000,
+          "target_date": "2025-10-13"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 1200000,
+          "target_date": "2025-11-24"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 650000
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 24500
+        },
+        {
+          "role": "Developer",
+          "rate": 18500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 35900000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2025-12-08"
+    }
+  ],
+  "change_orders": []
+}

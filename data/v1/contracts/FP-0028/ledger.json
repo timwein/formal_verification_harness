@@ -1,0 +1,111 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2025-10-09",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 9400000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2025-10-17",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Miscellaneous Adjustment",
+          "component": "descope_wip",
+          "amount": 2800000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2025-12-08",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 11250000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-03-30",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 11260000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-03-30",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Miscellaneous Adjustment",
+          "component": "holdback_release",
+          "amount": 7290000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2025-10",
+      "amount": 9400000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2025-10",
+      "amount": 2800000,
+      "source": {
+        "type": "descope_wip",
+        "change_order": "CO-1"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2025-12",
+      "amount": 11250000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-03",
+      "amount": 11260000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-03",
+      "amount": 7290000,
+      "source": {
+        "type": "holdback"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0008",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Release Management Support",
+  "agreement_date": "2025-09-22",
+  "start_date": "2025-10-01",
+  "end_date": "2026-12-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 440000,
+      "included_hours_q": 120,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 60
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 17500
+    }
+  ],
+  "change_orders": []
+}

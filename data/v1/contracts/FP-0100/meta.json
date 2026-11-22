@@ -1,0 +1,18 @@
+{
+  "contract_id": "FP-0100",
+  "seed": 20261121,
+  "index": 100,
+  "shape": "fixed_price",
+  "features": [
+    "co_rebaseline_amounts",
+    "cost_timecards",
+    "holdback"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0005",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Wexford Hollow University",
+  "project_name": "Order Management Implementation and Stabilization",
+  "agreement_date": "2026-03-16",
+  "start_date": "2026-04-06",
+  "end_date": "2026-11-26",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 27000000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 8300000,
+          "target_date": "2026-05-04"
+        },
+        {
+          "id": "M2",
+          "name": "Configuration Complete",
+          "amount": 6250000,
+          "target_date": "2026-06-29"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 12450000,
+          "target_date": "2026-08-21"
+        }
+      ]
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 27000
+        },
+        {
+          "role": "Senior Consultant",
+          "rate": 22500
+        },
+        {
+          "role": "Developer",
+          "rate": 19500
+        },
+        {
+          "role": "Consultant",
+          "rate": 18000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 11500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 39800000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-08-31"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-07-13",
+      "effective_date": "2026-07-13",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M4",
+            "name": "Single Sign-On Enablement",
+            "amount": 5400000,
+            "target_date": "2026-09-28"
+          },
+          "fee_increase": 5400000,
+          "holdback_increase": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0112",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2025-08-26",
+  "start_date": "2025-09-08",
+  "end_date": "2026-03-05",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 28500
+        },
+        {
+          "role": "Senior Consultant",
+          "rate": 25000
+        },
+        {
+          "role": "Consultant",
+          "rate": 20000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 53800000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "reasonable_overrun"
+    },
+    {
+      "type": "monthly_minimum",
+      "amount": 8200000
+    }
+  ],
+  "change_orders": []
+}

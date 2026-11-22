@@ -1,0 +1,22 @@
+{
+  "schema": "history/1",
+  "approvals": [
+    {
+      "milestone": "M1",
+      "actual_date": "2025-09-08"
+    },
+    {
+      "milestone": "M2",
+      "actual_date": "2025-11-18"
+    },
+    {
+      "milestone": "M3",
+      "actual_date": "2026-01-21"
+    }
+  ],
+  "claims": [],
+  "determinations": [],
+  "assignments": [],
+  "timecards": [],
+  "contract_id": "FP-0080"
+}

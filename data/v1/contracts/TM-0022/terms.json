@@ -1,0 +1,41 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0022",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Coppermine Logistics, Inc.",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2026-06-03",
+  "start_date": "2026-06-29",
+  "end_date": "2026-12-28",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 25000
+        },
+        {
+          "role": "Consultant",
+          "rate": 17500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 15500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 30400000
+    },
+    {
+      "type": "volume_discount",
+      "threshold_hours_q": 3720,
+      "discount_bp": 500
+    }
+  ],
+  "change_orders": []
+}

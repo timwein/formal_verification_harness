@@ -1,0 +1,17 @@
+{
+  "contract_id": "TM-0073",
+  "seed": 20261121,
+  "index": 73,
+  "shape": "time_and_materials",
+  "features": [
+    "co_cap_change",
+    "monthly_minimum"
+  ],
+  "difficulty": "multi_amendment",
+  "planned_difficulty": "multi_amendment",
+  "n_change_orders": 3,
+  "library_status": "held_out_variation",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

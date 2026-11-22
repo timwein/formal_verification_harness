@@ -1,0 +1,84 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0066",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Orchard Valley Health System",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2025-12-19",
+  "start_date": "2026-01-12",
+  "end_date": "2026-07-10",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 28500
+        },
+        {
+          "role": "Senior Consultant",
+          "rate": 24000
+        },
+        {
+          "role": "Developer",
+          "rate": 17000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 14000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 11500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 75100000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-03-06",
+      "effective_date": "2026-03-15",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 25500
+        },
+        {
+          "op": "set_rate",
+          "role": "Developer",
+          "rate": 19000
+        },
+        {
+          "op": "set_rate",
+          "role": "QA Analyst",
+          "rate": 15000
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-05-07",
+      "effective_date": "2026-05-16",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Developer",
+          "rate": 21000
+        },
+        {
+          "op": "set_rate",
+          "role": "QA Analyst",
+          "rate": 15500
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1086 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-05-11",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 8300000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-08-25",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 12450000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-09-01",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 6250000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-09-30",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Timecard",
+          "timecard": "TC-0001",
+          "work_from": "2026-09-03",
+          "work_to": "2026-09-04",
+          "hours_q": 30,
+          "rate": 18000,
+          "amount": 135000
+        },
+        {
+          "id": "BEI-0005",
+          "category": "Timecard",
+          "timecard": "TC-0003",
+          "work_from": "2026-09-03",
+          "work_to": "2026-09-04",
+          "hours_q": 66,
+          "rate": 11500,
+          "amount": 189750
+        },
+        {
+          "id": "BEI-0006",
+          "category": "Timecard",
+          "timecard": "TC-0002",
+          "work_from": "2026-09-04",
+          "work_to": "2026-09-04",
+          "hours_q": 16,
+          "rate": 18000,
+          "amount": 72000
+        },
+        {
+          "id": "BEI-0007",
+          "category": "Timecard",
+          "timecard": "TC-0005",
+          "work_from": "2026-09-07",
+          "work_to": "2026-09-11",
+          "hours_q": 82,
+          "rate": 18000,
+          "amount": 369000
+        },
+        {
+          "id": "BEI-0008",
+          "category": "Timecard",
+          "timecard": "TC-0006",
+          "work_from": "2026-09-07",
+          "work_to": "2026-09-11",
+          "hours_q": 78,
+          "rate": 18000,
+          "amount": 351000
+        },
+        {
+          "id": "BEI-0009",
+          "category": "Timecard",
+          "timecard": "TC-0007",
+          "work_from": "2026-09-07",
+          "work_to": "2026-09-11",
+          "hours_q": 164,
+          "rate": 19500,
+          "amount": 799500
+        },
+        {
+          "id": "BEI-0010",
+          "category": "Timecard",
+          "timecard": "TC-0008",
+          "work_from": "2026-09-07",
+          "work_to": "2026-09-08",
+          "hours_q": 64,
+          "rate": 11500,
+          "amount": 184000
+        },
+        {
+          "id": "BEI-0011",
+          "category": "Timecard",
+          "timecard": "TC-0008",
+          "work_from": "2026-09-10",
+          "work_to": "2026-09-11",
+          "hours_q": 64,
+          "rate": 11500,
+          "amount": 184000
+        },
+        {
+          "id": "BEI-0012",
+          "category": "Timecard",
+          "timecard": "TC-0009",
+          "work_from": "2026-09-11",
+          "work_to": "2026-09-11",
+          "hours_q": 24,
+          "rate": 11500,
+          "amount": 69000
+        },
+        {
+          "id": "BEI-0013",
+          "category": "Timecard",
+          "timecard": "TC-0010",
+          "work_from": "2026-09-14",
+          "work_to": "2026-09-18",
+          "hours_q": 166,
+          "rate": 27000,
+          "amount": 1120500
+        },
+        {
+          "id": "BEI-0014",
+          "category": "Timecard",
+          "timecard": "TC-0011",
+          "work_from": "2026-09-14",
+          "work_to": "2026-09-15",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0015",
+          "category": "Timecard",
+          "timecard": "TC-0012",
+          "work_from": "2026-09-14",
+          "work_to": "2026-09-15",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0016",
+          "category": "Timecard",
+          "timecard": "TC-0014",
+          "work_from": "2026-09-14",
+          "work_to": "2026-09-18",
+          "hours_q": 160,
+          "rate": 19500,
+          "amount": 780000
+        },
+        {
+          "id": "BEI-0017",
+          "category": "Timecard",
+          "timecard": "TC-0016",
+          "work_from": "2026-09-14",
+          "work_to": "2026-09-18",
+          "hours_q": 122,
+          "rate": 11500,
+          "amount": 350750
+        },
+        {
+          "id": "BEI-0018",
+          "category": "Timecard",
+          "timecard": "TC-0011",
+          "work_from": "2026-09-17",
+          "work_to": "2026-09-18",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0019",
+          "category": "Timecard",
+          "timecard": "TC-0012",
+          "work_from": "2026-09-17",
+          "work_to": "2026-09-18",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0020",
+          "category": "Timecard",
+          "timecard": "TC-0013",
+          "work_from": "2026-09-18",
+          "work_to": "2026-09-18",
+          "hours_q": 16,
+          "rate": 19500,
+          "amount": 78000
+        },
+        {
+          "id": "BEI-0021",
+          "category": "Timecard",
+          "timecard": "TC-0018",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-25",
+          "hours_q": 122,
+          "rate": 22500,
+          "amount": 686250
+        },
+        {
+          "id": "BEI-0022",
+          "category": "Timecard",
+          "timecard": "TC-0020",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-21",
+          "hours_q": 16,
+          "rate": 18000,
+          "amount": 72000
+        },
+        {
+          "id": "BEI-0023",
+          "category": "Timecard",
+          "timecard": "TC-0021",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-25",
+          "hours_q": 78,
+          "rate": 19500,
+          "amount": 380250
+        },
+        {
+          "id": "BEI-0024",
+          "category": "Timecard",
+          "timecard": "TC-0022",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-25",
+          "hours_q": 148,
+          "rate": 19500,
+          "amount": 721500
+        },
+        {
+          "id": "BEI-0025",
+          "category": "Timecard",
+          "timecard": "TC-0023",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-25",
+          "hours_q": 160,
+          "rate": 11500,
+          "amount": 460000
+        },
+        {
+          "id": "BEI-0026",
+          "category": "Timecard",
+          "timecard": "TC-0024",
+          "work_from": "2026-09-21",
+          "work_to": "2026-09-25",
+          "hours_q": 118,
+          "rate": 11500,
+          "amount": 339250
+        },
+        {
+          "id": "BEI-0027",
+          "category": "Timecard",
+          "timecard": "TC-0020",
+          "work_from": "2026-09-23",
+          "work_to": "2026-09-25",
+          "hours_q": 50,
+          "rate": 18000,
+          "amount": 225000
+        },
+        {
+          "id": "BEI-0028",
+          "category": "Timecard",
+          "timecard": "TC-0025",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 98,
+          "rate": 27000,
+          "amount": 661500
+        },
+        {
+          "id": "BEI-0029",
+          "category": "Timecard",
+          "timecard": "TC-0026",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 72,
+          "rate": 22500,
+          "amount": 405000
+        },
+        {
+          "id": "BEI-0030",
+          "category": "Timecard",
+          "timecard": "TC-0027",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 48,
+          "rate": 18000,
+          "amount": 216000
+        },
+        {
+          "id": "BEI-0031",
+          "category": "Timecard",
+          "timecard": "TC-0028",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 40,
+          "rate": 18000,
+          "amount": 180000
+        },
+        {
+          "id": "BEI-0032",
+          "category": "Timecard",
+          "timecard": "TC-0029",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 56,
+          "rate": 19500,
+          "amount": 273000
+        },
+        {
+          "id": "BEI-0033",
+          "category": "Timecard",
+          "timecard": "TC-0030",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 96,
+          "rate": 19500,
+          "amount": 468000
+        },
+        {
+          "id": "BEI-0034",
+          "category": "Timecard",
+          "timecard": "TC-0031",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 96,
+          "rate": 11500,
+          "amount": 276000
+        },
+        {
+          "id": "BEI-0035",
+          "category": "Timecard",
+          "timecard": "TC-0032",
+          "work_from": "2026-09-28",
+          "work_to": "2026-09-30",
+          "hours_q": 76,
+          "rate": 11500,
+          "amount": 218500
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-10-31",
+      "items": [
+        {
+          "id": "BEI-0036",
+          "category": "Timecard",
+          "timecard": "TC-0025",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 64,
+          "rate": 27000,
+          "amount": 432000
+        },
+        {
+          "id": "BEI-0037",
+          "category": "Timecard",
+          "timecard": "TC-0026",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 48,
+          "rate": 22500,
+          "amount": 270000
+        },
+        {
+          "id": "BEI-0038",
+          "category": "Timecard",
+          "timecard": "TC-0027",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0039",
+          "category": "Timecard",
+          "timecard": "TC-0028",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0040",
+          "category": "Timecard",
+          "timecard": "TC-0029",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 34,
+          "rate": 19500,
+          "amount": 165750
+        },
+        {
+          "id": "BEI-0041",
+          "category": "Timecard",
+          "timecard": "TC-0030",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 64,
+          "rate": 19500,
+          "amount": 312000
+        },
+        {
+          "id": "BEI-0042",
+          "category": "Timecard",
+          "timecard": "TC-0031",
+          "work_from": "2026-10-01",
+          "work_to": "2026-10-02",
+          "hours_q": 64,
+          "rate": 11500,
+          "amount": 184000
+        },
+        {
+          "id": "BEI-0043",
+          "category": "Timecard",
+          "timecard": "TC-0032",
+          "work_from": "2026-10-02",
+          "work_to": "2026-10-02",
+          "hours_q": 24,
+          "rate": 11500,
+          "amount": 69000
+        },
+        {
+          "id": "BEI-0044",
+          "category": "Timecard",
+          "timecard": "TC-0033",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 158,
+          "rate": 27000,
+          "amount": 1066500
+        },
+        {
+          "id": "BEI-0045",
+          "category": "Timecard",
+          "timecard": "TC-0034",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 120,
+          "rate": 22500,
+          "amount": 675000
+        },
+        {
+          "id": "BEI-0046",
+          "category": "Timecard",
+          "timecard": "TC-0035",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 80,
+          "rate": 18000,
+          "amount": 360000
+        },
+        {
+          "id": "BEI-0047",
+          "category": "Timecard",
+          "timecard": "TC-0037",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 68,
+          "rate": 19500,
+          "amount": 331500
+        },
+        {
+          "id": "BEI-0048",
+          "category": "Timecard",
+          "timecard": "TC-0038",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 166,
+          "rate": 19500,
+          "amount": 809250
+        },
+        {
+          "id": "BEI-0049",
+          "category": "Timecard",
+          "timecard": "TC-0039",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 160,
+          "rate": 11500,
+          "amount": 460000
+        },
+        {
+          "id": "BEI-0050",
+          "category": "Timecard",
+          "timecard": "TC-0040",
+          "work_from": "2026-10-05",
+          "work_to": "2026-10-09",
+          "hours_q": 120,
+          "rate": 11500,
+          "amount": 345000
+        },
+        {
+          "id": "BEI-0051",
+          "category": "Timecard",
+          "timecard": "TC-0041",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-16",
+          "hours_q": 158,
+          "rate": 27000,
+          "amount": 1066500
+        },
+        {
+          "id": "BEI-0052",
+          "category": "Timecard",
+          "timecard": "TC-0042",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-16",
+          "hours_q": 120,
+          "rate": 22500,
+          "amount": 675000
+        },
+        {
+          "id": "BEI-0053",
+          "category": "Timecard",
+          "timecard": "TC-0043",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-14",
+          "hours_q": 60,
+          "rate": 18000,
+          "amount": 270000
+        },
+        {
+          "id": "BEI-0054",
+          "category": "Timecard",
+          "timecard": "TC-0045",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-16",
+          "hours_q": 80,
+          "rate": 19500,
+          "amount": 390000
+        },
+        {
+          "id": "BEI-0055",
+          "category": "Timecard",
+          "timecard": "TC-0046",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-16",
+          "hours_q": 154,
+          "rate": 19500,
+          "amount": 750750
+        },
+        {
+          "id": "BEI-0056",
+          "category": "Timecard",
+          "timecard": "TC-0048",
+          "work_from": "2026-10-12",
+          "work_to": "2026-10-16",
+          "hours_q": 122,
+          "rate": 11500,
+          "amount": 350750
+        },
+        {
+          "id": "BEI-0057",
+          "category": "Timecard",
+          "timecard": "TC-0043",
+          "work_from": "2026-10-16",
+          "work_to": "2026-10-16",
+          "hours_q": 16,
+          "rate": 18000,
+          "amount": 72000
+        },
+        {
+          "id": "BEI-0058",
+          "category": "Timecard",
+          "timecard": "TC-0050",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 120,
+          "rate": 22500,
+          "amount": 675000
+        },
+        {
+          "id": "BEI-0059",
+          "category": "Timecard",
+          "timecard": "TC-0051",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 80,
+          "rate": 18000,
+          "amount": 360000
+        },
+        {
+          "id": "BEI-0060",
+          "category": "Timecard",
+          "timecard": "TC-0052",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-21",
+          "hours_q": 50,
+          "rate": 18000,
+          "amount": 225000
+        },
+        {
+          "id": "BEI-0061",
+          "category": "Timecard",
+          "timecard": "TC-0053",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 86,
+          "rate": 19500,
+          "amount": 419250
+        },
+        {
+          "id": "BEI-0062",
+          "category": "Timecard",
+          "timecard": "TC-0054",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 156,
+          "rate": 19500,
+          "amount": 760500
+        },
+        {
+          "id": "BEI-0063",
+          "category": "Timecard",
+          "timecard": "TC-0055",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 168,
+          "rate": 11500,
+          "amount": 483000
+        },
+        {
+          "id": "BEI-0064",
+          "category": "Timecard",
+          "timecard": "TC-0056",
+          "work_from": "2026-10-19",
+          "work_to": "2026-10-23",
+          "hours_q": 122,
+          "rate": 11500,
+          "amount": 350750
+        },
+        {
+          "id": "BEI-0065",
+          "category": "Timecard",
+          "timecard": "TC-0052",
+          "work_from": "2026-10-23",
+          "work_to": "2026-10-23",
+          "hours_q": 16,
+          "rate": 18000,
+          "amount": 72000
+        },
+        {
+          "id": "BEI-0066",
+          "category": "Timecard",
+          "timecard": "TC-0057",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 166,
+          "rate": 27000,
+          "amount": 1120500
+        },
+        {
+          "id": "BEI-0067",
+          "category": "Timecard",
+          "timecard": "TC-0058",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 128,
+          "rate": 22500,
+          "amount": 720000
+        },
+        {
+          "id": "BEI-0068",
+          "category": "Timecard",
+          "timecard": "TC-0060",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 80,
+          "rate": 18000,
+          "amount": 360000
+        },
+        {
+          "id": "BEI-0069",
+          "category": "Timecard",
+          "timecard": "TC-0061",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 70,
+          "rate": 19500,
+          "amount": 341250
+        },
+        {
+          "id": "BEI-0070",
+          "category": "Timecard",
+          "timecard": "TC-0062",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 152,
+          "rate": 19500,
+          "amount": 741000
+        },
+        {
+          "id": "BEI-0071",
+          "category": "Timecard",
+          "timecard": "TC-0064",
+          "work_from": "2026-10-26",
+          "work_to": "2026-10-30",
+          "hours_q": 116,
+          "rate": 11500,
+          "amount": 333500
+        },
+        {
+          "id": "BEI-0072",
+          "category": "Timecard",
+          "timecard": "TC-0059",
+          "work_from": "2026-10-27",
+          "work_to": "2026-10-30",
+          "hours_q": 56,
+          "rate": 18000,
+          "amount": 252000
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-11-02",
+      "items": [
+        {
+          "id": "BEI-0073",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 5400000
+        }
+      ]
+    },
+    {
+      "id": "BE-0007",
+      "date": "2026-11-30",
+      "items": [
+        {
+          "id": "BEI-0074",
+          "category": "Timecard",
+          "timecard": "TC-0065",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 156,
+          "rate": 27000,
+          "amount": 1053000
+        },
+        {
+          "id": "BEI-0075",
+          "category": "Timecard",
+          "timecard": "TC-0066",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-05",
+          "hours_q": 86,
+          "rate": 22500,
+          "amount": 483750
+        },
+        {
+          "id": "BEI-0076",
+          "category": "Timecard",
+          "timecard": "TC-0067",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 70,
+          "rate": 18000,
+          "amount": 315000
+        },
+        {
+          "id": "BEI-0077",
+          "category": "Timecard",
+          "timecard": "TC-0068",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 88,
+          "rate": 18000,
+          "amount": 396000
+        },
+        {
+          "id": "BEI-0078",
+          "category": "Timecard",
+          "timecard": "TC-0069",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 78,
+          "rate": 19500,
+          "amount": 380250
+        },
+        {
+          "id": "BEI-0079",
+          "category": "Timecard",
+          "timecard": "TC-0070",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 162,
+          "rate": 19500,
+          "amount": 789750
+        },
+        {
+          "id": "BEI-0080",
+          "category": "Timecard",
+          "timecard": "TC-0071",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 160,
+          "rate": 11500,
+          "amount": 460000
+        },
+        {
+          "id": "BEI-0081",
+          "category": "Timecard",
+          "timecard": "TC-0072",
+          "work_from": "2026-11-02",
+          "work_to": "2026-11-06",
+          "hours_q": 128,
+          "rate": 11500,
+          "amount": 368000
+        },
+        {
+          "id": "BEI-0082",
+          "category": "Timecard",
+          "timecard": "TC-0073",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 168,
+          "rate": 27000,
+          "amount": 1134000
+        },
+        {
+          "id": "BEI-0083",
+          "category": "Timecard",
+          "timecard": "TC-0074",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-12",
+          "hours_q": 100,
+          "rate": 22500,
+          "amount": 562500
+        },
+        {
+          "id": "BEI-0084",
+          "category": "Timecard",
+          "timecard": "TC-0075",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 76,
+          "rate": 18000,
+          "amount": 342000
+        },
+        {
+          "id": "BEI-0085",
+          "category": "Timecard",
+          "timecard": "TC-0076",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 78,
+          "rate": 18000,
+          "amount": 351000
+        },
+        {
+          "id": "BEI-0086",
+          "category": "Timecard",
+          "timecard": "TC-0077",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-09",
+          "hours_q": 16,
+          "rate": 19500,
+          "amount": 78000
+        },
+        {
+          "id": "BEI-0087",
+          "category": "Timecard",
+          "timecard": "TC-0078",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 158,
+          "rate": 19500,
+          "amount": 770250
+        },
+        {
+          "id": "BEI-0088",
+          "category": "Timecard",
+          "timecard": "TC-0079",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 162,
+          "rate": 11500,
+          "amount": 465750
+        },
+        {
+          "id": "BEI-0089",
+          "category": "Timecard",
+          "timecard": "TC-0080",
+          "work_from": "2026-11-09",
+          "work_to": "2026-11-13",
+          "hours_q": 124,
+          "rate": 11500,
+          "amount": 356500
+        },
+        {
+          "id": "BEI-0090",
+          "category": "Timecard",
+          "timecard": "TC-0082",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-20",
+          "hours_q": 124,
+          "rate": 22500,
+          "amount": 697500
+        },
+        {
+          "id": "BEI-0091",
+          "category": "Timecard",
+          "timecard": "TC-0083",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-17",
+          "hours_q": 32,
+          "rate": 18000,
+          "amount": 144000
+        },
+        {
+          "id": "BEI-0092",
+          "category": "Timecard",
+          "timecard": "TC-0084",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-16",
+          "hours_q": 16,
+          "rate": 18000,
+          "amount": 72000
+        },
+        {
+          "id": "BEI-0093",
+          "category": "Timecard",
+          "timecard": "TC-0085",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-20",
+          "hours_q": 160,
+          "rate": 19500,
+          "amount": 780000
+        },
+        {
+          "id": "BEI-0094",
+          "category": "Timecard",
+          "timecard": "TC-0086",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-20",
+          "hours_q": 160,
+          "rate": 11500,
+          "amount": 460000
+        },
+        {
+          "id": "BEI-0095",
+          "category": "Timecard",
+          "timecard": "TC-0087",
+          "work_from": "2026-11-16",
+          "work_to": "2026-11-20",
+          "hours_q": 120,
+          "rate": 11500,
+          "amount": 345000
+        },
+        {
+          "id": "BEI-0096",
+          "category": "Timecard",
+          "timecard": "TC-0088",
+          "work_from": "2026-11-23",
+          "work_to": "2026-11-24",
+          "hours_q": 66,
+          "rate": 27000,
+          "amount": 445500
+        },
+        {
+          "id": "BEI-0097",
+          "category": "Timecard",
+          "timecard": "TC-0089",
+          "work_from": "2026-11-23",
+          "work_to": "2026-11-23",
+          "hours_q": 24,
+          "rate": 22500,
+          "amount": 135000
+        },
+        {
+          "id": "BEI-0098",
+          "category": "Timecard",
+          "timecard": "TC-0090",
+          "work_from": "2026-11-23",
+          "work_to": "2026-11-25",
+          "hours_q": 104,
+          "rate": 11500,
+          "amount": 299000
+        },
+        {
+          "id": "BEI-0099",
+          "category": "Timecard",
+          "timecard": "TC-0091",
+          "work_from": "2026-11-23",
+          "work_to": "2026-11-24",
+          "hours_q": 48,
+          "rate": 11500,
+          "amount": 138000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-05",
+      "amount": 8300000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-08",
+      "amount": 12450000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-09",
+      "amount": 6250000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-09",
+      "amount": 10840750,
+      "source": {
+        "type": "timecard",
+        "billing_event": "BE-0004"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-10",
+      "amount": 16556750,
+      "source": {
+        "type": "timecard",
+        "billing_event": "BE-0005"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-11",
+      "amount": 5400000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0007",
+      "period": "2026-11",
+      "amount": 11821750,
+      "source": {
+        "type": "timecard",
+        "billing_event": "BE-0007"
+      }
+    }
+  ]
+}

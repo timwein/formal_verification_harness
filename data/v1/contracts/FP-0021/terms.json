@@ -1,0 +1,59 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0021",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2025-12-19",
+  "start_date": "2025-12-29",
+  "end_date": "2026-06-19",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 71400000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 11400000,
+          "target_date": "2026-01-23"
+        },
+        {
+          "id": "M2",
+          "name": "Configuration Complete",
+          "amount": 11400000,
+          "target_date": "2026-02-23"
+        },
+        {
+          "id": "M3",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 15150000,
+          "target_date": "2026-03-25"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 11400000,
+          "target_date": "2026-04-27"
+        },
+        {
+          "id": "M5",
+          "name": "Production Go-Live",
+          "amount": 11340000,
+          "target_date": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 10710000
+    }
+  ],
+  "change_orders": []
+}

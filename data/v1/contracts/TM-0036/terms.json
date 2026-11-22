@@ -1,0 +1,41 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0036",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Legacy Data Remediation",
+  "agreement_date": "2025-09-02",
+  "start_date": "2025-09-22",
+  "end_date": "2026-03-17",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Developer",
+          "rate": 18000
+        },
+        {
+          "role": "Consultant",
+          "rate": 16500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 13000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 34900000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "reasonable_overrun"
+    }
+  ],
+  "change_orders": []
+}

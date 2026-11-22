@@ -1,0 +1,66 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0028",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Castellan Digital, Inc.",
+  "client": "Coppermine Logistics, Inc.",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2025-07-18",
+  "start_date": "2025-08-04",
+  "end_date": "2026-02-10",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 48600000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 9400000,
+          "target_date": "2025-09-08"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 9400000,
+          "target_date": "2025-10-28"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 11250000,
+          "target_date": "2025-12-08"
+        },
+        {
+          "id": "M4",
+          "name": "Hypercare Complete",
+          "amount": 11260000,
+          "target_date": "2026-01-19"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 7290000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2025-10-13",
+      "effective_date": "2025-10-17",
+      "ops": [
+        {
+          "op": "remove_milestone",
+          "id": "M2",
+          "wip_fee": 2800000
+        }
+      ]
+    }
+  ]
+}

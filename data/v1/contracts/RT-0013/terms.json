@@ -1,0 +1,48 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0013",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Quorum Peak Technologies, Inc.",
+  "client": "City of Easton Falls",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2026-01-30",
+  "start_date": "2026-02-01",
+  "end_date": "2028-01-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 560000,
+      "included_hours_q": 160,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 80
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 16000
+    },
+    {
+      "type": "annual_escalator",
+      "percent_bp": 500
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2027-01-18",
+      "effective_date": "2027-02-01",
+      "ops": [
+        {
+          "op": "set_retainer",
+          "monthly_fee": 580000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-07-10",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 3150000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-08-14",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 3750000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-09-09",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 3750000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-09-16",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Miscellaneous Adjustment",
+          "component": "descope_wip",
+          "amount": 1500000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-11-10",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 3150000
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-11-10",
+      "items": [
+        {
+          "id": "BEI-0006",
+          "category": "Miscellaneous Adjustment",
+          "component": "holdback_release",
+          "amount": 3105000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-07",
+      "amount": 3150000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-08",
+      "amount": 3750000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-09",
+      "amount": 3750000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-09",
+      "amount": 1500000,
+      "source": {
+        "type": "descope_wip",
+        "change_order": "CO-1"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-11",
+      "amount": 3150000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-11",
+      "amount": 3105000,
+      "source": {
+        "type": "holdback"
+      }
+    }
+  ]
+}

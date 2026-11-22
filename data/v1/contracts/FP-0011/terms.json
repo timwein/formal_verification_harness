@@ -1,0 +1,64 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0011",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2026-06-19",
+  "start_date": "2026-07-06",
+  "end_date": "2027-03-12",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 19400000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 3700000,
+          "target_date": "2026-08-21"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 5550000,
+          "target_date": "2026-09-11"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 2750000,
+          "target_date": "2026-11-03"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 1850000,
+          "target_date": "2026-11-30"
+        },
+        {
+          "id": "M5",
+          "name": "Production Go-Live",
+          "amount": 1850000,
+          "target_date": "2027-01-05"
+        },
+        {
+          "id": "M6",
+          "name": "Hypercare Complete",
+          "amount": 3700000,
+          "target_date": "2027-02-05"
+        }
+      ]
+    },
+    {
+      "type": "upfront_deposit",
+      "amount": 4800000
+    }
+  ],
+  "change_orders": []
+}

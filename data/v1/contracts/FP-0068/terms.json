@@ -1,0 +1,99 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0068",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "Customer Portal Redesign",
+  "agreement_date": "2026-02-23",
+  "start_date": "2026-03-09",
+  "end_date": "2027-01-07",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 60100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 8600000,
+          "target_date": "2026-04-27"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 8600000,
+          "target_date": "2026-06-22"
+        },
+        {
+          "id": "M3",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 8600000,
+          "target_date": "2026-08-13"
+        },
+        {
+          "id": "M4",
+          "name": "System Integration Testing Complete",
+          "amount": 8600000,
+          "target_date": "2026-10-02"
+        },
+        {
+          "id": "M5",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 11450000,
+          "target_date": "2026-10-26"
+        },
+        {
+          "id": "M6",
+          "name": "Production Go-Live",
+          "amount": 14250000,
+          "target_date": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-05-15",
+      "effective_date": "2026-05-18",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M7",
+            "name": "Second Business Unit Rollout",
+            "amount": 6700000,
+            "target_date": "2026-07-20"
+          },
+          "fee_increase": 6700000,
+          "holdback_increase": 0
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-05-29",
+      "effective_date": "2026-05-29",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M5",
+              "target_date": "2026-11-16"
+            },
+            {
+              "id": "M6",
+              "target_date": "2026-12-28"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

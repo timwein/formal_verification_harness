@@ -1,0 +1,36 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0067",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Coppermine Logistics, Inc.",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2026-05-05",
+  "start_date": "2026-06-01",
+  "end_date": "2028-05-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 2760000,
+      "included_hours_q": 480,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 120
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 28500
+    },
+    {
+      "type": "annual_escalator",
+      "percent_bp": 500
+    }
+  ],
+  "change_orders": []
+}

@@ -1,0 +1,253 @@
+{
+  "level": "exact",
+  "n": 348,
+  "table": [
+    {
+      "error_class": "cap_breach",
+      "n": 13,
+      "blocked": 12,
+      "routed_to_human": 1,
+      "passed": 0,
+      "outcomes": {
+        "UNKNOWN:judgment": 1,
+        "FAIL:violation": 12
+      },
+      "invariants_fired": {
+        "TM-2": 12
+      }
+    },
+    {
+      "error_class": "change_order_applied_retroactively",
+      "n": 21,
+      "blocked": 21,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 21
+      },
+      "invariants_fired": {
+        "TM-1": 84,
+        "RT-1": 5,
+        "RT-4": 5,
+        "RT-2": 5
+      }
+    },
+    {
+      "error_class": "clean_control",
+      "n": 40,
+      "blocked": 0,
+      "routed_to_human": 0,
+      "passed": 40,
+      "outcomes": {
+        "PASS": 40
+      },
+      "invariants_fired": {}
+    },
+    {
+      "error_class": "double_billing",
+      "n": 34,
+      "blocked": 34,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 34
+      },
+      "invariants_fired": {
+        "FP-4": 15,
+        "EX-FP-1": 11,
+        "RT-1": 10,
+        "TM-3": 9
+      }
+    },
+    {
+      "error_class": "early_recognition",
+      "n": 19,
+      "blocked": 19,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 19
+      },
+      "invariants_fired": {
+        "FP-1": 19,
+        "FP-4": 5
+      }
+    },
+    {
+      "error_class": "holdback_released_early",
+      "n": 13,
+      "blocked": 13,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 13
+      },
+      "invariants_fired": {
+        "FP-5": 20
+      }
+    },
+    {
+      "error_class": "locked_term_ignored",
+      "n": 4,
+      "blocked": 4,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 4
+      },
+      "invariants_fired": {
+        "TM-1": 8,
+        "RT-1": 2,
+        "RT-4": 2,
+        "EX-TM-1": 2
+      }
+    },
+    {
+      "error_class": "missing_entry",
+      "n": 34,
+      "blocked": 33,
+      "routed_to_human": 1,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 33,
+        "UNKNOWN:judgment": 1
+      },
+      "invariants_fired": {
+        "RT-4": 9,
+        "EX-FP-1": 6,
+        "EX-TM-1": 6,
+        "EX-FP-2": 5
+      }
+    },
+    {
+      "error_class": "negative_or_reversal_misuse",
+      "n": 14,
+      "blocked": 14,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 14
+      },
+      "invariants_fired": {
+        "SH-2": 13,
+        "RT-4": 6,
+        "EX-FP-2": 3,
+        "SH-1": 2
+      }
+    },
+    {
+      "error_class": "other",
+      "n": 73,
+      "blocked": 67,
+      "routed_to_human": 0,
+      "passed": 6,
+      "outcomes": {
+        "FAIL:violation": 67,
+        "PASS": 6
+      },
+      "invariants_fired": {
+        "TM-1": 64,
+        "EX-FP-2": 12,
+        "FP-6": 11,
+        "RT-4": 7
+      }
+    },
+    {
+      "error_class": "unbillable_hours",
+      "n": 27,
+      "blocked": 27,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 27
+      },
+      "invariants_fired": {
+        "TM-1": 17,
+        "FP-6": 16,
+        "SH-1": 6,
+        "SH-3": 4
+      }
+    },
+    {
+      "error_class": "wrong_amount",
+      "n": 44,
+      "blocked": 44,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 44
+      },
+      "invariants_fired": {
+        "RT-2": 16,
+        "RT-5": 16,
+        "EX-FP-1": 14,
+        "EX-FP-2": 10
+      }
+    },
+    {
+      "error_class": "wrong_rate_after_effective_date",
+      "n": 12,
+      "blocked": 12,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 12
+      },
+      "invariants_fired": {
+        "TM-1": 97,
+        "EX-TM-1": 12
+      }
+    }
+  ],
+  "misses": [
+    {
+      "plant_id": "P-0037",
+      "contract_id": "FP-0043",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-06-30 (the month-end run) instead of the approval date 2026-06-16; amounts and revenue lines unchanged. [billing: 2026-06-16 Milestone M1 planted absent vs correct $30,500; 2026-06-30 Milestone M1 planted $30,500 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0066",
+      "contract_id": "FP-0076",
+      "as_of": "2026-02-28",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-02-28 (the month-end run) instead of the approval date 2026-02-06; amounts and revenue lines unchanged. [billing: 2026-02-06 Milestone M6 planted absent vs correct $17,100; 2026-02-28 Milestone M6 planted $17,100 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0073",
+      "contract_id": "FP-0077",
+      "as_of": "2026-09-30",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-09-30 (the month-end run) instead of the approval date 2026-09-14; amounts and revenue lines unchanged. [billing: 2026-09-14 Milestone M2 planted absent vs correct $289,000; 2026-09-30 Milestone M2 planted $289,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0077",
+      "contract_id": "FP-0080",
+      "as_of": "2026-01-31",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-01-31 (the month-end run) instead of the approval date 2026-01-21; amounts and revenue lines unchanged. [billing: 2026-01-21 Milestone M3 planted absent vs correct $230,000; 2026-01-31 Milestone M3 planted $230,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0147",
+      "contract_id": "RT-0033",
+      "as_of": "2026-10-31",
+      "shape": "retainer",
+      "error_class": "other",
+      "description": "Fee for 2026-10 invoiced on 2026-10-31 although billing is in advance (should be 2026-10-01); amounts and revenue unchanged. [billing: 2026-10-01 retainer_fee 2026-10 planted absent vs correct $12,000; 2026-10-31 retainer_fee 2026-10 planted $12,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0194",
+      "contract_id": "RT-0079",
+      "as_of": "2026-06-30",
+      "shape": "retainer",
+      "error_class": "other",
+      "description": "Fee for 2026-06 invoiced on 2026-06-30 although billing is in advance (should be 2026-06-01); amounts and revenue unchanged. [billing: 2026-06-01 retainer_fee 2026-06 planted absent vs correct $10,500; 2026-06-30 retainer_fee 2026-06 planted $10,500 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    }
+  ],
+  "false_alarms": []
+}

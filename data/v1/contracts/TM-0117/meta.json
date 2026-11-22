@@ -1,0 +1,16 @@
+{
+  "contract_id": "TM-0117",
+  "seed": 20261121,
+  "index": 117,
+  "shape": "time_and_materials",
+  "features": [
+    "monthly_minimum"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "held_out_variation",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

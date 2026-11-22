@@ -1,0 +1,84 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0052",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Order Management Implementation and Stabilization",
+  "agreement_date": "2025-12-19",
+  "start_date": "2025-12-29",
+  "end_date": "2026-10-21",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 13300000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 3500000,
+          "target_date": "2026-02-06"
+        },
+        {
+          "id": "M2",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 4200000,
+          "target_date": "2026-03-24"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 2800000,
+          "target_date": "2026-04-27"
+        },
+        {
+          "id": "M4",
+          "name": "Hypercare Complete",
+          "amount": 1470000,
+          "target_date": "2026-06-08"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 1330000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "substantial_completion",
+      "milestone": "M4"
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 23000
+        },
+        {
+          "role": "Developer",
+          "rate": 20000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 14500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 24600000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-06-22"
+    }
+  ],
+  "change_orders": []
+}

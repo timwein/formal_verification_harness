@@ -1,0 +1,32 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0083",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Revenue Operations Advisory",
+  "agreement_date": "2025-10-28",
+  "start_date": "2025-11-01",
+  "end_date": "2027-04-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 410000,
+      "included_hours_q": 80,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 40
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 21500
+    }
+  ],
+  "change_orders": []
+}

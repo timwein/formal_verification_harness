@@ -1,0 +1,37 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0009",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "City of Easton Falls",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2025-12-17",
+  "start_date": "2026-01-01",
+  "end_date": "2026-06-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 3120000,
+      "included_hours_q": 640,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": true,
+      "limit_hours_q": 640
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 23500
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "discretionary_rollover"
+    }
+  ],
+  "change_orders": []
+}

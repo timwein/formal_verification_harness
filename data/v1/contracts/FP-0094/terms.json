@@ -1,0 +1,61 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0094",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "Data Warehouse Modernization",
+  "agreement_date": "2026-05-19",
+  "start_date": "2026-05-25",
+  "end_date": "2026-10-27",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 25900000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 4000000,
+          "target_date": "2026-06-25"
+        },
+        {
+          "id": "M2",
+          "name": "Configuration Complete",
+          "amount": 9950000,
+          "target_date": "2026-08-14"
+        },
+        {
+          "id": "M3",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 11950000,
+          "target_date": "2026-09-23"
+        }
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-08-19",
+      "effective_date": "2026-08-26",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M4",
+            "name": "Additional Integration: Payment Gateway",
+            "amount": 4900000,
+            "target_date": "2026-09-25"
+          },
+          "fee_increase": 4900000,
+          "holdback_increase": 0
+        }
+      ]
+    }
+  ]
+}

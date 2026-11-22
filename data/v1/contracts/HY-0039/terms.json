@@ -1,0 +1,106 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0039",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Subscription Billing Launch and Run Support",
+  "agreement_date": "2025-10-07",
+  "start_date": "2025-10-27",
+  "end_date": "2026-08-28",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 39900000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Configuration Complete",
+          "amount": 16300000,
+          "target_date": "2025-12-08"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 9800000,
+          "target_date": "2026-01-28"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 9810000,
+          "target_date": "2026-02-20"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 3990000
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 22500
+        },
+        {
+          "role": "Consultant",
+          "rate": 18500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 14000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 25700000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-03-02"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-06-11",
+      "effective_date": "2026-06-25",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 23500
+        },
+        {
+          "op": "set_rate",
+          "role": "Consultant",
+          "rate": 20500
+        },
+        {
+          "op": "set_rate",
+          "role": "Business Analyst",
+          "rate": 14500
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-07-20",
+      "effective_date": "2026-08-03",
+      "ops": [
+        {
+          "op": "set_cap",
+          "amount": 36200000
+        }
+      ]
+    }
+  ]
+}

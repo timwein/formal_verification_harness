@@ -1,0 +1,17 @@
+{
+  "contract_id": "FP-0038",
+  "seed": 20261121,
+  "index": 38,
+  "shape": "fixed_price",
+  "features": [
+    "cost_timecards",
+    "holdback"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

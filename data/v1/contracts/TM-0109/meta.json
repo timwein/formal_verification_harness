@@ -1,0 +1,16 @@
+{
+  "contract_id": "TM-0109",
+  "seed": 20261121,
+  "index": 109,
+  "shape": "time_and_materials",
+  "features": [
+    "judgment_reasonable_overrun"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": true,
+  "generator_version": "1"
+}

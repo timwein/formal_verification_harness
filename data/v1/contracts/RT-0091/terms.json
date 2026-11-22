@@ -1,0 +1,58 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0091",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2025-10-24",
+  "start_date": "2025-11-01",
+  "end_date": "2026-07-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 2400000,
+      "included_hours_q": 640,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "none",
+      "expires_at_quarter_end": false
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 18000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-04-27",
+      "effective_date": "2026-05-01",
+      "ops": [
+        {
+          "op": "set_retainer",
+          "monthly_fee": 2470000
+        },
+        {
+          "op": "set_overage_rate",
+          "overage_rate": 20000
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-05-22",
+      "effective_date": "2026-06-01",
+      "ops": [
+        {
+          "op": "extend_term",
+          "end_date": "2027-01-31"
+        }
+      ]
+    }
+  ]
+}

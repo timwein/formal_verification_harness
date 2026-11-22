@@ -1,0 +1,87 @@
+# Certinia proof gate
+
+A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
+
+The build brief is `certinia-proof-gate-brief.md`. Milestones 1 and 2 are built; results are in `docs/M1_M2_RESULTS.md`.
+
+Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
+
+## Run it
+
+```bash
+make all
+```
+
+That regenerates `data/v1` and runs every check, writing `experiments/results/m2_checks.json`. Individual steps:
+
+| Command | What it does |
+|---|---|
+| `make setup` | creates `.venv` and installs `z3-solver` |
+| `make data` | regenerates `data/v1`: 120 contracts, byte-identical for the same seed |
+| `make test` | simulator tests, hand-built gate cases, ledger and forward differential tests |
+| `make redteam` | re-plants errors with the isolated planter's script and scores each library level |
+
+Python 3.9 or later. Tests are plain scripts, so pytest is not required.
+
+To check one action from Python:
+
+```python
+from gate import gate
+from invariants.library import Library
+
+verdict = gate.check(terms, history, ledger, action)                      # curated library
+strict = gate.check(terms, history, ledger, action, library=Library(level="exact"))
+print(gate.render(verdict))
+```
+
+The library has three nested levels, so results can be reported side by side:
+
+| Level | Rules |
+|---|---|
+| `brief` | only the invariants in the brief's section 5 |
+| `curated` (default) | brief, plus guards such as no double billing and entry types valid for the billing type |
+| `exact` | curated, plus rules that what is due is posted in full when due |
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `core/` | dates, units, canonical JSON and hashing, Certinia vocabulary |
+| `generator/` | `sampler.py` (terms and delivery history), `oracle.py` (ledger simulator), `reference.py` (decision points and correct actions), `termsheet.py` and `cli.py` (text and dataset), `author.py` (model-written contract text) and `fidelity.py` (text against the answer key), `catalog.py` (shapes and the held-out design), `style/` (digest of real public contracts) |
+| `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
+| `gate/` | `gate.py`: verdicts, counterexamples, certificates |
+| `tests/` | hand-built cases, differential tests, planted-error scorer |
+| `experiments/` | check runner and `results/` |
+| `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md` |
+| `data/v1/` | generated contracts: `terms.json` (the answer key), `history.json`, `ledger.json`, `meta.json`, `text/` |
+
+`extract/`, `agent/` and `ui/` are empty until milestones 3, 4 and 7.
+
+## How independence is kept
+
+The experiments ask whether a spec library catches errors, so the answer key, the library and the errors must not share an author's blind spots.
+
+| Piece | Written by | Saw |
+|---|---|---|
+| Contract semantics (`docs/SEMANTICS.md`), sampler, invariant library, gate | main session (Claude Fable 5.2) | everything |
+| Ledger simulator (`generator/oracle.py`) | separate context, Claude Opus | `docs/SEMANTICS.md` and `core/` only |
+| Planted errors (`tests/redteam/plant.py`) | separate context, Claude Sonnet | semantics, action format, simulator, data. Not the library or gate |
+| Model-written contract text (`text/authored.md`, 11 pilot contracts) | one isolated Claude Fable 5.2 call per contract | the term sheet and the style digest only |
+| Style reference for contract text | separate context, from 14 real SEC-filed contracts | public web only |
+
+The simulator and the library are two implementations of the same English specification. `tests/differential.py` and `tests/forward_differential.py` compare them, and every disagreement is logged in `docs/DISAGREEMENTS.md`. All of these are still Anthropic models, so a shared blind spot at the model-family level is not controlled; results say so.
+
+## What the gate returns
+
+- **PASS** with a certificate: every obligation proved, with input hashes, the library fingerprint, the assumptions made, and for each obligation the hash of an SMT-LIB script anyone can re-run.
+- **FAIL** with counterexamples in plain language, for example: "Schedule entry S2 recognises $40,000 on July 31, 2026, for milestone M3. If M3 is approved on September 11, 2026, that is revenue recognised before M3 is accepted."
+- **UNKNOWN**, for one of three stated reasons: the contract uses something the library has no rule for; the answer depends on a judgment only a person can make ("reasonable", "substantially complete"); or the solver could not decide.
+
+Postings dated now are checked against known facts. Schedules, change orders and re-plans are proved over every admissible future: any order and timing of milestone approvals, and any hours up to those scheduled.
+
+## Limits
+
+- Revenue rules are the brief's simplification of ASC 606: fixed-price revenue on milestone approval, time-and-materials revenue when invoiced, retainer revenue evenly by month.
+- Structural facts (a record exists, a timecard is Approved) are resolved before the solver. Amounts, dates, rates and caps are in the formulas the solver proves.
+- Holdback and retainer are not named in Certinia's public documentation; the demo labels them as its own.
+- Nothing here tests slow real-world outcomes, drift, willingness to pay, or whether an auditor would accept a proof as controls evidence.

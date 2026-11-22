@@ -1,0 +1,61 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0090",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Quote-to-Cash Process Redesign",
+  "agreement_date": "2025-12-29",
+  "start_date": "2026-01-19",
+  "end_date": "2026-08-12",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 29500
+        },
+        {
+          "role": "Solution Architect",
+          "rate": 24000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 45600000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-02-16",
+      "effective_date": "2026-03-02",
+      "ops": [
+        {
+          "op": "set_cap",
+          "amount": 51800000
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-04-07",
+      "effective_date": "2026-04-12",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 24500
+        },
+        {
+          "op": "set_rate",
+          "role": "Solution Architect",
+          "rate": 25000
+        }
+      ]
+    }
+  ]
+}

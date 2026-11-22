@@ -1,0 +1,18 @@
+{
+  "contract_id": "RT-0008",
+  "seed": 20261121,
+  "index": 8,
+  "shape": "retainer",
+  "features": [
+    "billing_advance",
+    "rollover_limited",
+    "true_up_monthly_sum"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

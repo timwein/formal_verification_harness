@@ -1,0 +1,19 @@
+{
+  "contract_id": "RT-0074",
+  "seed": 20261121,
+  "index": 74,
+  "shape": "retainer",
+  "features": [
+    "billing_advance",
+    "partial_final_quarter",
+    "rollover_limited",
+    "true_up_quarter_net"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "contract_id": "RT-0048",
+  "seed": 20261121,
+  "index": 48,
+  "shape": "retainer",
+  "features": [
+    "annual_escalator",
+    "billing_arrears",
+    "co_overage_rate",
+    "co_rollover_limit",
+    "rollover_limited",
+    "true_up_monthly_sum"
+  ],
+  "difficulty": "multi_amendment",
+  "planned_difficulty": "multi_amendment",
+  "n_change_orders": 2,
+  "library_status": "held_out_variation",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

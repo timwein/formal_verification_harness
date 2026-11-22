@@ -1,0 +1,19 @@
+{
+  "contract_id": "RT-0067",
+  "seed": 20261121,
+  "index": 67,
+  "shape": "retainer",
+  "features": [
+    "annual_escalator",
+    "billing_advance",
+    "rollover_limited",
+    "true_up_monthly_sum"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "held_out_variation",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

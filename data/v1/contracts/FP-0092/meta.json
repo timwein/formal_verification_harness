@@ -1,0 +1,19 @@
+{
+  "contract_id": "FP-0092",
+  "seed": 20261121,
+  "index": 92,
+  "shape": "fixed_price",
+  "features": [
+    "co_add_scope",
+    "co_rebaseline_dates",
+    "cost_timecards",
+    "upfront_deposit"
+  ],
+  "difficulty": "multi_amendment",
+  "planned_difficulty": "multi_amendment",
+  "n_change_orders": 2,
+  "library_status": "held_out_variation",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

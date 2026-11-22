@@ -1,0 +1,161 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2025-08-01",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2025-08"
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2025-09-01",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2025-09"
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2025-10-01",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2025-10"
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2025-11-01",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2025-11"
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2025-12-01",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2025-12"
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-01-01",
+      "items": [
+        {
+          "id": "BEI-0006",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2026-01"
+        }
+      ]
+    },
+    {
+      "id": "BE-0007",
+      "date": "2026-02-01",
+      "items": [
+        {
+          "id": "BEI-0007",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 460000,
+          "month": "2026-02"
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2025-08",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2025-08"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2025-09",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2025-09"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2025-10",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2025-10"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2025-11",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2025-11"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2025-12",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2025-12"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-01",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-01"
+      }
+    },
+    {
+      "id": "RT-0007",
+      "period": "2026-02",
+      "amount": 460000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-02"
+      }
+    }
+  ]
+}

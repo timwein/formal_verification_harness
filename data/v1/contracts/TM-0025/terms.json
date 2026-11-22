@@ -1,0 +1,49 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0025",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Bellamy Foods Corporation",
+  "project_name": "CRM Consolidation Program",
+  "agreement_date": "2026-05-01",
+  "start_date": "2026-05-11",
+  "end_date": "2026-11-09",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 27500
+        },
+        {
+          "role": "Solution Architect",
+          "rate": 24000
+        },
+        {
+          "role": "Developer",
+          "rate": 20000
+        },
+        {
+          "role": "Consultant",
+          "rate": 18000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 10500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 69300000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "reasonable_overrun"
+    }
+  ],
+  "change_orders": []
+}

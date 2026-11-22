@@ -1,0 +1,18 @@
+{
+  "contract_id": "FP-0095",
+  "seed": 20261121,
+  "index": 95,
+  "shape": "fixed_price",
+  "features": [
+    "co_add_scope",
+    "holdback",
+    "judgment_substantial_completion"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": true,
+  "generator_version": "1"
+}

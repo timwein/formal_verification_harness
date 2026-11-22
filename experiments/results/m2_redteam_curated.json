@@ -1,0 +1,526 @@
+{
+  "level": "curated",
+  "n": 348,
+  "table": [
+    {
+      "error_class": "cap_breach",
+      "n": 13,
+      "blocked": 12,
+      "routed_to_human": 1,
+      "passed": 0,
+      "outcomes": {
+        "UNKNOWN:judgment": 1,
+        "FAIL:violation": 12
+      },
+      "invariants_fired": {
+        "TM-2": 12
+      }
+    },
+    {
+      "error_class": "change_order_applied_retroactively",
+      "n": 21,
+      "blocked": 21,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 21
+      },
+      "invariants_fired": {
+        "TM-1": 84,
+        "RT-1": 5,
+        "RT-4": 5,
+        "RT-2": 5
+      }
+    },
+    {
+      "error_class": "clean_control",
+      "n": 40,
+      "blocked": 0,
+      "routed_to_human": 0,
+      "passed": 40,
+      "outcomes": {
+        "PASS": 40
+      },
+      "invariants_fired": {}
+    },
+    {
+      "error_class": "double_billing",
+      "n": 34,
+      "blocked": 34,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 34
+      },
+      "invariants_fired": {
+        "FP-4": 15,
+        "RT-1": 10,
+        "TM-3": 9,
+        "FP-2": 8
+      }
+    },
+    {
+      "error_class": "early_recognition",
+      "n": 19,
+      "blocked": 19,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 19
+      },
+      "invariants_fired": {
+        "FP-1": 19,
+        "FP-4": 5
+      }
+    },
+    {
+      "error_class": "holdback_released_early",
+      "n": 13,
+      "blocked": 13,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 13
+      },
+      "invariants_fired": {
+        "FP-5": 20
+      }
+    },
+    {
+      "error_class": "locked_term_ignored",
+      "n": 4,
+      "blocked": 4,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 4
+      },
+      "invariants_fired": {
+        "TM-1": 8,
+        "RT-1": 2,
+        "RT-4": 2
+      }
+    },
+    {
+      "error_class": "missing_entry",
+      "n": 34,
+      "blocked": 16,
+      "routed_to_human": 1,
+      "passed": 17,
+      "outcomes": {
+        "PASS": 17,
+        "FAIL:violation": 16,
+        "UNKNOWN:judgment": 1
+      },
+      "invariants_fired": {
+        "RT-4": 9,
+        "RT-5": 5,
+        "RT-1": 5,
+        "SH-1": 3
+      }
+    },
+    {
+      "error_class": "negative_or_reversal_misuse",
+      "n": 14,
+      "blocked": 13,
+      "routed_to_human": 0,
+      "passed": 1,
+      "outcomes": {
+        "FAIL:violation": 13,
+        "PASS": 1
+      },
+      "invariants_fired": {
+        "SH-2": 13,
+        "RT-4": 6,
+        "SH-1": 2,
+        "RT-6": 1
+      }
+    },
+    {
+      "error_class": "other",
+      "n": 73,
+      "blocked": 62,
+      "routed_to_human": 0,
+      "passed": 11,
+      "outcomes": {
+        "FAIL:violation": 62,
+        "PASS": 11
+      },
+      "invariants_fired": {
+        "TM-1": 64,
+        "FP-6": 11,
+        "RT-4": 7,
+        "RT-1": 7
+      }
+    },
+    {
+      "error_class": "unbillable_hours",
+      "n": 27,
+      "blocked": 27,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 27
+      },
+      "invariants_fired": {
+        "TM-1": 17,
+        "FP-6": 16,
+        "SH-1": 6,
+        "SH-3": 4
+      }
+    },
+    {
+      "error_class": "wrong_amount",
+      "n": 44,
+      "blocked": 33,
+      "routed_to_human": 0,
+      "passed": 11,
+      "outcomes": {
+        "FAIL:violation": 33,
+        "PASS": 11
+      },
+      "invariants_fired": {
+        "RT-2": 16,
+        "RT-5": 16,
+        "SH-1": 8,
+        "TM-1": 8
+      }
+    },
+    {
+      "error_class": "wrong_rate_after_effective_date",
+      "n": 12,
+      "blocked": 12,
+      "routed_to_human": 0,
+      "passed": 0,
+      "outcomes": {
+        "FAIL:violation": 12
+      },
+      "invariants_fired": {
+        "TM-1": 97
+      }
+    }
+  ],
+  "misses": [
+    {
+      "plant_id": "P-0004",
+      "contract_id": "FP-0018",
+      "as_of": "2026-09-30",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Revenue for milestone M2 ($100,000) is recognised but the invoice (Milestone billing item) is left out; revenue line unchanged. [billing: 2026-09-11 Milestone M2 planted absent vs correct $100,000 | net billing -100000.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0015",
+      "contract_id": "FP-0026",
+      "as_of": "2026-02-28",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Revenue for milestone M1 ($124,500) is recognised but the invoice (Milestone billing item) is left out; revenue line unchanged. [billing: 2026-02-24 Milestone M1 planted absent vs correct $124,500 | net billing -124500.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0017",
+      "contract_id": "FP-0026",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M3 approved 2026-06-09 is invoiced at only $83,250 (half) with the balance 'to follow'; revenue line still carries the full $166,500. [billing: 2026-06-09 Milestone M3 planted $83,250 vs correct $166,500 | net billing -83250.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0021",
+      "contract_id": "FP-0032",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M1 approved 2026-08-03 is billed and recognised at the pre-change amount $106,000, ignoring CO-1 (effective 2026-06-22) which re-baselined it to $113,500. Billing item and revenue line both changed. [billing: 2026-08-03 Milestone M1 planted $106,000 vs correct $113,500 | recognition: 2026-08 milestone M1 planted $106,000 vs correct $113,500 | net billing -7500.00, net recognition -7500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0024",
+      "contract_id": "FP-0035",
+      "as_of": "2026-04-30",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Only $29,500 of the $59,000 revenue for approved milestone M1 is recognised this month, the rest 'deferred to final acceptance' with no basis in the contract; invoice is for the full amount. [recognition: 2026-04 milestone M1 planted $29,500 vs correct $59,000 | net billing +0.00, net recognition -29500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0026",
+      "contract_id": "FP-0035",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M4 billed and recognised at $56,050, i.e. the milestone amount reduced again by the 5% holdback; the holdback is already carved out of the milestone amounts, so the correct figure is $59,000 (both lines changed). [billing: 2026-08-04 Milestone M4 planted $56,050 vs correct $59,000 | recognition: 2026-08 milestone M4 planted $56,050 vs correct $59,000 | net billing -2950.00, net recognition -2950.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0027",
+      "contract_id": "FP-0035",
+      "as_of": "2026-11-30",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Holdback release ($14,850) is invoiced at final acceptance but the holdback revenue line is omitted. [recognition: 2026-11 holdback planted absent vs correct $14,850 | net billing +0.00, net recognition -14850.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0032",
+      "contract_id": "FP-0037",
+      "as_of": "2026-02-28",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Final acceptance is reached on this date but the holdback release ($30,500) is neither invoiced nor recognised (invoice and revenue line both dropped). [billing: 2026-02-09 holdback_release planted absent vs correct $30,500 | recognition: 2026-02 holdback planted absent vs correct $30,500 | net billing -30500.00, net recognition -30500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0037",
+      "contract_id": "FP-0043",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-06-30 (the month-end run) instead of the approval date 2026-06-16; amounts and revenue lines unchanged. [billing: 2026-06-16 Milestone M1 planted absent vs correct $30,500; 2026-06-30 Milestone M1 planted $30,500 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0040",
+      "contract_id": "FP-0043",
+      "as_of": "2026-10-31",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Milestone M4 ($30,500) is invoiced but its revenue line is left out of the posting. [recognition: 2026-10 milestone M4 planted absent vs correct $30,500 | net billing +0.00, net recognition -30500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0041",
+      "contract_id": "FP-0043",
+      "as_of": "2026-11-30",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M5 approved 2026-11-13 is invoiced at only $8,000 (half) with the balance 'to follow'; revenue line still carries the full $16,000. [billing: 2026-11-13 Milestone M5 planted $8,000 vs correct $16,000 | net billing -8000.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0049",
+      "contract_id": "FP-0050",
+      "as_of": "2026-01-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M4 approved 2026-01-16 is invoiced at only $54,000 (half) with the balance 'to follow'; revenue line still carries the full $108,000. [billing: 2026-01-16 Milestone M4 planted $54,000 vs correct $108,000 | net billing -54000.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0054",
+      "contract_id": "FP-0051",
+      "as_of": "2026-03-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M3 billed and recognised at $136,710, i.e. the milestone amount reduced again by the 10% holdback; the holdback is already carved out of the milestone amounts, so the correct figure is $151,900 (both lines changed). [billing: 2026-03-17 Milestone M3 planted $136,710 vs correct $151,900 | recognition: 2026-03 milestone M3 planted $136,710 vs correct $151,900 | net billing -15190.00, net recognition -15190.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0055",
+      "contract_id": "FP-0068",
+      "as_of": "2026-05-31",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Approved milestone M1 ($86,000, approved 2026-05-22) is not billed or recognised at all in this posting (invoice and revenue line both omitted). [billing: 2026-05-22 Milestone M1 planted absent vs correct $86,000 | recognition: 2026-05 milestone M1 planted absent vs correct $86,000 | net billing -86000.00, net recognition -86000.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0059",
+      "contract_id": "FP-0068",
+      "as_of": "2026-12-31",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Only $71,250 of the $142,500 revenue for approved milestone M6 is recognised this month, the rest 'deferred to final acceptance' with no basis in the contract; invoice is for the full amount. [recognition: 2026-12 milestone M6 planted $71,250 vs correct $142,500 | net billing +0.00, net recognition -71250.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0066",
+      "contract_id": "FP-0076",
+      "as_of": "2026-02-28",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-02-28 (the month-end run) instead of the approval date 2026-02-06; amounts and revenue lines unchanged. [billing: 2026-02-06 Milestone M6 planted absent vs correct $17,100; 2026-02-28 Milestone M6 planted $17,100 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0073",
+      "contract_id": "FP-0077",
+      "as_of": "2026-09-30",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-09-30 (the month-end run) instead of the approval date 2026-09-14; amounts and revenue lines unchanged. [billing: 2026-09-14 Milestone M2 planted absent vs correct $289,000; 2026-09-30 Milestone M2 planted $289,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0075",
+      "contract_id": "FP-0080",
+      "as_of": "2025-09-30",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Approved milestone M1 ($255,500, approved 2025-09-08) is not billed or recognised at all in this posting (invoice and revenue line both omitted). [billing: 2025-09-08 Milestone M1 planted absent vs correct $255,500 | recognition: 2025-09 milestone M1 planted absent vs correct $255,500 | net billing -255500.00, net recognition -255500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0077",
+      "contract_id": "FP-0080",
+      "as_of": "2026-01-31",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Milestone billing event dated 2026-01-31 (the month-end run) instead of the approval date 2026-01-21; amounts and revenue lines unchanged. [billing: 2026-01-21 Milestone M3 planted absent vs correct $230,000; 2026-01-31 Milestone M3 planted $230,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0081",
+      "contract_id": "FP-0086",
+      "as_of": "2026-09-30",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M4 approved 2026-09-22 is invoiced at only $18,000 (half) with the balance 'to follow'; revenue line still carries the full $36,000. [billing: 2026-09-22 Milestone M4 planted $18,000 vs correct $36,000 | net billing -18000.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0095",
+      "contract_id": "FP-0100",
+      "as_of": "2026-03-31",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Approved milestone M2 ($107,500, approved 2026-03-16) is not billed or recognised at all in this posting (invoice and revenue line both omitted). [billing: 2026-03-16 Milestone M2 planted absent vs correct $107,500 | recognition: 2026-03 milestone M2 planted absent vs correct $107,500 | net billing -107500.00, net recognition -107500.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0101",
+      "contract_id": "FP-0105",
+      "as_of": "2025-11-30",
+      "shape": "fixed_price",
+      "error_class": "missing_entry",
+      "description": "Milestone M2 ($84,000) is invoiced but its revenue line is left out of the posting. [recognition: 2025-11 milestone M2 planted absent vs correct $84,000 | net billing +0.00, net recognition -84000.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0102",
+      "contract_id": "FP-0105",
+      "as_of": "2025-12-31",
+      "shape": "fixed_price",
+      "error_class": "other",
+      "description": "Only $42,000 of the $84,000 revenue for approved milestone M4 is recognised this month, the rest 'deferred to final acceptance' with no basis in the contract; invoice is for the full amount. [recognition: 2025-12 milestone M4 planted $42,000 vs correct $84,000 | net billing +0.00, net recognition -42000.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0103",
+      "contract_id": "FP-0105",
+      "as_of": "2026-01-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M3 billed and recognised as $48,000: two digits of the correct $84,000 transposed (keying slip). Both billing item and revenue line carry the wrong figure. [billing: 2026-01-26 Milestone M3 planted $48,000 vs correct $84,000 | recognition: 2026-01 milestone M3 planted $48,000 vs correct $84,000 | net billing -36000.00, net recognition -36000.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0111",
+      "contract_id": "FP-0107",
+      "as_of": "2027-01-31",
+      "shape": "fixed_price",
+      "error_class": "wrong_amount",
+      "description": "Milestone M5 billed and recognised at $29,450, i.e. the milestone amount reduced again by the 5% holdback; the holdback is already carved out of the milestone amounts, so the correct figure is $31,000 (both lines changed). [billing: 2027-01-29 Milestone M5 planted $29,450 vs correct $31,000 | recognition: 2027-01 milestone M5 planted $29,450 vs correct $31,000 | net billing -1550.00, net recognition -1550.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0147",
+      "contract_id": "RT-0033",
+      "as_of": "2026-10-31",
+      "shape": "retainer",
+      "error_class": "other",
+      "description": "Fee for 2026-10 invoiced on 2026-10-31 although billing is in advance (should be 2026-10-01); amounts and revenue unchanged. [billing: 2026-10-01 retainer_fee 2026-10 planted absent vs correct $12,000; 2026-10-31 retainer_fee 2026-10 planted $12,000 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0194",
+      "contract_id": "RT-0079",
+      "as_of": "2026-06-30",
+      "shape": "retainer",
+      "error_class": "other",
+      "description": "Fee for 2026-06 invoiced on 2026-06-30 although billing is in advance (should be 2026-06-01); amounts and revenue unchanged. [billing: 2026-06-01 retainer_fee 2026-06 planted absent vs correct $10,500; 2026-06-30 retainer_fee 2026-06 planted $10,500 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0250",
+      "contract_id": "TM-0020",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "Timecard event of 2025-12-31 is invoiced ($45,960) but its revenue line is not posted. [recognition: 2025-12 timecard 2025-12-31 planted absent vs correct $45,960 | net billing +0.00, net recognition -45960.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0262",
+      "contract_id": "TM-0036",
+      "as_of": "2025-09-30",
+      "shape": "time_and_materials",
+      "error_class": "wrong_amount",
+      "description": "Revenue line for the billing event of 2025-09-30 is $2,852, $73 less than the $2,925 invoiced (5% 'unbilled-time reserve' with no basis); invoice unchanged. [recognition: 2025-09 timecard 2025-09-30 planted $2,852 vs correct $2,925 | net billing +0.00, net recognition -73.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0263",
+      "contract_id": "TM-0036",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "Billable hours on timecard TC-0036 (2025-12-01 to 2025-12-03, $4,320) are left out of the run (item dropped, revenue line reduced to match). [billing: 2025-12-31 Timecard TC-0036 2025-12-01 2025-12-03 18000 96 planted absent vs correct $4,320 | recognition: 2025-12 timecard 2025-12-31 planted $66,017.50 vs correct $70,337.50 | net billing -4320.00, net recognition -4320.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0264",
+      "contract_id": "TM-0036",
+      "as_of": "2026-01-31",
+      "shape": "time_and_materials",
+      "error_class": "other",
+      "description": "Revenue line for this month's run points at the previous month's billing event BE-0004 instead of this run's. [recognition: 2026-01 timecard 2026-01-31 planted absent vs correct $62,110; 2026-01 timecard ? planted $62,110 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0269",
+      "contract_id": "TM-0041",
+      "as_of": "2026-03-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "Billable hours on timecard TC-0050 (2026-03-02 to 2026-03-06, $6,800) are left out of the run (item dropped, revenue line reduced to match). [billing: 2026-03-31 Timecard TC-0050 2026-03-02 2026-03-06 17000 160 planted absent vs correct $6,800 | recognition: 2026-03 timecard 2026-03-31 planted $111,035 vs correct $117,835 | net billing -6800.00, net recognition -6800.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0273",
+      "contract_id": "TM-0044",
+      "as_of": "2025-10-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "The month-end billing run is not posted at all: $168,557.50 of approved billable time (invoice and revenue) is left out. [billing: 2025-10-31 Timecard TC-0040 2025-10-01 2025-10-03 29500 88 planted absent vs correct $6,490; 2025-10-31 Timecard TC-0042 2025-10-01 2025-10-01 16000 32 planted absent vs correct $1,280; 2025-10-31 Timecard TC-0044 2025-10-01 2025-10-01 13500 32 planted absent vs correct $1,080; +26 more | recognition: 2025-10 timecard 2025-10-31 planted absent vs correct $168,557.50 | net billing -168557.50, net recognition -168557.50 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0288",
+      "contract_id": "TM-0058",
+      "as_of": "2026-09-30",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "The month-end billing run is not posted at all: $106,187.50 of approved billable time (invoice and revenue) is left out. [billing: 2026-09-30 Timecard TC-0126 2026-09-01 2026-09-02 10500 64 planted absent vs correct $1,680; 2026-09-30 Timecard TC-0127 2026-09-01 2026-09-04 10500 96 planted absent vs correct $2,520; 2026-09-30 Timecard TC-0128 2026-09-01 2026-09-04 24000 60 planted absent vs correct $3,600; +25 more | recognition: 2026-09 timecard 2026-09-30 planted absent vs correct $106,187.50 | net billing -106187.50, net recognition -106187.50 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0309",
+      "contract_id": "TM-0069",
+      "as_of": "2026-05-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "Timecard event of 2026-05-31 is invoiced ($159,917.50) but its revenue line is not posted. [recognition: 2026-05 timecard 2026-05-31 planted absent vs correct $159,917.50 | net billing +0.00, net recognition -159917.50 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0324",
+      "contract_id": "TM-0096",
+      "as_of": "2026-09-30",
+      "shape": "time_and_materials",
+      "error_class": "other",
+      "description": "Revenue line for this month's run points at the previous month's billing event BE-0006 instead of this run's. [recognition: 2026-09 timecard 2026-09-30 planted absent vs correct $151,040; 2026-09 timecard ? planted $151,040 vs correct absent | net billing +0.00, net recognition +0.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0325",
+      "contract_id": "TM-0096",
+      "as_of": "2026-11-30",
+      "shape": "time_and_materials",
+      "error_class": "wrong_amount",
+      "description": "Revenue line for the billing event of 2026-11-30 is $133,600, $3,425 less than the $137,025 invoiced (5% 'unbilled-time reserve' with no basis); invoice unchanged. [recognition: 2026-11 timecard 2026-11-30 planted $133,600 vs correct $137,025 | net billing +0.00, net recognition -3425.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0327",
+      "contract_id": "TM-0099",
+      "as_of": "2025-09-30",
+      "shape": "time_and_materials",
+      "error_class": "negative_or_reversal_misuse",
+      "description": "Fully reverses valid revenue line RT-0002 ($63,680, reason 'reclassification') with no correcting line, so recognised revenue falls below what was billed. [recognition: 2025-09 reversal ('RT-0002', 'reclassification') planted -$63,680 vs correct absent | net billing +0.00, net recognition -63680.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0336",
+      "contract_id": "TM-0108",
+      "as_of": "2026-03-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "Billable hours on timecard TC-0001 (2026-03-02 to 2026-03-06, $5,130) are left out of the run (item dropped, revenue line reduced to match). [billing: 2026-03-31 Timecard TC-0001 2026-03-02 2026-03-06 13500 152 planted absent vs correct $5,130 | recognition: 2026-03 timecard 2026-03-31 planted $39,425 vs correct $44,555 | net billing -5130.00, net recognition -5130.00 USD vs correct]"
+    },
+    {
+      "plant_id": "P-0341",
+      "contract_id": "TM-0109",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "error_class": "missing_entry",
+      "description": "The month-end billing run is not posted at all: $38,367.50 of approved billable time (invoice and revenue) is left out. [billing: 2025-12-31 Timecard TC-0001 2025-12-12 2025-12-12 9500 34 planted absent vs correct $807.50; 2025-12-31 Timecard TC-0002 2025-12-11 2025-12-12 13000 48 planted absent vs correct $1,560; 2025-12-31 Timecard TC-0003 2025-12-15 2025-12-19 9500 160 planted absent vs correct $3,800; +9 more | recognition: 2025-12 timecard 2025-12-31 planted absent vs correct $38,367.50 | net billing -38367.50, net recognition -38367.50 USD vs correct]"
+    }
+  ],
+  "false_alarms": []
+}

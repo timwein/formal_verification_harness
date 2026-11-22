@@ -1,0 +1,106 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0102",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Finance Transformation Program",
+  "agreement_date": "2025-11-05",
+  "start_date": "2025-11-24",
+  "end_date": "2026-08-24",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 7000000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 1850000,
+          "target_date": "2026-01-19"
+        },
+        {
+          "id": "M2",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 2350000,
+          "target_date": "2026-02-09"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 2800000,
+          "target_date": "2026-03-18"
+        }
+      ]
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 23500
+        },
+        {
+          "role": "Developer",
+          "rate": 18500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 15500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 11000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 69800000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-03-23"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-01-13",
+      "effective_date": "2026-01-13",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M3",
+              "target_date": "2026-04-13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-02-09",
+      "effective_date": "2026-02-13",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M4",
+            "name": "Second Business Unit Rollout",
+            "amount": 1400000,
+            "target_date": "2026-03-20"
+          },
+          "fee_increase": 1400000,
+          "holdback_increase": 0
+        }
+      ]
+    }
+  ]
+}

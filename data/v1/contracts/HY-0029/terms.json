@@ -1,0 +1,63 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0029",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "Wexford Hollow University",
+  "project_name": "Subscription Billing Launch and Run Support",
+  "agreement_date": "2025-12-05",
+  "start_date": "2025-12-22",
+  "end_date": "2026-11-23",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 24300000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Configuration Complete",
+          "amount": 10400000,
+          "target_date": "2026-01-30"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 10400000,
+          "target_date": "2026-03-12"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 3500000,
+          "target_date": "2026-05-04"
+        }
+      ]
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 27000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 13000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 36500000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-05-18"
+    }
+  ],
+  "change_orders": []
+}

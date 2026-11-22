@@ -1,0 +1,47 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0051",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Stonehaven Energy Cooperative",
+  "project_name": "Data Warehouse Modernization",
+  "agreement_date": "2025-11-13",
+  "start_date": "2025-12-01",
+  "end_date": "2026-04-09",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 59100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 22800000,
+          "target_date": "2026-01-02"
+        },
+        {
+          "id": "M2",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 15200000,
+          "target_date": "2026-02-09"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 15190000,
+          "target_date": "2026-03-09"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 5910000
+    }
+  ],
+  "change_orders": []
+}

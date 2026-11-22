@@ -1,0 +1,69 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0106",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Billing System Replacement",
+  "agreement_date": "2025-09-02",
+  "start_date": "2025-09-22",
+  "end_date": "2026-03-19",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 55200000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 15750000,
+          "target_date": "2025-10-14"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 10500000,
+          "target_date": "2025-12-05"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 13150000,
+          "target_date": "2025-12-26"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 15800000,
+          "target_date": "2026-02-17"
+        }
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-01-12",
+      "effective_date": "2026-01-14",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M4",
+              "target_date": "2026-04-17"
+            }
+          ]
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-05-18"
+        }
+      ]
+    }
+  ]
+}

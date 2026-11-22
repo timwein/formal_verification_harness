@@ -1,0 +1,19 @@
+{
+  "contract_id": "FP-0103",
+  "seed": 20261121,
+  "index": 103,
+  "shape": "fixed_price",
+  "features": [
+    "co_add_scope",
+    "co_rebaseline_amounts",
+    "co_rebaseline_dates",
+    "holdback"
+  ],
+  "difficulty": "multi_amendment",
+  "planned_difficulty": "multi_amendment",
+  "n_change_orders": 3,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

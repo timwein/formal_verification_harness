@@ -1,0 +1,45 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0045",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "City of Easton Falls",
+  "project_name": "Revenue Operations Advisory",
+  "agreement_date": "2025-10-24",
+  "start_date": "2025-12-01",
+  "end_date": "2026-06-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 2280000,
+      "included_hours_q": 480,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 240
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 19500
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-01-16",
+      "effective_date": "2026-02-01",
+      "ops": [
+        {
+          "op": "set_retainer",
+          "locked": true,
+          "monthly_fee": 2410000
+        }
+      ]
+    }
+  ]
+}

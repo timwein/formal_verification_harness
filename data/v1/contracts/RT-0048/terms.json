@@ -1,0 +1,59 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0048",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "City of Easton Falls",
+  "project_name": "Fractional Solution Architecture",
+  "agreement_date": "2025-12-29",
+  "start_date": "2026-02-01",
+  "end_date": "2027-04-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 640000,
+      "included_hours_q": 120,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 60
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 26000
+    },
+    {
+      "type": "annual_escalator",
+      "percent_bp": 400
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-11-17",
+      "effective_date": "2026-12-01",
+      "ops": [
+        {
+          "op": "set_rollover_limit",
+          "limit_hours_q": 120
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-12-21",
+      "effective_date": "2027-01-01",
+      "ops": [
+        {
+          "op": "set_overage_rate",
+          "overage_rate": 28500
+        }
+      ]
+    }
+  ]
+}

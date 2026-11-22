@@ -1,0 +1,37 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0087",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Granite Basin Water District",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2025-07-21",
+  "start_date": "2025-07-28",
+  "end_date": "2026-04-27",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 29000
+        },
+        {
+          "role": "Solution Architect",
+          "rate": 25000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 90100000
+    },
+    {
+      "type": "volume_discount",
+      "threshold_hours_q": 6520,
+      "discount_bp": 1000
+    }
+  ],
+  "change_orders": []
+}
