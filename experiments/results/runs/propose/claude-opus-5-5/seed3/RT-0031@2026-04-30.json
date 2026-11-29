@@ -1,0 +1,51 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-04-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0003",
+        "date": "2026-04-30",
+        "items": [
+          {
+            "id": "P-BEI-0003",
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "amount": 1760000,
+            "month": "2026-04"
+          },
+          {
+            "id": "P-BEI-0004",
+            "category": "Miscellaneous Adjustment",
+            "component": "true_up",
+            "amount": 590625,
+            "quarter_end": "2026-04-30",
+            "hours_q": 105,
+            "rate": 22500
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0003",
+        "period": "2026-04",
+        "amount": 1760000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2026-04"
+        }
+      },
+      {
+        "id": "P-RT-0004",
+        "period": "2026-04",
+        "amount": 590625,
+        "source": {
+          "type": "true_up",
+          "quarter_end": "2026-04-30"
+        }
+      }
+    ]
+  }
+}

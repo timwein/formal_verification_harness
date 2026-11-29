@@ -1,0 +1,35 @@
+{
+  "terms": {
+    "schema": "terms/1",
+    "shape": "retainer",
+    "currency": "USD",
+    "provider": "Brightwater Advisory Partners, Inc.",
+    "client": "Coppermine Logistics, Inc.",
+    "project_name": "Revenue Operations Advisory",
+    "agreement_date": "2026-03-31",
+    "start_date": "2026-04-01",
+    "end_date": "2026-09-30",
+    "clauses": [
+      {
+        "type": "retainer",
+        "monthly_fee": 700000,
+        "included_hours_q": 160,
+        "billing_timing": "advance"
+      },
+      {
+        "type": "rollover",
+        "mode": "limited",
+        "limit_hours_q": 160,
+        "expires_at_quarter_end": false
+      },
+      {
+        "type": "true_up",
+        "basis": "monthly_sum",
+        "overage_rate": 17500
+      }
+    ],
+    "change_orders": []
+  },
+  "parse_error": null,
+  "stop_reason": "end_turn"
+}

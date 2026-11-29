@@ -1,0 +1,29 @@
+{
+  "shape": "retainer",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2025-07-17",
+  "start_date": "2025-08-01",
+  "end_date": "2026-02-28",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 460000,
+      "included_hours_q": 80,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "limit_hours_q": 80,
+      "expires_at_quarter_end": false
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 26500
+    }
+  ],
+  "change_orders": []
+}

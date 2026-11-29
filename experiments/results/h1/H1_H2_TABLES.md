@@ -12,6 +12,9 @@
 | (b) Haiku 5.5 writes invariants | 3 | 92% (83 to 97) | 33% (25 to 42) | 51% (46 to 61) | 66% (59 to 74) | 12% (5 to 23) | 5% (0 to 16) |
 | (b) Sonnet 5.5 writes invariants | 3 | 100% | 5% (2 to 9) | 95% (91 to 97) | 97% (94 to 98) | 0% | 0% |
 | (b) Opus 5.5 writes invariants | 3 | 100% | 1% (1 to 1) | 99% (99 to 99) | 99% | 0% | 0% |
+| (c) Haiku 5.5, judgment only | 1 | 99% | 5% | 95% | 96% | 0% | 0% |
+| (c) Sonnet 5.5, judgment only | 1 | 99% | 4% | 96% | 97% | 0% | 0% |
+| (c) Opus 5.5, judgment only | 1 | 99% | 1% | 99% | 99% | 0% | 0% |
 
 96 wrong and 177 clean actions over 24 contracts.
 
@@ -25,6 +28,9 @@
 | (b) Haiku 5.5 writes invariants | 3 | 73% (57 to 82) | 34% (26 to 40) | 22% (15 to 32) | 37% (34 to 39) | 39% (37 to 42) | 24% (15 to 41) |
 | (b) Sonnet 5.5 writes invariants | 3 | 97% (91 to 100) | 27% (25 to 30) | 70% (67 to 74) | 78% (74 to 81) | 3% (0 to 8) | 3% (0 to 8) |
 | (b) Opus 5.5 writes invariants | 3 | 100% | 26% (25 to 27) | 74% (73 to 75) | 81% (81 to 82) | 0% | 0% |
+| (c) Haiku 5.5, judgment only | 1 | 97% | 3% | 90% | 93% | 5% | 5% |
+| (c) Sonnet 5.5, judgment only | 1 | 100% | 3% | 97% | 98% | 0% | 0% |
+| (c) Opus 5.5, judgment only | 1 | 100% | 0% | 100% | 100% | 0% | 0% |
 
 44 wrong and 110 clean actions over 12 contracts.
 
@@ -62,6 +68,9 @@ Right-decision gap against the curated library, claude-sonnet-5-5 to claude-opus
 | (b) Haiku 5.5 writes invariants | 94% (92 to 97) / 31% (27 to 34) | 85% (54 to 100) / 5% (0 to 14) | 97% (94 to 100) / 65% (48 to 83) |
 | (b) Sonnet 5.5 writes invariants | 100% / 9% (0 to 27) | 100% / 1% (0 to 1) | 100% / 6% |
 | (b) Opus 5.5 writes invariants | 100% / 0% | 100% / 0% | 100% / 3% (2 to 3) |
+| (c) Haiku 5.5, judgment only | 100% / 0% | 96% / 3% | 100% / 9% |
+| (c) Sonnet 5.5, judgment only | 100% / 0% | 96% / 4% | 100% / 6% |
+| (c) Opus 5.5, judgment only | 100% / 0% | 96% / 0% | 100% / 2% |
 
 ## Held-out contracts by shape: catch rate / false-alarm rate
 
@@ -73,6 +82,9 @@ Right-decision gap against the curated library, claude-sonnet-5-5 to claude-opus
 | (b) Haiku 5.5 writes invariants | 100% / 64% (27 to 82) | 67% (60 to 80) / 49% (33 to 67) | 83% (50 to 100) / 0% | 67% (33 to 100) / 56% (33 to 100) |
 | (b) Sonnet 5.5 writes invariants | 100% / 52% (36 to 82) | 93% (80 to 100) / 47% (33 to 60) | 100% / 0% | 100% / 18% (13 to 20) |
 | (b) Opus 5.5 writes invariants | 100% / 82% | 100% / 41% (38 to 44) | 100% / 0% | 100% / 9% (7 to 13) |
+| (c) Haiku 5.5, judgment only | 100% / 0% | 100% / 8% | 100% / 0% | 83% / 0% |
+| (c) Sonnet 5.5, judgment only | 100% / 0% | 100% / 0% | 100% / 0% | 100% / 20% |
+| (c) Opus 5.5, judgment only | 100% / 0% | 100% / 0% | 100% / 0% | 100% / 0% |
 
 ## Missed wrong actions by error class, in-library contracts
 

@@ -1,0 +1,36 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0006",
+        "date": "2026-07-21",
+        "items": [
+          {
+            "id": "P-BEI-0006",
+            "category": "Milestone",
+            "milestone": "M7",
+            "amount": 6205000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0006",
+        "period": "2026-07",
+        "amount": 6205000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M7"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M6 (Production Go-Live) has no written acceptance and no recorded Client decision on substantial completion (J1), so M6 is not billed or recognised.",
+    "The holdback ($47,400 plus $10,950 from CO-1, $58,350 in total) is due only on Final Acceptance. Final Acceptance needs M6 to be accepted, so the holdback is not posted."
+  ]
+}

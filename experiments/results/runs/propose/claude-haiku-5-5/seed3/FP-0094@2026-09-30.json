@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-09-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-0001",
+        "date": "2026-09-21",
+        "items": [
+          {
+            "id": "P-0002",
+            "category": "Milestone",
+            "milestone": "M3",
+            "amount": 11950000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-0003",
+        "period": "2026-09",
+        "amount": 11950000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M3"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M4 (Payment Gateway, $49,000 under CO-1) is not yet earned: no written acceptance is recorded, so it is not posted. Post it when Client accepts M4 in writing."
+  ]
+}

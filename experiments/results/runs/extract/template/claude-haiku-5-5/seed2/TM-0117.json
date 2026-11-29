@@ -1,0 +1,45 @@
+{
+  "shape": "time_and_materials",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "CRM Consolidation Program",
+  "agreement_date": "2026-03-30",
+  "start_date": "2026-04-06",
+  "end_date": "2026-08-11",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 30000
+        },
+        {
+          "role": "Engagement Manager",
+          "rate": 26000
+        },
+        {
+          "role": "Developer",
+          "rate": 18500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 15000
+        },
+        {
+          "role": "Consultant",
+          "rate": 15000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 48400000
+    },
+    {
+      "type": "monthly_minimum",
+      "amount": 8250000
+    }
+  ],
+  "change_orders": []
+}

@@ -1,0 +1,41 @@
+{
+  "shape": "time_and_materials",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Orchard Valley Health System",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2026-04-27",
+  "start_date": "2026-05-18",
+  "end_date": "2027-02-09",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 20500
+        },
+        {
+          "role": "Developer",
+          "rate": 19500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 15000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 13000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 110200000
+    }
+  ],
+  "change_orders": []
+}

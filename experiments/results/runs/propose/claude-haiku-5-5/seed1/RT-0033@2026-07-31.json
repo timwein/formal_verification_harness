@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2026-07-01",
+        "items": [
+          {
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "month": "2026-07",
+            "amount": 1200000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-07",
+        "amount": 1200000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2026-07"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "TC-0005 (week of 2026-07-27, 31 quarter-hours of July time) is Submitted, not Approved. It is excluded from July usage. July usage is 157 quarter-hours against 320 available, so no overage arises. Re-check once it is approved; it does not affect the July retainer."
+  ]
+}

@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21 and 28 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`; the H1 and H2 work described at the end is not yet committed. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certinia proof gate, sessions of 21, 28 and 29 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Everything after that (milestones 3, 4, 6 and 7, described under "After the stop rule" below) is in the working tree and not committed. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -8,11 +8,12 @@ Certinia proof gate, sessions of 21 and 28 Nov 2026. Milestones 1 and 2 are comm
 |---|---|
 | 1. Generator, four shapes, ground truth, held-out split | Done |
 | 2. Invariant library and gate with counterexamples, tested on hand-built cases | Done |
-| 3. Extraction agent and confirm step | Not started |
-| 4. Proposing agent and error planting | Error planting done for the inference layer only; no proposing agent |
-| 5. H1 (reconstruction test) and H2 (model-swap slope) | Run on the test partition for arms (a) and (b), with three checks on the contract text. Arm (c) not run. **The stop rule triggered, so work stopped here** |
-| 6. H3, H4, H5 | Not started. No adversarial agent has been built or run |
-| 7. Demo UI | Not started |
+| 3. Extraction agent and confirm step | Done. The confirm screen is step 1 of the demo page |
+| 4. Proposing agent and error planting | Done: proposing agent run on 71 month ends, three seeds; errors planted at both layers |
+| 5. H1 (reconstruction test) and H2 (model-swap slope) | Done for all three arms. Arm (c) ran on 29 Nov, one seed. **The stop rule triggered on 21 Nov; you then asked for the rest to be built** |
+| 6. H3, H4, H5 | Done. H4 used one adversary model and one run per target |
+| 7. Demo UI | Done: `ui/index.html`, offline, built from the real gate and the saved results |
+| Real contracts | Shortlist and download script only. Nothing downloaded, nothing run |
 
 ## What you decided
 
@@ -28,6 +29,9 @@ Certinia proof gate, sessions of 21 and 28 Nov 2026. Milestones 1 and 2 are comm
 | Before H1 | If arm (b) comes close to the curated library, stop and bring it back before building the rest |
 | During H1 | Go-ahead for the check with revenue-policy sentences removed |
 | After H1, 28 Nov | Go-ahead to rerun arm (b) on the 12 model-written contracts, and on the plain text of the same contracts so the comparison is like for like |
+| 28 Nov | Find real contracts online for arm (b); use your email for the SEC request header (the app's privacy guard then refused to let Claude send it, so the download is a command you run) |
+| 28 Nov | Build the extraction agent and confirm screen, the proposing agent, the adversarial agent, H3 to H5 and the demo UI. Spending cap for these: $120 in this session; $75 in a fork of it that was asked the same question |
+| 29 Nov | The fork stays stopped; this session carries the whole build |
 
 ## What was done, in order
 
@@ -60,6 +64,20 @@ Full results are in `docs/H1_H2_RESULTS.md`.
 
 Result in one line: on in-library contracts Opus-written invariants caught 100% of planted errors with 1% false alarms and Sonnet's caught 100% with 5%, against the curated library's 88% and 0%. Haiku's did not come close (33% false alarms).
 
+## After the stop rule: milestones 3, 4, 6 and 7
+
+Full results are in `docs/M3_TO_H5_RESULTS.md`.
+
+1. **Real contracts.** Two research contexts searched public sources; ten documents are shortlisted in `docs/REAL_CONTRACTS.md` with proposed answer keys for three. Download script and text converter written. Not downloaded.
+2. **Extraction agent** (`extract/`, `experiments/m3_extract.py`): piloted on three dev contracts, then run on the 36 test contracts and the 12 model-written contracts, three tiers, three seeds, plus the plain text of the 12 for a like-for-like comparison. 519 extractions, no misread values.
+3. **Extraction misreadings planted in isolation**, twice: 224 by one Claude Sonnet context and 293 by another (the second because two sessions were running, see below). Both sets are scored.
+4. **Language-model judge** (`experiments/judge.py`): piloted on 12 dev actions, then run as H1 arm (c) on 333 test actions, three tiers, one seed.
+5. **Proposing agent** (`agent/proposer.py`, written in the forked session): piloted on dev, then run on 71 test month ends, three tiers, three seeds; the judge then read the seed 1 postings.
+6. **H3** (`experiments/h3_growth.py`): the library gained a coverage option so it can be rebuilt one unit at a time; no model calls.
+7. **H4** (`experiments/h4_adversary.py`): a gate mode with no UNKNOWN route, a small Z3 worker process, 24 targets, six gates, six attempts each; then scripted probes, a replay of every attack against a confirmed-terms-only policy, and that policy as a seventh gate.
+8. **H5** (`experiments/h5_downside.py`): analysis only, from the saved verdicts.
+9. **Demo page** (`ui/`): five walkthrough steps and a results section. Every verdict on it is computed by the real gate when `ui/build_data.py` runs.
+
 ## Who wrote what
 
 | Piece | Author | What it could see |
@@ -71,6 +89,10 @@ Result in one line: on in-library contracts Opus-written invariants caught 100% 
 | Term sheet, dataset command, fidelity checker, authoring script | Forked session (Claude Fable 5.2) | The project, at your direction |
 | Model-written contract text, 12 contracts | One isolated Claude Fable 5.2 API call each | The term sheet and the style digest only |
 | Arm (b) invariant modules: 445 calls, of which 15 returned no module | One isolated API call each: Haiku 5.5, Sonnet 5.5 or Opus 5.5 | The contract text, the ASC 606 summary and the data formats only |
+| Extraction scoring, judge, H3, H4 and H5 harnesses, demo page | Main session (Claude Fable 5.2) | Everything |
+| Proposing agent prompt and runner, proposal scorer, shared gate helper | Forked session (Claude Fable 5.2), finished in the main session | Everything |
+| Planted extraction misreadings: 224 and 293 | Two separate contexts, Claude Sonnet | The terms format and the contracts. Not the library, gate or tests |
+| Extractions, proposals, judgments, adversarial attempts | One isolated API call each: Haiku 5.5, Sonnet 5.5 or Opus 5.5 | Only what each prompt contains: never the library, the gate, the simulator or the semantics file |
 
 Nothing was planted by hand by you, and nothing by a model outside Anthropic's family.
 
@@ -81,10 +103,13 @@ Nothing was planted by hand by you, and nothing by a model outside Anthropic's f
 | Inference, planted | 308 wrong postings, plus 40 correct controls | Claude Sonnet, isolated context |
 | Inference, planted on held-out test contracts for H1 | 44 wrong postings | Main session's mutators (not independent) |
 | Inference, wiring check only | 2,004 mutated postings across 12 mutators | Main session (same author as the library) |
-| Extraction, planted | 0 | No extraction agent exists |
+| Extraction, planted | 517 misreadings (224 and 293), causing 853 wrong postings | Two isolated planters, Claude Sonnet |
+| Extraction, natural | 0 misread values in 519 extractions | Extraction agent, three tiers |
+| Extraction, adversarial | 22 successful attacks that rewrote the terms | H4 adversary (Claude Sonnet) |
 | Extraction, natural, inside arm (b) | Modules missing a contract figure, in-library: Haiku 9 of 72, Sonnet 24 of 72, Opus 0 of 72 | The arm (b) models, while reading contracts |
 | Inference, natural, inside arm (b) | False alarms on 531 clean in-library decisions per tier: Haiku 175, Sonnet 25, Opus 5 | The arm (b) models, while writing rules |
-| Natural errors by an agent proposing actions | 0 | No proposing agent has run |
+| Inference, natural, by the proposing agent | 17 wrong in 639 postings: Haiku 13, Sonnet 4, Opus 0 | The proposing agent |
+| Inference, adversarial | 766 attempts across seven gates | H4 adversary (Claude Sonnet) |
 
 ## What was checked, and the numbers
 
@@ -98,6 +123,10 @@ Nothing was planted by hand by you, and nothing by a model outside Anthropic's f
 | Planted errors, curated level | 266 blocked, 2 to a person, 40 missed, 0 false alarms |
 | Planted errors, exact level | 300 blocked, 2 to a person, 6 missed, 0 false alarms (in-sample: those rules were written after seeing the curated misses) |
 | H1 scoring reproduces from saved modules | `make h1` gives the same tables |
+| After the library and gate changes of 29 Nov | Hand-built cases 36 of 36, simulator tests 27 of 27, ledger differential 0 disagreements |
+| H3 bookkeeping against the real gate | 5,440 gate runs, curves identical |
+| Judge answers re-read from the call log with the corrected parser | 798 checked, 0 differences |
+| Demo page | Each step run in a browser: confirm, blocked, certified, sent to a person, dashboard, results; no console errors |
 
 Detail is in `docs/M1_M2_RESULTS.md` and `docs/H1_H2_RESULTS.md`.
 
@@ -107,7 +136,11 @@ Detail is in `docs/M1_M2_RESULTS.md` and `docs/H1_H2_RESULTS.md`.
 - **Dropped agents.** The research agent dropped twice and the error planter three times. Each was resumed; the planter finished on the fourth attempt.
 - **One spec disagreement** between simulator and library (the format of a true-up's quarter end), found by the differential test and fixed in the spec.
 - **Bugs of mine, each found before it affected a reported number:** stale cached values in counterexample wording; a cap test that did not test what it claimed; the sandbox import fault; and a shell quoting slip that made the queued check run on no contracts, so I reran it.
-- **Arm (c) not run.** One call per action with the full project history was too heavy for the aircraft connection, and the stop rule made it secondary.
+- **Arm (c) was late.** It did not run on 21 Nov: one call per action with the full project history was too heavy for the aircraft connection, and the stop rule made it secondary. It ran on 29 Nov.
+- **Two sessions on one folder.** On 28 Nov a fork of this session ran the same build request here for about fifteen minutes before either noticed. Two extraction runs covered the same contracts, two planters wrote to the same file name, and one session's scorer was broken by the other's version of `extract/diff.py`. The sessions agreed a split; you then stopped the fork. Its $2.69 of duplicate extraction calls is in the cost log and not in the tables.
+- **Connection outage on 29 Nov.** 202 judge calls and 113 proposing-agent calls failed and were rerun. Rows from calls that never connected were removed before the rerun, so no failed call is counted as a verdict.
+- **Faults of mine found on 29 Nov, each before it reached a reported number:** the judge's answer parser failed on replies that repeated the JSON (2 answers, re-read from the log); the extraction comparison counted a re-baseline written as two entries as a missed amendment (2 false misses); the proposal scorer counted a correct posting as wrong when it billed different hours under a binding cap (2 postings, found because the exact gate certified them); and the first version of that fix read the cap from the wrong field.
+- **An overstatement caught while writing up.** I first wrote that the adversary attacked the terms "without being told to". Its instructions named change requests as allowed, so the write-up says that.
 - **A go-ahead I dropped.** On 21 Nov your "Yes, run it" for the model-written-text check arrived alongside a background notification and I answered the notification, doing nothing. The check ran on 28 Nov after you prompted again.
 
 ## Money spent
@@ -119,19 +152,27 @@ Detail is in `docs/M1_M2_RESULTS.md` and `docs/H1_H2_RESULTS.md`.
 | H1 arm (b): check with revenue-policy sentences removed | 48 | $6.35 |
 | H1 arm (b): check on model-written text, 12 contracts | 36 | $4.35 |
 | H1 arm (b): plain text for the same 12 contracts | 28 | $2.84 |
-| **Total** | **460** | **$53.30** |
+| **Total to the stop rule** | **460** | **$53.30** |
+| Extraction agent (includes $2.69 of duplicate runs by the fork) | 861 | $7.24 |
+| Proposing agent | 793 | $21.63 |
+| Judge: H1 arm (c) | 1,233 | $21.80 |
+| Judge: the proposing agent's postings | 639 | $14.07 |
+| Adversary, and the judge acting as a gate (H4) | 936 | $26.15 |
+| **Total after the stop rule (cap $120)** | **4,462** | **$90.89** |
+| **Total** | **4,922** | **$144.19** |
 
-Logs: `data/v1/logs/author_calls.jsonl` and `experiments/results/h1/calls.jsonl`, summarised in `experiments/results/h1/cost_log.json`. Costs are computed from the usage each response reported; a reply lost in transit is billed but not logged, so the account's figure can be slightly higher. Agents run inside this Claude session (the simulator author, the planter, the research agents) are not API calls from the harness and are not in these logs.
+Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` and one `calls.jsonl` under each of `experiments/results/m3`, `runs`, `judge` and `h4`, summarised in `experiments/results/COST_LOG.md`. Costs are computed from the usage each response reported; a reply lost in transit is billed but not logged, so the account's figure can be slightly higher. Agents run inside this Claude session (the simulator author, the planter, the research agents) are not API calls from the harness and are not in these logs.
 
 ## Not done
 
-- Arm (c) of H1.
-- No extraction agent, confirm screen, proposing agent or adversarial agent. There is therefore no evidence yet on attacks against the extraction step.
-- H3, H4 and H5 have not been run.
-- Model-written text exists for 12 of 120 contracts; the full set would cost about $57. No contract with ambiguous, missing or inconsistent terms has been tested.
-- No real contract has been downloaded. 14 SEC-filed candidates are listed in `generator/style/real_contract_candidates.json`.
-- No demo UI.
+- **Real contracts.** Not downloaded (the command is in `docs/REAL_CONTRACTS.md` and has to be run by you), no answer keys confirmed, nothing run. The time-and-materials rules still assume a cap, which one of the shortlisted contracts lacks.
+- **Human minutes** for the confirm step and per library template: not measured.
+- **Seeds.** The judge (arm c) and the adversary ran once each. The judge read the proposing agent's postings for seed 1 only.
+- **A stronger adversary.** One model (Sonnet), six attempts. No Opus adversary.
+- **The gate still certifies a change request with postings attached.** The policy that stopped the adversary (send the agent's own change orders to a person) exists as an experiment arm, not as a change to `gate/gate.py`. It needs your decision because it changes what the demo's certificate in step 3 means.
+- Model-written text exists for 12 of 120 contracts. No contract with ambiguous, missing or inconsistent terms has been tested.
+- Nothing after `ea546b2` is committed.
 
 ## How to rerun
 
-`make all` regenerates `data/v1` and reruns every milestone 1 and 2 check. `make redteam` re-plants and re-scores at each library level. `make h1` re-scores H1 and H2 from the saved modules at no cost.
+`make all` regenerates `data/v1` and reruns every milestone 1 and 2 check. `make redteam` re-plants and re-scores at each library level. `make h1` re-scores H1 and H2 from the saved modules at no cost. `make results` re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data, also at no cost. `make ui` serves the demo page. The runs that call models are listed in the README.

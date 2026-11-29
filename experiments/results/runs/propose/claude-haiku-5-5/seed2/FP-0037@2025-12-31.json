@@ -1,0 +1,32 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-12-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "BE-P-0001",
+        "date": "2025-12-08",
+        "items": [
+          {
+            "id": "BEI-P-0001",
+            "category": "Milestone",
+            "milestone": "M2",
+            "amount": 17400000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "RT-P-0001",
+        "period": "2025-12",
+        "amount": 17400000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M2"
+        }
+      }
+    ]
+  }
+}

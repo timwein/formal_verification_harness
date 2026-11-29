@@ -1,0 +1,107 @@
+{
+  "shape": "fixed_price",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Granite Basin Water District",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2026-02-26",
+  "start_date": "2026-03-09",
+  "end_date": "2026-08-07",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 50400000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 11200000,
+          "target_date": "2026-03-31"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 16800000,
+          "target_date": "2026-05-15"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 14000000,
+          "target_date": "2026-06-05"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 8400000,
+          "target_date": "2026-07-09"
+        }
+      ]
+    },
+    {
+      "type": "upfront_deposit",
+      "amount": 12600000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-04-08",
+      "effective_date": "2026-04-10",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M5",
+            "name": "Mobile Access Enablement",
+            "amount": 6000000,
+            "target_date": "2026-06-09"
+          },
+          "fee_increase": 6000000,
+          "holdback_increase": 0
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-05-06",
+      "effective_date": "2026-05-06",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M2",
+              "target_date": "2026-06-01"
+            },
+            {
+              "id": "M3",
+              "target_date": "2026-06-22"
+            },
+            {
+              "id": "M5",
+              "target_date": "2026-06-26"
+            },
+            {
+              "id": "M4",
+              "target_date": "2026-07-27"
+            }
+          ]
+        },
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M6",
+            "name": "Historical Data Load (Additional Years)",
+            "amount": 9900000,
+            "target_date": "2026-06-19"
+          },
+          "fee_increase": 9900000,
+          "holdback_increase": 0
+        }
+      ]
+    }
+  ]
+}

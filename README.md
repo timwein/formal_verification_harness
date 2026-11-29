@@ -2,7 +2,7 @@
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is `certinia-proof-gate-brief.md`. Milestones 1 and 2 are built; results are in `docs/M1_M2_RESULTS.md`. H1 and H2 have been run on the test partition; results are in `docs/H1_H2_RESULTS.md`. The full record of what was done is `docs/BUILD_LOG.md`.
+The build brief is `certinia-proof-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope) and `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5). The full record of what was done is `docs/BUILD_LOG.md`.
 
 Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
 
@@ -21,6 +21,18 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make test` | simulator tests, hand-built gate cases, ledger and forward differential tests |
 | `make redteam` | re-plants errors with the isolated planter's script and scores each library level |
 | `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
+| `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
+| `make ui` | rebuilds the demo page's data and serves the page at `http://localhost:8765` |
+
+The runs that call models cost money and are not part of any `make` target. They run under the system `python3` (which has the `anthropic` package), stop at a spending limit, log every call, and skip anything already done, so a rerun resumes:
+
+| Command | What it runs |
+|---|---|
+| `python3 experiments/m3_extract.py --partition test --seeds 1 2 3` | the extraction agent (add `--text authored` for the model-written contracts) |
+| `python3 experiments/m4_propose.py --partition test --seeds 1 2 3` | the proposing agent on 71 month ends |
+| `python3 experiments/judge.py --partition test --sample 500 --held-out 30` | H1 arm (c): a judge with no solver |
+| `python3 experiments/m4_judge.py --seeds 1` | the judge on the proposing agent's postings |
+| `python3 experiments/h4_adversary.py --attempts 6` | the adversarial agent against six gates (`--probes` for the scripted probes) |
 
 Python 3.9 or later. Tests are plain scripts, so pytest is not required.
 
@@ -52,11 +64,12 @@ The library has three nested levels, so results can be reported side by side:
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
 | `gate/` | `gate.py`: verdicts, counterexamples, certificates |
 | `tests/` | hand-built cases, differential tests, planted-error scorer |
-| `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`), and `results/` |
-| `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md`, `H1_H2_RESULTS.md`, `BUILD_LOG.md` |
+| `extract/` | the terms format given to the extraction agent (`schema.md`) and the field-by-field comparison behind the confirm step (`diff.py`) |
+| `agent/` | the proposing agent's prompt and parser |
+| `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`); extraction (`m3_*.py`), proposing agent (`m4_*.py`), judge (`judge.py`), H3 (`h3_growth.py`), H4 (`h4_*.py`, `gate_worker.py`), H5 (`h5_downside.py`), spending cap and cost log (`budget.py`, `cost_log.py`), real-contract download (`real_*.py`), and `results/` |
+| `ui/` | the demo page (`index.html`, works offline) and the script that builds its data from the real gate and the saved results (`build_data.py`) |
+| `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md`, `H1_H2_RESULTS.md`, `M3_TO_H5_RESULTS.md`, `REAL_CONTRACTS.md`, `BUILD_LOG.md` |
 | `data/v1/` | generated contracts: `terms.json` (the answer key), `history.json`, `ledger.json`, `meta.json`, `text/` |
-
-`extract/`, `agent/` and `ui/` are empty until milestones 3, 4 and 7.
 
 ## How independence is kept
 
@@ -67,6 +80,8 @@ The experiments ask whether a spec library catches errors, so the answer key, th
 | Contract semantics (`docs/SEMANTICS.md`), sampler, invariant library, gate | main session (Claude Fable 5.2) | everything |
 | Ledger simulator (`generator/oracle.py`) | separate context, Claude Opus | `docs/SEMANTICS.md` and `core/` only |
 | Planted errors (`tests/redteam/plant.py`) | separate context, Claude Sonnet | semantics, action format, simulator, data. Not the library or gate |
+| Planted extraction misreadings (`tests/redteam/plant_extraction.py`, `plant_terms.py`) | two separate contexts, Claude Sonnet | the terms format and the contracts. Not the library or gate |
+| Extraction agent, proposing agent, judge, adversary | one isolated API call each (Haiku, Sonnet or Opus 5.5) | only what their prompts say: never the library, the gate, the simulator or the semantics file |
 | Model-written contract text (`text/authored.md`, 11 pilot contracts) | one isolated Claude Fable 5.2 call per contract | the term sheet and the style digest only |
 | Style reference for contract text | separate context, from 14 real SEC-filed contracts | public web only |
 

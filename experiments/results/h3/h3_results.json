@@ -1,0 +1,589 @@
+{
+  "library_level": "curated",
+  "units": 19,
+  "test": {
+    "contracts": 36,
+    "postings": 272,
+    "postings_in_library_contracts": 162
+  },
+  "dev": {
+    "contracts": 84,
+    "postings": 674
+  },
+  "most_needed_first": {
+    "order": [
+      "rt.core",
+      "rt.rollover",
+      "rt.true_up",
+      "tm.core",
+      "fp.core",
+      "rt.set_retainer",
+      "tm.set_rate",
+      "rt.judgment",
+      "fp.holdback",
+      "fp.rebaseline",
+      "rt.set_overage",
+      "rt.set_rollover",
+      "tm.judgment",
+      "tm.set_cap",
+      "fp.add_scope",
+      "fp.extend",
+      "rt.extend",
+      "fp.judgment",
+      "tm.extend"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "unit": "rt.core",
+        "label": "Retainer: monthly fee and included hours",
+        "test_rate": 0.0,
+        "test_gain": 0.0,
+        "dev_rate": 0.0,
+        "dev_gain": 0.0,
+        "test_contract_rate": 0.0,
+        "dev_postings_needing_it": 290,
+        "test_postings_needing_it": 106,
+        "values_to_confirm_per_contract": 3,
+        "rules": [
+          "RT-1",
+          "RT-2",
+          "RT-4",
+          "RT-5",
+          "SH-1",
+          "SH-2"
+        ]
+      },
+      {
+        "step": 2,
+        "unit": "rt.rollover",
+        "label": "Retainer: rollover",
+        "test_rate": 0.0,
+        "test_gain": 0.0,
+        "dev_rate": 0.0,
+        "dev_gain": 0.0,
+        "test_contract_rate": 0.0,
+        "dev_postings_needing_it": 290,
+        "test_postings_needing_it": 106,
+        "values_to_confirm_per_contract": 2.8,
+        "rules": [
+          "RT-1",
+          "RT-2",
+          "RT-4",
+          "RT-5",
+          "SH-1",
+          "SH-2"
+        ]
+      },
+      {
+        "step": 3,
+        "unit": "rt.true_up",
+        "label": "Retainer: true-up",
+        "test_rate": 0.1948529411764706,
+        "test_gain": 0.1948529411764706,
+        "dev_rate": 0.09940652818991098,
+        "dev_gain": 0.09940652818991098,
+        "test_contract_rate": 0.1111111111111111,
+        "dev_postings_needing_it": 290,
+        "test_postings_needing_it": 106,
+        "values_to_confirm_per_contract": 2,
+        "rules": [
+          "RT-1",
+          "RT-2",
+          "RT-4",
+          "RT-5",
+          "SH-1",
+          "SH-2"
+        ]
+      },
+      {
+        "step": 4,
+        "unit": "tm.core",
+        "label": "Time and materials: rate card and cap",
+        "test_rate": 0.3492647058823529,
+        "test_gain": 0.15441176470588233,
+        "dev_rate": 0.1572700296735905,
+        "dev_gain": 0.05786350148367951,
+        "test_contract_rate": 0.2222222222222222,
+        "dev_postings_needing_it": 188,
+        "test_postings_needing_it": 73,
+        "values_to_confirm_per_contract": 8.4,
+        "rules": [
+          "SH-1",
+          "SH-2",
+          "TM-1",
+          "TM-2",
+          "TM-3",
+          "TM-4"
+        ]
+      },
+      {
+        "step": 5,
+        "unit": "fp.core",
+        "label": "Fixed price: fee and milestones",
+        "test_rate": 0.3639705882352941,
+        "test_gain": 0.01470588235294118,
+        "dev_rate": 0.1913946587537092,
+        "dev_gain": 0.03412462908011871,
+        "test_contract_rate": 0.25,
+        "dev_postings_needing_it": 102,
+        "test_postings_needing_it": 48,
+        "values_to_confirm_per_contract": 10.1,
+        "rules": [
+          "FP-1",
+          "FP-2",
+          "FP-3",
+          "FP-4",
+          "FP-5",
+          "SH-1",
+          "SH-2",
+          "SH-3"
+        ]
+      },
+      {
+        "step": 6,
+        "unit": "rt.set_retainer",
+        "label": "Retainer change: fee or hours",
+        "test_rate": 0.375,
+        "test_gain": 0.011029411764705899,
+        "dev_rate": 0.21216617210682492,
+        "dev_gain": 0.020771513353115723,
+        "test_contract_rate": 0.2777777777777778,
+        "dev_postings_needing_it": 85,
+        "test_postings_needing_it": 22,
+        "values_to_confirm_per_contract": 3.8,
+        "rules": []
+      },
+      {
+        "step": 7,
+        "unit": "tm.set_rate",
+        "label": "Time and materials change: rates",
+        "test_rate": 0.41544117647058826,
+        "test_gain": 0.04044117647058826,
+        "dev_rate": 0.27596439169139464,
+        "dev_gain": 0.06379821958456972,
+        "test_contract_rate": 0.3611111111111111,
+        "dev_postings_needing_it": 82,
+        "test_postings_needing_it": 14,
+        "values_to_confirm_per_contract": 11.8,
+        "rules": []
+      },
+      {
+        "step": 8,
+        "unit": "rt.judgment",
+        "label": "Retainer: judgment clause",
+        "test_rate": 0.41544117647058826,
+        "test_gain": 0.0,
+        "dev_rate": 0.34124629080118696,
+        "dev_gain": 0.06528189910979232,
+        "test_contract_rate": 0.3611111111111111,
+        "dev_postings_needing_it": 51,
+        "test_postings_needing_it": 0,
+        "values_to_confirm_per_contract": 1,
+        "rules": []
+      },
+      {
+        "step": 9,
+        "unit": "fp.holdback",
+        "label": "Fixed price: holdback",
+        "test_rate": 0.43014705882352944,
+        "test_gain": 0.01470588235294118,
+        "dev_rate": 0.36350148367952523,
+        "dev_gain": 0.02225519287833827,
+        "test_contract_rate": 0.3611111111111111,
+        "dev_postings_needing_it": 50,
+        "test_postings_needing_it": 22,
+        "values_to_confirm_per_contract": 2,
+        "rules": [
+          "FP-5"
+        ]
+      },
+      {
+        "step": 10,
+        "unit": "fp.rebaseline",
+        "label": "Fixed price change: re-baseline",
+        "test_rate": 0.4411764705882353,
+        "test_gain": 0.011029411764705843,
+        "dev_rate": 0.3694362017804154,
+        "dev_gain": 0.005934718100890191,
+        "test_contract_rate": 0.3888888888888889,
+        "dev_postings_needing_it": 41,
+        "test_postings_needing_it": 16,
+        "values_to_confirm_per_contract": 5.6,
+        "rules": []
+      },
+      {
+        "step": 11,
+        "unit": "rt.set_overage",
+        "label": "Retainer change: overage rate",
+        "test_rate": 0.4411764705882353,
+        "test_gain": 0.0,
+        "dev_rate": 0.3887240356083086,
+        "dev_gain": 0.019287833827893175,
+        "test_contract_rate": 0.3888888888888889,
+        "dev_postings_needing_it": 35,
+        "test_postings_needing_it": 15,
+        "values_to_confirm_per_contract": 3,
+        "rules": []
+      },
+      {
+        "step": 12,
+        "unit": "rt.set_rollover",
+        "label": "Retainer change: rollover limit",
+        "test_rate": 0.45588235294117646,
+        "test_gain": 0.01470588235294118,
+        "dev_rate": 0.40801186943620177,
+        "dev_gain": 0.019287833827893175,
+        "test_contract_rate": 0.4166666666666667,
+        "dev_postings_needing_it": 35,
+        "test_postings_needing_it": 13,
+        "values_to_confirm_per_contract": 3.5,
+        "rules": []
+      },
+      {
+        "step": 13,
+        "unit": "tm.judgment",
+        "label": "Time and materials: judgment clause",
+        "test_rate": 0.45588235294117646,
+        "test_gain": 0.0,
+        "dev_rate": 0.4495548961424332,
+        "dev_gain": 0.041543026706231445,
+        "test_contract_rate": 0.4166666666666667,
+        "dev_postings_needing_it": 34,
+        "test_postings_needing_it": 0,
+        "values_to_confirm_per_contract": 1,
+        "rules": []
+      },
+      {
+        "step": 14,
+        "unit": "tm.set_cap",
+        "label": "Time and materials change: cap",
+        "test_rate": 0.4742647058823529,
+        "test_gain": 0.01838235294117646,
+        "dev_rate": 0.4732937685459941,
+        "dev_gain": 0.023738872403560873,
+        "test_contract_rate": 0.4444444444444444,
+        "dev_postings_needing_it": 34,
+        "test_postings_needing_it": 10,
+        "values_to_confirm_per_contract": 4,
+        "rules": []
+      },
+      {
+        "step": 15,
+        "unit": "fp.add_scope",
+        "label": "Fixed price change: added scope",
+        "test_rate": 0.5294117647058824,
+        "test_gain": 0.05514705882352944,
+        "dev_rate": 0.49554896142433236,
+        "dev_gain": 0.02225519287833827,
+        "test_contract_rate": 0.5555555555555556,
+        "dev_postings_needing_it": 30,
+        "test_postings_needing_it": 25,
+        "values_to_confirm_per_contract": 6.4,
+        "rules": []
+      },
+      {
+        "step": 16,
+        "unit": "fp.extend",
+        "label": "Fixed price change: term extension",
+        "test_rate": 0.5367647058823529,
+        "test_gain": 0.007352941176470562,
+        "dev_rate": 0.5222551928783383,
+        "dev_gain": 0.02670623145400597,
+        "test_contract_rate": 0.5833333333333334,
+        "dev_postings_needing_it": 26,
+        "test_postings_needing_it": 4,
+        "values_to_confirm_per_contract": 3,
+        "rules": []
+      },
+      {
+        "step": 17,
+        "unit": "rt.extend",
+        "label": "Retainer change: term extension",
+        "test_rate": 0.5625,
+        "test_gain": 0.02573529411764708,
+        "dev_rate": 0.5489614243323442,
+        "dev_gain": 0.026706231454005858,
+        "test_contract_rate": 0.6111111111111112,
+        "dev_postings_needing_it": 18,
+        "test_postings_needing_it": 7,
+        "values_to_confirm_per_contract": 3,
+        "rules": []
+      },
+      {
+        "step": 18,
+        "unit": "fp.judgment",
+        "label": "Fixed price: judgment clause",
+        "test_rate": 0.5955882352941176,
+        "test_gain": 0.03308823529411764,
+        "dev_rate": 0.5578635014836796,
+        "dev_gain": 0.008902077151335397,
+        "test_contract_rate": 0.6666666666666666,
+        "dev_postings_needing_it": 13,
+        "test_postings_needing_it": 9,
+        "values_to_confirm_per_contract": 2,
+        "rules": []
+      },
+      {
+        "step": 19,
+        "unit": "tm.extend",
+        "label": "Time and materials change: term extension",
+        "test_rate": 0.5955882352941176,
+        "test_gain": 0.0,
+        "dev_rate": 0.5771513353115727,
+        "dev_gain": 0.01928783382789312,
+        "test_contract_rate": 0.6666666666666666,
+        "dev_postings_needing_it": 13,
+        "test_postings_needing_it": 0,
+        "values_to_confirm_per_contract": 6,
+        "rules": []
+      }
+    ],
+    "test_curve": [
+      0.0,
+      0.0,
+      0.0,
+      0.1948529411764706,
+      0.3492647058823529,
+      0.3639705882352941,
+      0.375,
+      0.41544117647058826,
+      0.41544117647058826,
+      0.43014705882352944,
+      0.4411764705882353,
+      0.4411764705882353,
+      0.45588235294117646,
+      0.45588235294117646,
+      0.4742647058823529,
+      0.5294117647058824,
+      0.5367647058823529,
+      0.5625,
+      0.5955882352941176,
+      0.5955882352941176
+    ],
+    "gate_runs_checked": 5440
+  },
+  "greedy_on_dev": {
+    "order": [
+      "tm.core",
+      "tm.set_rate",
+      "tm.judgment",
+      "fp.core",
+      "tm.set_cap",
+      "fp.holdback",
+      "tm.extend",
+      "fp.rebaseline",
+      "fp.add_scope",
+      "fp.extend",
+      "fp.judgment",
+      "rt.true_up",
+      "rt.rollover",
+      "rt.core",
+      "rt.judgment",
+      "rt.set_retainer",
+      "rt.set_rollover",
+      "rt.set_overage",
+      "rt.extend"
+    ],
+    "test_curve": [
+      0.0,
+      0.15441176470588236,
+      0.1948529411764706,
+      0.1948529411764706,
+      0.20955882352941177,
+      0.22794117647058823,
+      0.2426470588235294,
+      0.2426470588235294,
+      0.2536764705882353,
+      0.3088235294117647,
+      0.3161764705882353,
+      0.3492647058823529,
+      0.3492647058823529,
+      0.3492647058823529,
+      0.5441176470588235,
+      0.5441176470588235,
+      0.5551470588235294,
+      0.5588235294117647,
+      0.5698529411764706,
+      0.5955882352941176
+    ],
+    "dev_curve": [
+      0.0,
+      0.057863501483679525,
+      0.12166172106824925,
+      0.1632047477744807,
+      0.19732937685459942,
+      0.22106824925816024,
+      0.2433234421364985,
+      0.2626112759643917,
+      0.2685459940652819,
+      0.29080118694362017,
+      0.31750741839762614,
+      0.3264094955489614,
+      0.3264094955489614,
+      0.3264094955489614,
+      0.4258160237388724,
+      0.4807121661721068,
+      0.5118694362017804,
+      0.5311572700296736,
+      0.5504451038575667,
+      0.5771513353115727
+    ]
+  },
+  "random_orders": {
+    "n": 1000,
+    "seed": 20261128,
+    "test_curve": [
+      {
+        "mean": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      {
+        "mean": 0.010455882352941178,
+        "p10": 0.0,
+        "p90": 0.014705882352941176
+      },
+      {
+        "mean": 0.019371323529411764,
+        "p10": 0.0,
+        "p90": 0.15441176470588236
+      },
+      {
+        "mean": 0.028338235294117647,
+        "p10": 0.0,
+        "p90": 0.15441176470588236
+      },
+      {
+        "mean": 0.03964705882352941,
+        "p10": 0.0,
+        "p90": 0.15441176470588236
+      },
+      {
+        "mean": 0.05258088235294118,
+        "p10": 0.0,
+        "p90": 0.17279411764705882
+      },
+      {
+        "mean": 0.06493382352941177,
+        "p10": 0.0,
+        "p90": 0.1948529411764706
+      },
+      {
+        "mean": 0.08076470588235295,
+        "p10": 0.0,
+        "p90": 0.1948529411764706
+      },
+      {
+        "mean": 0.09750367647058823,
+        "p10": 0.0,
+        "p90": 0.21323529411764705
+      },
+      {
+        "mean": 0.11961764705882352,
+        "p10": 0.0,
+        "p90": 0.22794117647058823
+      },
+      {
+        "mean": 0.14466176470588235,
+        "p10": 0.0,
+        "p90": 0.2536764705882353
+      },
+      {
+        "mean": 0.17298161764705883,
+        "p10": 0.0,
+        "p90": 0.33088235294117646
+      },
+      {
+        "mean": 0.20375367647058823,
+        "p10": 0.0,
+        "p90": 0.39705882352941174
+      },
+      {
+        "mean": 0.24140441176470587,
+        "p10": 0.051470588235294115,
+        "p90": 0.4264705882352941
+      },
+      {
+        "mean": 0.28317279411764706,
+        "p10": 0.10294117647058823,
+        "p90": 0.4632352941176471
+      },
+      {
+        "mean": 0.3347610294117647,
+        "p10": 0.1948529411764706,
+        "p90": 0.5036764705882353
+      },
+      {
+        "mean": 0.38954779411764706,
+        "p10": 0.22794117647058823,
+        "p90": 0.5404411764705882
+      },
+      {
+        "mean": 0.4473198529411765,
+        "p10": 0.30514705882352944,
+        "p90": 0.5698529411764706
+      },
+      {
+        "mean": 0.5172022058823529,
+        "p10": 0.3492647058823529,
+        "p90": 0.5955882352941176
+      },
+      {
+        "mean": 0.5955882352941176,
+        "p10": 0.5955882352941176,
+        "p90": 0.5955882352941176
+      }
+    ]
+  },
+  "final_test_rate": 0.5955882352941176,
+  "final_test_contract_rate": 0.6666666666666666,
+  "gain_first_half_of_units": 0.43014705882352944,
+  "gain_second_half_of_units": 0.1654411764705882,
+  "tail": [
+    {
+      "missing": "contract shape 'hybrid'",
+      "test_postings": 45,
+      "test_contracts": 5,
+      "gain_if_written": 0.16544117647058823
+    },
+    {
+      "missing": "clause 'annual_escalator'",
+      "test_postings": 39,
+      "test_contracts": 2,
+      "gain_if_written": 0.14338235294117646
+    },
+    {
+      "missing": "clause 'upfront_deposit'",
+      "test_postings": 11,
+      "test_contracts": 2,
+      "gain_if_written": 0.04044117647058824
+    },
+    {
+      "missing": "clause 'monthly_minimum'",
+      "test_postings": 11,
+      "test_contracts": 2,
+      "gain_if_written": 0.04044117647058824
+    },
+    {
+      "missing": "clause 'volume_discount'",
+      "test_postings": 4,
+      "test_contracts": 1,
+      "gain_if_written": 0.014705882352941176
+    }
+  ],
+  "model_written_spec_cost": {
+    "claude-sonnet-5-5": {
+      "calls": 120,
+      "mean_usd_per_contract": 0.05749133333333333
+    },
+    "claude-haiku-5-5": {
+      "calls": 121,
+      "mean_usd_per_contract": 0.013410123966942149
+    },
+    "claude-opus-5-5": {
+      "calls": 120,
+      "mean_usd_per_contract": 0.236387425
+    }
+  }
+}

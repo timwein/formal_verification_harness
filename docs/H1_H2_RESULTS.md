@@ -24,6 +24,8 @@ Three things qualify that, in order of weight:
 - **On contracts outside the library's coverage, the models over-block.** They caught nearly every planted error but wrongly rejected about a quarter of correct postings (82% for Opus on the two held-out fixed-price contracts). The library answers UNKNOWN there.
 - **Only postings were tested.** Schedules, change orders and re-plans proved over every future were not part of H1.
 
+**Update, 29 Nov 2026:** arm (c) has since been run (one seed) and is in `experiments/results/h1/H1_H2_TABLES.md` and `docs/M3_TO_H5_RESULTS.md`: a judge with no solver caught 99% of the planted errors at every tier. The rest of this document is as written on 28 Nov.
+
 Arm (c), pure judgment with no solver, was not run: it needs one call per action with the full project history, which this connection could not carry, and the stop rule made it secondary. No extraction agent, proposing agent or adversarial agent has been built.
 
 ## 1. What each arm saw
@@ -178,7 +180,7 @@ It does not show:
 
 ## 8. Where it stops, and the decision that is yours
 
-Not done because of the stop rule: arm (c), the extraction agent and confirm step, the proposing agent, H3, H4, H5, the adversarial agent, and the demo UI.
+Not done because of the stop rule: arm (c), the extraction agent and confirm step, the proposing agent, H3, H4, H5, the adversarial agent, and the demo UI. (All of these were built or run on 28 and 29 Nov; see `docs/M3_TO_H5_RESULTS.md`.)
 
 The remaining experiments were designed to measure a moat in the spec library. If the spec is cheap to reconstruct, the questions that are still open are different ones: whether the confirm step and the gate around a model-written spec are where the value sits, how a model-written spec fails on real contract text, and whether an adversary can steer the spec-writing or extraction step. The model-written-text check is now done. The remaining check on the biggest caveat is the same arm (b) run on a few real contracts with hand-confirmed answer keys.
 

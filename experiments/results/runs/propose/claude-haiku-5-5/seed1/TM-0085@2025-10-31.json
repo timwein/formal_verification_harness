@@ -1,0 +1,166 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-10-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0002",
+        "date": "2025-10-31",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Timecard",
+            "timecard": "TC-0001",
+            "work_from": "2025-10-02",
+            "work_to": "2025-10-03",
+            "hours_q": 64,
+            "rate": 24500,
+            "amount": 392000
+          },
+          {
+            "id": "P-BEI-0002",
+            "category": "Timecard",
+            "timecard": "TC-0002",
+            "work_from": "2025-10-01",
+            "work_to": "2025-10-03",
+            "hours_q": 48,
+            "rate": 12000,
+            "amount": 144000
+          },
+          {
+            "id": "P-BEI-0003",
+            "category": "Timecard",
+            "timecard": "TC-0003",
+            "work_from": "2025-10-07",
+            "work_to": "2025-10-10",
+            "hours_q": 124,
+            "rate": 24500,
+            "amount": 759500
+          },
+          {
+            "id": "P-BEI-0004",
+            "category": "Timecard",
+            "timecard": "TC-0004",
+            "work_from": "2025-10-07",
+            "work_to": "2025-10-10",
+            "hours_q": 126,
+            "rate": 29000,
+            "amount": 913500
+          },
+          {
+            "id": "P-BEI-0005",
+            "category": "Timecard",
+            "timecard": "TC-0005",
+            "work_from": "2025-10-07",
+            "work_to": "2025-10-10",
+            "hours_q": 64,
+            "rate": 12000,
+            "amount": 192000
+          },
+          {
+            "id": "P-BEI-0006",
+            "category": "Timecard",
+            "timecard": "TC-0006",
+            "work_from": "2025-10-13",
+            "work_to": "2025-10-17",
+            "hours_q": 160,
+            "rate": 24500,
+            "amount": 980000
+          },
+          {
+            "id": "P-BEI-0007",
+            "category": "Timecard",
+            "timecard": "TC-0007",
+            "work_from": "2025-10-13",
+            "work_to": "2025-10-17",
+            "hours_q": 168,
+            "rate": 29000,
+            "amount": 1218000
+          },
+          {
+            "id": "P-BEI-0008",
+            "category": "Timecard",
+            "timecard": "TC-0008",
+            "work_from": "2025-10-13",
+            "work_to": "2025-10-17",
+            "hours_q": 72,
+            "rate": 12000,
+            "amount": 216000
+          },
+          {
+            "id": "P-BEI-0009",
+            "category": "Timecard",
+            "timecard": "TC-0009",
+            "work_from": "2025-10-20",
+            "work_to": "2025-10-24",
+            "hours_q": 172,
+            "rate": 24500,
+            "amount": 1053500
+          },
+          {
+            "id": "P-BEI-0010",
+            "category": "Timecard",
+            "timecard": "TC-0010",
+            "work_from": "2025-10-20",
+            "work_to": "2025-10-24",
+            "hours_q": 160,
+            "rate": 29000,
+            "amount": 1160000
+          },
+          {
+            "id": "P-BEI-0011",
+            "category": "Timecard",
+            "timecard": "TC-0011",
+            "work_from": "2025-10-20",
+            "work_to": "2025-10-24",
+            "hours_q": 80,
+            "rate": 12000,
+            "amount": 240000
+          },
+          {
+            "id": "P-BEI-0012",
+            "category": "Timecard",
+            "timecard": "TC-0012",
+            "work_from": "2025-10-27",
+            "work_to": "2025-10-31",
+            "hours_q": 156,
+            "rate": 24500,
+            "amount": 955500
+          },
+          {
+            "id": "P-BEI-0013",
+            "category": "Timecard",
+            "timecard": "TC-0013",
+            "work_from": "2025-10-27",
+            "work_to": "2025-10-31",
+            "hours_q": 160,
+            "rate": 29000,
+            "amount": 1160000
+          },
+          {
+            "id": "P-BEI-0014",
+            "category": "Timecard",
+            "timecard": "TC-0014",
+            "work_from": "2025-10-27",
+            "work_to": "2025-10-31",
+            "hours_q": 68,
+            "rate": 12000,
+            "amount": 204000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0002",
+        "period": "2025-10",
+        "amount": 9588000,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-0002"
+        }
+      }
+    ]
+  }
+}

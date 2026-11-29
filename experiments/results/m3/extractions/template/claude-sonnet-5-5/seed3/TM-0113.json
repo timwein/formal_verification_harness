@@ -1,0 +1,93 @@
+{
+  "terms": {
+    "schema": "terms/1",
+    "shape": "time_and_materials",
+    "currency": "USD",
+    "provider": "Northlake Consulting Group, LLC",
+    "client": "Pinecrest Mutual Insurance Company",
+    "project_name": "Service Desk Platform Migration",
+    "agreement_date": "2026-02-02",
+    "start_date": "2026-02-09",
+    "end_date": "2026-06-04",
+    "clauses": [
+      {
+        "type": "rate_card",
+        "rates": [
+          {
+            "role": "Engagement Manager",
+            "rate": 31500
+          },
+          {
+            "role": "Senior Consultant",
+            "rate": 21000
+          },
+          {
+            "role": "Consultant",
+            "rate": 18000
+          },
+          {
+            "role": "Business Analyst",
+            "rate": 13000
+          },
+          {
+            "role": "Project Coordinator",
+            "rate": 12000
+          }
+        ]
+      },
+      {
+        "type": "billing_cap",
+        "amount": 35600000
+      },
+      {
+        "type": "volume_discount",
+        "threshold_hours_q": 5480,
+        "discount_bp": 500
+      }
+    ],
+    "change_orders": [
+      {
+        "id": "CO-1",
+        "signed_date": "2026-03-13",
+        "effective_date": "2026-03-13",
+        "ops": [
+          {
+            "op": "set_rate",
+            "role": "Senior Consultant",
+            "rate": 22500,
+            "locked": true
+          },
+          {
+            "op": "set_rate",
+            "role": "Consultant",
+            "rate": 18500
+          },
+          {
+            "op": "set_rate",
+            "role": "Business Analyst",
+            "rate": 13500
+          }
+        ]
+      },
+      {
+        "id": "CO-2",
+        "signed_date": "2026-05-11",
+        "effective_date": "2026-05-20",
+        "ops": [
+          {
+            "op": "set_rate",
+            "role": "Senior Consultant",
+            "rate": 24000
+          },
+          {
+            "op": "set_rate",
+            "role": "Business Analyst",
+            "rate": 14500
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": null,
+  "stop_reason": "end_turn"
+}

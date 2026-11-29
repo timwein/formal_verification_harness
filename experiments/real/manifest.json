@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "blue-shield-mcorp-2012",
+  "kind": "fixed_price",
+  "title": "Consulting Agreement with fixed-fee Statement of Work (MCorp Consulting / Blue Shield of California), exhibit 10.22",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1535079/000100201413000137/exh10-22.htm"
+ },
+ {
+  "slug": "klever-qualzoom-2010",
+  "kind": "fixed_price",
+  "title": "Software Development Statement of Work (Klever Marketing / Qualzoom), exhibit 10",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/866439/000092881610001317/b_kleverex106.htm"
+ },
+ {
+  "slug": "blackline-tucker-2026",
+  "kind": "time_and_materials",
+  "title": "Executive Consulting Agreement with Statement of Work #1 (BlackLine Systems / Therese Tucker), exhibit 10.1",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001666134/000162828026051856/ex10120260731consultingagr.htm"
+ },
+ {
+  "slug": "swapadebt-sudjam-2008",
+  "kind": "time_and_materials",
+  "title": "Production specifications Statement of Work (Swap-a-Debt / Sudjam), exhibit 10.6",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/846377/000121390009000245/fs1a5ex10vi_swapadebt.htm"
+ },
+ {
+  "slug": "wright-county-sierra-cedar-2022",
+  "kind": "time_and_materials",
+  "title": "Oracle Cloud implementation Statement of Work, Attachment A (Wright County, Minnesota / Sierra-Cedar), board agenda attachment",
+  "source": "Wright County, Minnesota agenda centre",
+  "url": "https://www.wrightcountymn.gov/AgendaCenter/ViewFile/Item/11360?fileID=25266"
+ },
+ {
+  "slug": "quovadx-rangell-2006",
+  "kind": "retainer",
+  "title": "Consulting Agreement, monthly retainer (Quovadx / Mark Rangell), exhibit 10.1",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1094561/000095013406017494/d39546exv10w1.htm"
+ },
+ {
+  "slug": "hyperdynamics-cfo-2005",
+  "kind": "retainer",
+  "title": "CFO Agreement engagement letter (Clear Financial Solutions / Hyperdynamics), exhibit 10.12",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/937136/000123174206000024/ex1012.htm"
+ },
+ {
+  "slug": "barkbox-prehype-sow-2012",
+  "kind": "retainer",
+  "title": "Independent Contractor Agreement with Statement of Work No. 1 (Barkbox / Prehype), exhibit 10.26",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1819574/000119312521023037/d20034dex1026.htm"
+ },
+ {
+  "slug": "barkbox-prehype-amendment-2017",
+  "kind": "retainer",
+  "title": "First Amendment to Statement of Work No. 1 (Barkbox / Prehype), exhibit 10.27",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1819574/000119312521023037/d20034dex1027.htm"
+ },
+ {
+  "slug": "epcylon-blackswan-2015",
+  "kind": "fixed_price",
+  "title": "Statement of Work with milestone payments (Epcylon Technologies / Black Swan Diagnostics), exhibit 10.1",
+  "source": "SEC EDGAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1464766/000106299315000477/exhibit10-1.htm"
+ }
+]

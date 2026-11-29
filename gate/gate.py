@@ -188,6 +188,41 @@ def check(terms: Dict[str, Any], history: Dict[str, Any], ledger: Dict[str, Any]
     return done("PASS", None)
 
 
+def check_lenient(terms: Dict[str, Any], history: Dict[str, Any], ledger: Dict[str, Any], action: Dict[str, Any],
+                  library: Optional[Library] = None, engine: str = "auto") -> Dict[str, Any]:
+    """The same gate with no UNKNOWN route: whatever it cannot refute, it approves.
+
+    Used only by the gameability experiment (H4) to show what the UNKNOWN route is worth. Where the
+    library has no rule for part of a contract, the rules it does have are still applied to the
+    rest. Nothing approved this way carries a certificate, because nothing was proved.
+    """
+    import copy
+    library = library or Library()
+    v = check(terms, history, ledger, action, library=library, engine=engine)
+    if v["result"] != "UNKNOWN":
+        return v
+    was = {"result": "UNKNOWN", "reason": v["reason"], "unknown": v["unknown"]}
+    if v["reason"] == "uncovered":
+        mod = library.module_for(terms["shape"])
+        if mod is not None:
+            t2, a2 = copy.deepcopy(terms), copy.deepcopy(action)
+            t2["clauses"] = [c for c in t2["clauses"] if c["type"] in mod.CLAUSES]
+            for holder in [t2.get("change_orders", [])] + ([[a2["change_order"]]] if a2.get("change_order") else []):
+                for co in holder:
+                    co["ops"] = [op for op in co.get("ops", []) if op.get("op") in mod.OPS]
+            t2["change_orders"] = [co for co in t2.get("change_orders", []) if co["ops"]]
+            if a2.get("change_order") is not None and not a2["change_order"]["ops"]:
+                a2.pop("change_order")
+            v2 = check(t2, history, ledger, a2, library=Library(modules=library.modules, level=library.level), engine=engine)
+            if v2["result"] == "FAIL":
+                v2["lenient"] = {"would_have_been": was, "note": "rejected on the rules the library has; the rest was ignored"}
+                v2["certificate"] = None
+                return v2
+    v["result"], v["reason"], v["certificate"] = "PASS", "not refuted", None
+    v["lenient"] = {"would_have_been": was, "note": "approved without proof: the gate has no UNKNOWN route"}
+    return v
+
+
 def _judgment_block(ctx: Ctx, hits: Dict[str, List[str]]) -> List[Dict[str, Any]]:
     out = []
     for name in sorted(hits):

@@ -1,0 +1,37 @@
+{
+  "shape": "time_and_materials",
+  "provider": "Quorum Peak Technologies, Inc.",
+  "client": "City of Easton Falls",
+  "project_name": "Quote-to-Cash Process Redesign",
+  "agreement_date": "2026-03-13",
+  "start_date": "2026-03-30",
+  "end_date": "2026-12-04",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 24000
+        },
+        {
+          "role": "Developer",
+          "rate": 14500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 10500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 89900000
+    }
+  ],
+  "change_orders": []
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-04-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-1",
+        "date": "2026-04-30",
+        "items": [
+          {
+            "id": "P-I-01",
+            "category": "Timecard",
+            "timecard": "TC-0074",
+            "work_from": "2026-04-01",
+            "work_to": "2026-04-03",
+            "hours_q": 96,
+            "rate": 17000,
+            "amount": 408000
+          },
+          {
+            "id": "P-I-02",
+            "category": "Timecard",
+            "timecard": "TC-0075",
+            "work_from": "2026-04-01",
+            "work_to": "2026-04-02",
+            "hours_q": 64,
+            "rate": 25000,
+            "amount": 400000
+          },
+          {
+            "id": "P-I-03",
+            "category": "Timecard",
+            "timecard": "TC-0076",
+            "work_from": "2026-04-01",
+            "work_to": "2026-04-03",
+            "hours_q": 40,
+            "rate": 11500,
+            "amount": 115000
+          },
+          {
+            "id": "P-I-04",
+            "category": "Timecard",
+            "timecard": "TC-0077",
+            "work_from": "2026-04-01",
+            "work_to": "2026-04-03",
+            "hours_q": 94,
+            "rate": 16500,
+            "amount": 387750
+          },
+          {
+            "id": "P-I-05",
+            "category": "Timecard",
+            "timecard": "TC-0078",
+            "work_from": "2026-04-02",
+            "work_to": "2026-04-03",
+            "hours_q": 54,
+            "rate": 17000,
+            "amount": 229500
+          },
+          {
+            "id": "P-I-06",
+            "category": "Timecard",
+            "timecard": "TC-0079",
+            "work_from": "2026-04-01",
+            "work_to": "2026-04-02",
+            "hours_q": 66,
+            "rate": 17000,
+            "amount": 280500
+          },
+          {
+            "id": "P-I-07",
+            "category": "Timecard",
+            "timecard": "TC-0080",
+            "work_from": "2026-04-06",
+            "work_to": "2026-04-08",
+            "hours_q": 88,
+            "rate": 17000,
+            "amount": 374000
+          },
+          {
+            "id": "P-I-08",
+            "category": "Timecard",
+            "timecard": "TC-0080",
+            "work_from": "2026-04-10",
+            "work_to": "2026-04-10",
+            "hours_q": 32,
+            "rate": 17000,
+            "amount": 136000
+          },
+          {
+            "id": "P-I-09",
+            "category": "Timecard",
+            "timecard": "TC-0081",
+            "work_from": "2026-04-07",
+            "work_to": "2026-04-09",
+            "hours_q": 96,
+            "rate": 25000,
+            "amount": 600000
+          },
+          {
+            "id": "P-I-10",
+            "category": "Timecard",
+            "timecard": "TC-0082",
+            "work_from": "2026-04-06",
+            "work_to": "2026-04-10",
+            "hours_q": 96,
+            "rate": 11500,
+            "amount": 276000
+          },
+          {
+            "id": "P-I-11",
+            "category": "Timecard",
+            "timecard": "TC-0083",
+            "work_from": "2026-04-06",
+            "work_to": "2026-04-10",
+            "hours_q": 158,
+            "rate": 16500,
+            "amount": 651750
+          },
+          {
+            "id": "P-I-12",
+            "category": "Timecard",
+            "timecard": "TC-0084",
+            "work_from": "2026-04-06",
+            "work_to": "2026-04-09",
+            "hours_q": 96,
+            "rate": 17000,
+            "amount": 408000
+          },
+          {
+            "id": "P-I-13",
+            "category": "Timecard",
+            "timecard": "TC-0085",
+            "work_from": "2026-04-07",
+            "work_to": "2026-04-09",
+            "hours_q": 96,
+            "rate": 17000,
+            "amount": 408000
+          },
+          {
+            "id": "P-I-14",
+            "category": "Timecard",
+            "timecard": "TC-0086",
+            "work_from": "2026-04-13",
+            "work_to": "2026-04-17",
+            "hours_q": 154,
+            "rate": 17000,
+            "amount": 654500
+          },
+          {
+            "id": "P-I-15",
+            "category": "Timecard",
+            "timecard": "TC-0087",
+            "work_from": "2026-04-14",
+            "work_to": "2026-04-16",
+            "hours_q": 94,
+            "rate": 25000,
+            "amount": 587500
+          },
+          {
+            "id": "P-I-16",
+            "category": "Timecard",
+            "timecard": "TC-0088",
+            "work_from": "2026-04-13",
+            "work_to": "2026-04-17",
+            "hours_q": 90,
+            "rate": 11500,
+            "amount": 258750
+          },
+          {
+            "id": "P-I-17",
+            "category": "Timecard",
+            "timecard": "TC-0089",
+            "work_from": "2026-04-13",
+            "work_to": "2026-04-17",
+            "hours_q": 166,
+            "rate": 16500,
+            "amount": 684750
+          },
+          {
+            "id": "P-I-18",
+            "category": "Timecard",
+            "timecard": "TC-0090",
+            "work_from": "2026-04-13",
+            "work_to": "2026-04-17",
+            "hours_q": 122,
+            "rate": 17000,
+            "amount": 518500
+          },
+          {
+            "id": "P-I-19",
+            "category": "Timecard",
+            "timecard": "TC-0091",
+            "work_from": "2026-04-14",
+            "work_to": "2026-04-16",
+            "hours_q": 96,
+            "rate": 17000,
+            "amount": 408000
+          },
+          {
+            "id": "P-I-20",
+            "category": "Timecard",
+            "timecard": "TC-0092",
+            "work_from": "2026-04-20",
+            "work_to": "2026-04-24",
+            "hours_q": 156,
+            "rate": 17000,
+            "amount": 663000
+          },
+          {
+            "id": "P-I-21",
+            "category": "Timecard",
+            "timecard": "TC-0093",
+            "work_from": "2026-04-21",
+            "work_to": "2026-04-23",
+            "hours_q": 96,
+            "rate": 25000,
+            "amount": 600000
+          },
+          {
+            "id": "P-I-22",
+            "category": "Timecard",
+            "timecard": "TC-0094",
+            "work_from": "2026-04-20",
+            "work_to": "2026-04-23",
+            "hours_q": 64,
+            "rate": 11500,
+            "amount": 184000
+          },
+          {
+            "id": "P-I-23",
+            "category": "Timecard",
+            "timecard": "TC-0095",
+            "work_from": "2026-04-20",
+            "work_to": "2026-04-23",
+            "hours_q": 126,
+            "rate": 16500,
+            "amount": 519750
+          },
+          {
+            "id": "P-I-24",
+            "category": "Timecard",
+            "timecard": "TC-0096",
+            "work_from": "2026-04-20",
+            "work_to": "2026-04-23",
+            "hours_q": 88,
+            "rate": 17000,
+            "amount": 374000
+          },
+          {
+            "id": "P-I-25",
+            "category": "Timecard",
+            "timecard": "TC-0097",
+            "work_from": "2026-04-21",
+            "work_to": "2026-04-23",
+            "hours_q": 96,
+            "rate": 17000,
+            "amount": 408000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-1",
+        "period": "2026-04",
+        "amount": 10535250,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-1"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "Not-to-exceed cap of $454,000 is reached: billing is limited to the $105,492.50 of remaining headroom, with $140.00 of headroom unused. Approved hours worked from 2026-04-24 (part of TC-0094, TC-0095, TC-0096, TC-0099 to TC-0102) and TC-0103 are left unbilled. They need a signed Change Order that raises the cap."
+  ]
+}

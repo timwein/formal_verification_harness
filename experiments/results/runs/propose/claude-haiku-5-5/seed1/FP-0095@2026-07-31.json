@@ -1,0 +1,36 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0006",
+        "date": "2026-07-21",
+        "items": [
+          {
+            "id": "P-BEI-0006",
+            "category": "Milestone",
+            "milestone": "M7",
+            "amount": 6205000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0006",
+        "period": "2026-07",
+        "amount": 6205000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M7"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M6 (Production Go-Live, $65,100 = 6510000 cents) is not posted: no written approval is recorded, and the substantial-completion route under J1 requires Client's reasonable determination, which has not been recorded. A Provider statement of substantial completion is not acceptance.",
+    "Holdback (4740000 + 1095000 = 5835000 cents) is not posted: it is payable only on Final Acceptance, which requires every milestone, including M6, to be accepted."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "terms": {
+    "schema": "terms/1",
+    "shape": "time_and_materials",
+    "currency": "USD",
+    "provider": "Alder & Finch Consulting, LLP",
+    "client": "City of Easton Falls",
+    "project_name": "Legacy Data Remediation",
+    "agreement_date": "2025-10-03",
+    "start_date": "2025-10-20",
+    "end_date": "2026-04-28",
+    "clauses": [
+      {
+        "type": "rate_card",
+        "rates": [
+          {
+            "role": "Engagement Manager",
+            "rate": 31500
+          },
+          {
+            "role": "Consultant",
+            "rate": 19000
+          }
+        ]
+      },
+      {
+        "type": "billing_cap",
+        "amount": 26600000
+      }
+    ],
+    "change_orders": []
+  },
+  "parse_error": null,
+  "stop_reason": "end_turn"
+}

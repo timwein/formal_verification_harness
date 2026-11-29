@@ -1,0 +1,47 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-09-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2026-09-30",
+        "items": [
+          {
+            "id": "P-IT-0001",
+            "category": "Milestone",
+            "milestone": "M2",
+            "amount": 10000000
+          },
+          {
+            "id": "P-IT-0002",
+            "category": "Milestone",
+            "milestone": "M1",
+            "amount": 15000000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-09",
+        "amount": 10000000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M2"
+        }
+      },
+      {
+        "id": "P-RT-0002",
+        "period": "2026-09",
+        "amount": 15000000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M1"
+        }
+      }
+    ]
+  }
+}

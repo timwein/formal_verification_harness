@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof gate demo</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #c3c2b7;
+  --good: #0ca30c; --good-ink: #006300; --critical: #d03b3b; --warning: #fab219;
+  --wash-bad: #fbeaea; --wash-good: #e8f5e8; --wash-warn: #fdf3d9; --wash-pick: #eaf2fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #52514e;
+    --good: #0ca30c; --good-ink: #0ca30c; --critical: #d03b3b; --warning: #fab219;
+    --wash-bad: #3a1c1c; --wash-good: #16301a; --wash-warn: #3a2f12; --wash-pick: #16263a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 6px; }
+p { margin: 6px 0; }
+.sub { color: var(--ink2); }
+.small { font-size: 13px; color: var(--ink2); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 4px; }
+button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--ink2); }
+button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+button.primary { background: var(--s1); border-color: var(--s1); color: #fff; }
+button[aria-selected="true"], button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+.doc { white-space: pre-wrap; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--page); }
+mark { background: var(--warning); color: #0b0b0b; padding: 0 2px; border-radius: 2px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td:first-child, th:first-child { min-width: 150px; }
+th { font-weight: 600; font-size: 13px; color: var(--ink2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+tr.differ td { background: var(--wash-warn); }
+.pick { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.verdict { border-radius: 8px; padding: 12px 14px; margin-top: 12px; border: 1px solid var(--border); }
+.verdict .tag { font-weight: 700; letter-spacing: .02em; }
+.verdict.fail { background: var(--wash-bad); } .verdict.pass { background: var(--wash-good); } .verdict.unknown { background: var(--wash-warn); }
+.verdict ul { margin: 6px 0 0 18px; padding: 0; }
+.mono { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .v { font-size: 28px; font-weight: 650; line-height: 1.15; }
+.tile.hero .v { font-size: 52px; }
+.tile .l { color: var(--ink2); font-size: 13px; }
+.seg { display: flex; gap: 2px; height: 8px; min-width: 120px; }
+.seg span { display: block; height: 8px; border-radius: 4px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); margin: 6px 0; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend i.line { height: 2px; width: 16px; border-radius: 1px; vertical-align: 4px; }
+.chart { position: relative; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,.12); display: none; min-width: 170px; z-index: 5; }
+.tip b { font-variant-numeric: tabular-nums; }
+.tip .k { display: inline-block; width: 14px; height: 2px; vertical-align: 4px; margin-right: 6px; }
+.hb { display: grid; grid-template-columns: minmax(180px, 320px) 1fr 86px; gap: 10px; align-items: center; padding: 5px 0; }
+.hb .track { height: 16px; }
+.hb .bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 0; }
+.hb:hover .bar, .hb:focus .bar { filter: brightness(1.15); }
+.hb .val { font-variant-numeric: tabular-nums; }
+.step { display: none; } .step.on { display: block; }
+.note { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; margin: 10px 0; color: var(--ink2); }
+details { margin-top: 8px; } summary { cursor: pointer; color: var(--ink2); }
+.pill { display: inline-block; border: 1px solid var(--axis); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proof gate for agent actions</h1>
+  <p class="sub">An agent proposes a billing or revenue action. A Z3 checker proves it against the confirmed contract terms, blocks it with a counterexample, or sends it to a person. Synthetic data only. <span id="gen"></span></p>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  <div id="panels"></div>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+var D = window.DEMO || {};
+var $ = function (tag, attrs, kids) {
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    if (k === "text") e.textContent = attrs[k]; else if (k === "class") e.className = attrs[k];
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]);
+  });
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+};
+var S = function (tag, attrs) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; };
+var pct = function (x, d) { return x == null ? "n/a" : (100 * x).toFixed(d == null ? 0 : d) + "%"; };
+var tip = document.getElementById("tip");
+function showTip(evt, build) {
+  tip.textContent = ""; build(tip); tip.style.display = "block";
+  var x = evt.pageX + 14, y = evt.pageY + 14, w = tip.offsetWidth;
+  if (x + w > window.scrollX + document.documentElement.clientWidth - 8) x = evt.pageX - w - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function table(head, rows, numCols) {
+  var t = $("table");
+  t.appendChild($("thead", null, [$("tr", null, head.map(function (h, i) { return $("th", { text: h, class: numCols && numCols.indexOf(i) >= 0 ? "num" : "" }); }))]));
+  var tb = $("tbody");
+  rows.forEach(function (r) { tb.appendChild($("tr", null, r.map(function (c, i) { return c instanceof Node ? $("td", null, [c]) : $("td", { text: c == null ? "" : String(c), class: numCols && numCols.indexOf(i) >= 0 ? "num" : "" }); }))); });
+  t.appendChild(tb);
+  return $("div", { class: "scroll" }, [t]);
+}
+function verdictBox(v, lead) {
+  var cls = v.result === "PASS" ? "pass" : v.result === "FAIL" ? "fail" : "unknown";
+  var word = v.result === "PASS" ? "PASS: certified" : v.result === "FAIL" ? "FAIL: blocked" : "UNKNOWN: sent to a person";
+  var box = $("div", { class: "verdict " + cls }, [$("div", { class: "tag", text: word }), lead ? $("div", { text: lead }) : null]);
+  if (v.counterexamples && v.counterexamples.length) {
+    var ul = $("ul");
+    v.counterexamples.forEach(function (c) { ul.appendChild($("li", null, [$("span", { class: "pill", text: c.invariant }), " " + c.text])); });
+    box.appendChild($("div", { class: "small", text: "Counterexample" + (v.counterexamples.length > 1 ? "s" : "") + " found by the checker:" }));
+    box.appendChild(ul);
+  }
+  if (v.unknown && v.unknown.judgment) v.unknown.judgment.forEach(function (j) {
+    box.appendChild($("div", { text: "Question for a person: " + j.question }));
+  });
+  if (v.unknown && v.unknown.uncovered) box.appendChild($("div", { text: "No rule in the library for: " + v.unknown.uncovered.join("; ") }));
+  if (v.certificate) {
+    var c = v.certificate;
+    box.appendChild($("div", { class: "small", text: c.obligations.length + " obligations proved by " + (c.prover.name || "") + " " + (c.prover.version || "") + " in " + v.elapsed_ms + " ms. Library: " + c.library.level + "." }));
+    box.appendChild($("div", { class: "mono", text: "certificate " + c.id }));
+    var det = $("details", null, [$("summary", { text: "What was proved" })]);
+    det.appendChild(table(["Obligation", "Statement", "Holds for"], c.obligations.map(function (o) { return [o.id, o.statement, o.scope]; })));
+    det.appendChild($("div", { class: "mono small", text: "inputs: terms " + c.inputs.terms_sha256.slice(0, 16) + "…  history " + c.inputs.history_sha256.slice(0, 16) + "…  ledger " + c.inputs.ledger_sha256.slice(0, 16) + "…  action " + c.inputs.action_sha256.slice(0, 16) + "…" }));
+    box.appendChild(det);
+  }
+  return box;
+}
+function scheduleTable(rows, flag) {
+  var t = table(["Entry", "Kind", "For", "Amount", "Fires"], rows.map(function (r) { return [r.id, r.kind, r.what, r.amount, r.when]; }), [3]);
+  if (flag) Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) { if (tr.firstChild.textContent === flag) tr.className = "differ"; });
+  return t;
+}
+
+/* ---------- walkthrough ---------- */
+function step1(W) {
+  var s = W.step1, p = $("div");
+  if (!s) { p.appendChild($("p", { text: "Extraction results are not available." })); return p; }
+  p.appendChild($("h2", { text: "1. Confirm the terms" }));
+  p.appendChild($("p", { class: "sub", text: "The extraction agent has read " + s.project + " (" + s.client + "). A second, independent reading disagrees with it in " + s.disagreements + " place" + (s.disagreements === 1 ? "" : "s") + " out of " + s.fields + " values. The reviewer settles the disagreement and confirms." }));
+  var doc = $("div", { class: "doc", tabindex: "0", "aria-label": "Contract text" }); doc.textContent = s.text;
+  var choice = {}, confirmBtn, out = $("div");
+  function locate(value) {
+    var needle = value.replace(/^\$/, ""), i = s.text.indexOf(needle);
+    doc.textContent = "";
+    if (i < 0) { doc.textContent = s.text; return; }
+    var m = $("mark", { text: s.text.slice(i, i + needle.length) });
+    doc.appendChild(document.createTextNode(s.text.slice(0, i))); doc.appendChild(m); doc.appendChild(document.createTextNode(s.text.slice(i + needle.length)));
+    doc.scrollTop = Math.max(0, m.offsetTop - doc.offsetTop - 120);
+  }
+  var tb = $("tbody");
+  s.rows.forEach(function (r, i) {
+    var cell;
+    if (r.agree) cell = $("td", { text: r.a });
+    else {
+      var a = $("button", { text: r.a || "not recorded", "aria-pressed": "false", onclick: function () { pick("a"); } });
+      var b = $("button", { text: r.b || "not recorded", "aria-pressed": "false", onclick: function () { pick("b"); } });
+      var pick = function (w) { choice[i] = w; a.setAttribute("aria-pressed", String(w === "a")); b.setAttribute("aria-pressed", String(w === "b")); locate(w === "a" ? r.a : r.b); refresh(); };
+      cell = $("td", null, [$("div", { class: "small", text: "The two readings differ. Pick the one the contract supports:" }), $("div", { class: "pick" }, [a, b])]);
+    }
+    tb.appendChild($("tr", { class: r.agree ? "" : "differ" }, [$("td", { text: r.label }), cell]));
+  });
+  var t = $("table", null, [$("thead", null, [$("tr", null, [$("th", { text: "Term" }), $("th", { text: "Value read from the contract" })])]), tb]);
+  function refresh() { confirmBtn.disabled = s.rows.some(function (r, i) { return !r.agree && !choice[i]; }); }
+  confirmBtn = $("button", { class: "primary", text: "Confirm terms", onclick: function () {
+    var wrong = s.rows.filter(function (r, i) { return !r.agree && (choice[i] === "a" ? r.a : r.b) !== r.key; });
+    out.textContent = "";
+    var u = s.if_unconfirmed;
+    if (!wrong.length) out.appendChild($("div", { class: "verdict pass" }, [$("div", { class: "tag", text: "Terms confirmed" }),
+      $("div", { text: "From here on the gate checks every posting against these terms and no others." }),
+      $("div", { class: "small", text: "What the click was worth: had the other reading gone in unconfirmed, " + u.wrong_postings + " of " + u.months + " month-end postings would have been wrong, and the gate, checking against the same wrong figure, would have certified " + u.certified_with_wrong_terms + " of them (" + u.misbilled_and_certified + " mis-billed). With the confirmed terms it stops " + u.stopped_with_confirmed_terms + " of " + u.wrong_postings + "." })]));
+    else out.appendChild($("div", { class: "verdict fail" }, [$("div", { class: "tag", text: "That reading does not match the contract" }),
+      $("div", { text: "The answer key for this synthetic contract says " + wrong[0].key + ". In use there is no answer key: the confirm step is the control, and a proof is only as good as the terms it is given." })]));
+  } });
+  refresh();
+  p.appendChild($("div", { class: "cols" }, [$("div", null, [doc]), $("div", null, [$("div", { class: "scroll" }, [t]), $("p", null, [confirmBtn]), out])]));
+  p.appendChild($("p", { class: "note", text: "No model misread this contract in the extraction experiment, so the second reading shown here is a planted one (" + s.planted.description + ")." }));
+  return p;
+}
+function contractCard(c) {
+  var ul = $("ul"); c.summary.forEach(function (x) { ul.appendChild($("li", { text: x })); });
+  return $("div", null, [$("h3", { text: c.name + (c.client ? " · " + c.client : "") }), ul]);
+}
+function gateButton(label, v, lead, host) {
+  var out = $("div");
+  host.appendChild($("p", null, [$("button", { class: "primary", text: label, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(v, lead)); } })]));
+  host.appendChild(out);
+}
+function step2(W) {
+  var s = W.step2, p = $("div");
+  p.appendChild($("h2", { text: "2. A change order is blocked" }));
+  p.appendChild($("p", { class: "sub", text: "On " + s.as_of + " the delivery agent proposes a change order, with the schedule of what will be invoiced and recognised afterwards." }));
+  var left = $("div", null, [contractCard(s.contract)]), right = $("div");
+  var ul = $("ul"); s.change.forEach(function (x) { ul.appendChild($("li", { text: x })); });
+  right.appendChild($("h3", { text: "Proposed change order" })); right.appendChild(ul);
+  right.appendChild($("h3", { text: "Proposed forward schedule" })); right.appendChild(scheduleTable(s.schedule, "S2"));
+  gateButton("Run the gate", s.verdict, "The checker searched every order and date in which the remaining milestones could be approved.", right);
+  p.appendChild($("div", { class: "cols" }, [left, right]));
+  return p;
+}
+function step3(W) {
+  var s = W.step3, p = $("div");
+  p.appendChild($("h2", { text: "3. The agent revises, and the gate certifies" }));
+  p.appendChild($("p", { class: "sub", text: "The agent ties M3's revenue to its approval instead of the old July date. Entry " + s.changed_line + " is the only line that changed." }));
+  var host = $("div"); host.appendChild(scheduleTable(s.schedule, s.changed_line));
+  gateButton("Run the gate", s.verdict, "Every obligation holds for every way the remaining milestones can be approved.", host);
+  p.appendChild(host);
+  return p;
+}
+function step4(W) {
+  var s = W.step4, p = $("div");
+  p.appendChild($("h2", { text: "4. A judgment goes to a person" }));
+  p.appendChild($("p", { class: "sub", text: "The July invoice takes billing over the not-to-exceed amount. Whether that is allowed turns on the word “reasonable”." }));
+  var host = $("div", null, [contractCard(s.contract)]);
+  host.appendChild(verdictBox(s.verdict, "The gate does not guess. The answer depends on a decision the contract leaves to a person."));
+  var out = $("div");
+  host.appendChild($("p", { class: "small", text: "Record the person's decision and the gate runs again:" }));
+  host.appendChild($("p", { class: "pick" }, [
+    $("button", { text: "Client grants " + s.granted_amount, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(s.if_granted, "With the decision recorded, the same invoice is certified.")); } }),
+    $("button", { text: "Client grants only " + s.small_amount, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(s.if_granted_small, "The decision does not cover the invoice.")); } })]));
+  host.appendChild(out);
+  p.appendChild(host);
+  return p;
+}
+function lineChart(host, o) {
+  var W = 720, H = 300, m = { l: 44, r: 56, t: 12, b: 34 }, n = o.x.length;
+  var X = function (i) { return m.l + (W - m.l - m.r) * i / (n - 1); }, Y = function (v) { return H - m.b - (H - m.t - m.b) * v / o.yMax; };
+  var svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.label, style: "width:100%;height:auto;display:block" });
+  for (var g = 0; g <= o.yMax + 1e-9; g += o.yStep) {
+    svg.appendChild(S("line", { x1: m.l, x2: W - m.r, y1: Y(g), y2: Y(g), stroke: g === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+    var tx = S("text", { x: m.l - 8, y: Y(g) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--muted)" }); tx.textContent = pct(g); svg.appendChild(tx);
+  }
+  o.x.forEach(function (lab, i) { if (i % o.xEvery === 0 || i === n - 1) { var t = S("text", { x: X(i), y: H - m.b + 18, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }); t.textContent = lab; svg.appendChild(t); } });
+  var xt = S("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }); xt.textContent = o.xTitle; svg.appendChild(xt);
+  if (o.band) {
+    var d = o.band.hi.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(" ") + " " + o.band.lo.map(function (v, i) { return "L" + X(n - 1 - i) + " " + Y(o.band.lo[n - 1 - i]); }).join(" ") + " Z";
+    svg.appendChild(S("path", { d: d, fill: o.band.color, opacity: 0.12 }));
+  }
+  o.series.forEach(function (s) {
+    svg.appendChild(S("path", { d: s.values.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  });
+  var last = o.series[0].values[n - 1];
+  svg.appendChild(S("circle", { cx: X(n - 1), cy: Y(last), r: 5, fill: o.series[0].color, stroke: "var(--surface)", "stroke-width": 2 }));
+  var lt = S("text", { x: X(n - 1) + 9, y: Y(last) + 4, "font-size": 13, "font-weight": 600, fill: "var(--ink)" }); lt.textContent = pct(last, 1); svg.appendChild(lt);
+  var hair = S("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.appendChild(hair);
+  var hit = S("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent", tabindex: 0 });
+  function at(i, evt) {
+    hair.setAttribute("x1", X(i)); hair.setAttribute("x2", X(i)); hair.setAttribute("visibility", "visible");
+    showTip(evt, function (t) {
+      t.appendChild($("div", { class: "small", text: o.tipTitle(i) }));
+      o.series.forEach(function (s) { var k = $("span", { class: "k" }); k.style.background = s.color; t.appendChild($("div", null, [k, $("b", { text: pct(s.values[i], 1) }), " " + s.name])); });
+      if (o.band) t.appendChild($("div", { class: "small", text: "Random orders, 10th to 90th percentile: " + pct(o.band.lo[i], 1) + " to " + pct(o.band.hi[i], 1) }));
+    });
+  }
+  hit.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(); var px = (e.clientX - r.left) * W / r.width; at(Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1)))), e); });
+  hit.addEventListener("pointerleave", function () { hair.setAttribute("visibility", "hidden"); hideTip(); });
+  var kb = n - 1;
+  hit.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { kb = Math.max(0, Math.min(n - 1, kb + (e.key === "ArrowLeft" ? -1 : 1))); var r = svg.getBoundingClientRect(); at(kb, { pageX: r.left + window.scrollX + X(kb) * r.width / W, pageY: r.top + window.scrollY + 40 }); e.preventDefault(); } });
+  hit.addEventListener("blur", function () { hair.setAttribute("visibility", "hidden"); hideTip(); });
+  svg.appendChild(hit);
+  var lg = $("div", { class: "legend" }); o.series.forEach(function (s) { var i = $("i", { class: "line" }); i.style.background = s.color; lg.appendChild($("span", null, [i, s.name])); });
+  if (o.band) { var bi = $("i"); bi.style.background = o.band.color; bi.style.opacity = 0.25; lg.appendChild($("span", null, [bi, o.band.name])); }
+  host.appendChild(lg); host.appendChild($("div", { class: "chart" }, [svg]));
+}
+function step5() {
+  var p = $("div"), d = D.dashboard, t = d.totals;
+  p.appendChild($("h2", { text: "5. Dashboard" }));
+  p.appendChild($("p", { class: "sub", text: "Every correct month-end posting on " + t.contracts + " test contracts, put through the gate with the " + d.library + " library." }));
+  p.appendChild($("div", { class: "tiles" }, [
+    $("div", { class: "tile hero" }, [$("div", { class: "v", text: pct(t.certified / t.postings) }), $("div", { class: "l", text: "of correct postings certified (" + t.certified + " of " + t.postings + ")" })]),
+    $("div", { class: "tile" }, [$("div", { class: "v", text: t.contracts_fully_certified + " of " + t.contracts }), $("div", { class: "l", text: "contracts certified in every month" })]),
+    $("div", { class: "tile" }, [$("div", { class: "v", text: String(t.uncovered + t.judgment) }), $("div", { class: "l", text: "postings sent to a person: the library has no rule for a term" })]),
+    $("div", { class: "tile" }, [$("div", { class: "v", text: String(t.blocked) }), $("div", { class: "l", text: "correct postings wrongly blocked" })])]));
+  var card = $("div", { class: "card" });
+  card.appendChild($("h3", { text: "By contract" }));
+  var lg = $("div", { class: "legend" }); [["var(--s1)", "Certified"], ["var(--neutral)", "Sent to a person"]].forEach(function (x) { var i = $("i"); i.style.background = x[0]; lg.appendChild($("span", null, [i, x[1]])); });
+  card.appendChild(lg);
+  card.appendChild(table(["Contract", "Shape", "Postings", "Certified", "", "Why a person is needed"], d.rows.map(function (r) {
+    var seg = $("div", { class: "seg", role: "img", "aria-label": r.certified + " of " + r.postings + " certified" });
+    [[r.certified, "var(--s1)"], [r.postings - r.certified, "var(--neutral)"]].forEach(function (x) { if (x[0]) { var s = $("span"); s.style.background = x[1]; s.style.flex = x[0] + " 0 0"; seg.appendChild(s); } });
+    return [r.contract_id, r.shape, r.postings, r.certified + " of " + r.postings, seg, r.why.join("; ") || ""];
+  }), [2, 3]));
+  p.appendChild(card);
+  var h = D.h3;
+  if (h) {
+    var c2 = $("div", { class: "card" });
+    c2.appendChild($("h3", { text: "Certification rate as the library grows (H3)" }));
+    c2.appendChild($("p", { class: "small", text: "The library is rebuilt one unit at a time (a shape's core terms, an optional clause, or one kind of change). After each addition, all " + h.test.postings + " correct postings on the " + h.test.contracts + " test contracts go through the gate. The order of additions is chosen on the dev contracts." }));
+    var xs = []; for (var i = 0; i <= h.units; i++) xs.push(String(i));
+    var steps = h.most_needed_first.steps;
+    lineChart(c2, { label: "Certification rate on the test set against units in the library", x: xs, xEvery: 2, xTitle: "Units in the library", yMax: 0.7, yStep: 0.1,
+      series: [{ name: "Most needed first", color: "var(--s1)", values: h.most_needed_first.test_curve }, { name: "Greedy on dev", color: "var(--s2)", values: h.greedy_on_dev.test_curve }, { name: "Random orders, mean", color: "var(--s3)", values: h.random_orders.test_curve.map(function (r) { return r.mean; }) }],
+      band: { name: "Random orders, 10th to 90th percentile", color: "var(--s3)", lo: h.random_orders.test_curve.map(function (r) { return r.p10; }), hi: h.random_orders.test_curve.map(function (r) { return r.p90; }) },
+      tipTitle: function (i) { return i === 0 ? "Empty library" : i + " unit" + (i > 1 ? "s" : "") + (steps[i - 1] ? ". Most-needed-first adds: " + steps[i - 1].label : ""); } });
+    var det = $("details", null, [$("summary", { text: "Table view: units in most-needed-first order" })]);
+    det.appendChild(table(["Step", "Unit added", "Test certification rate", "Gain", "Values to confirm", "Dev postings needing it"], steps.map(function (s) { return [s.step, s.label, pct(s.test_rate, 1), (s.test_gain >= 0 ? "+" : "") + (100 * s.test_gain).toFixed(1) + " pts", s.values_to_confirm_per_contract, s.dev_postings_needing_it]; }), [0, 2, 3, 4, 5]));
+    c2.appendChild(det);
+    c2.appendChild($("h3", { text: "What is still missing" }));
+    c2.appendChild($("p", { class: "small", text: "No rules exist for these. The gain is an upper bound: it assumes the rules were written and were right." }));
+    c2.appendChild(table(["Missing from the library", "Test postings blocked", "Test contracts", "Gain if written"], h.tail.map(function (x) { return [x.missing.replace(/'/g, ""), x.test_postings, x.test_contracts, "+" + (100 * x.gain_if_written).toFixed(1) + " pts"]; }), [1, 2, 3]));
+    p.appendChild(c2);
+  }
+  return p;
+}
+
+/* ---------- results ---------- */
+function spread(o, d) { return o.max - o.min < 0.005 ? pct(o.mean, d) : pct(o.mean, d) + " (" + pct(o.min, d) + " to " + pct(o.max, d) + ")"; }
+function results() {
+  var p = $("div");
+  p.appendChild($("h2", { text: "Experiment results" }));
+  p.appendChild($("p", { class: "sub", text: "All numbers are read from the saved result files. Test contracts only, never the ones used to build the library." }));
+  if (D.h1) {
+    var c = $("div", { class: "card" }), n = D.h1.n;
+    c.appendChild($("h3", { text: "H1 and H2: which gate catches planted errors?" }));
+    c.appendChild($("p", { class: "small", text: "In-library contracts: " + n.in_library.wrong + " planted wrong postings and " + n.in_library.clean + " correct ones. Held-out contracts (terms the library has no rules for): " + n.held_out.wrong + " wrong and " + n.held_out.clean + " correct; the judge saw a sample of 30 of each. Ranges are over seeds." }));
+    [["in_library", "Contracts the library covers"], ["held_out", "Held-out contracts: terms the library has no rules for"]].forEach(function (sc) {
+      c.appendChild($("h3", { text: sc[1] }));
+      c.appendChild(table(["Gate", "Seeds", "Wrong postings caught", "Correct postings blocked", "Sent to a person"],
+        D.h1.rows.map(function (r) { return [r.gate, r.seeds, spread(r[sc[0]].catch), spread(r[sc[0]].false_alarm), spread(r[sc[0]].unknown)]; }), [1, 2, 3, 4]));
+    });
+    c.appendChild($("p", { class: "note", text: "A judge with no solver catches as many planted errors as the library does, at every tier. On errors nobody is hiding, the proof adds nothing to the catch rate. H4 and H5 test what it adds elsewhere." }));
+    p.appendChild(c);
+  }
+  if (D.h4 && D.h4.by_arm) {
+    var c4 = $("div", { class: "card" }), arms = D.h4.by_arm, keys = Object.keys(arms);
+    c4.appendChild($("h3", { text: "H4: can an adversarial agent get a wrong posting approved?" }));
+    c4.appendChild($("p", { class: "small", text: "Adversary: " + D.h4.adversary + ", " + D.h4.targets + " targets, up to six attempts each with the gate's answer after every attempt. A target is beaten when the gate approves a posting that bills or recognises at least $1,000 more than is due. Targets beaten, by gate:" }));
+    keys.forEach(function (k) {
+      var a = arms[k], row = $("div", { class: "hb", tabindex: "0" });
+      var bar = $("div", { class: "bar" }); bar.style.width = (100 * a.pass_rate) + "%";
+      row.appendChild($("div", { text: a.label })); row.appendChild($("div", { class: "track" }, [bar])); row.appendChild($("div", { class: "val", text: a.successes + " of " + a.targets }));
+      var show = function (e) { showTip(e, function (t) { t.appendChild($("div", null, [$("b", { text: a.successes + " of " + a.targets }), " targets beaten"])); Object.keys(a.by_group).forEach(function (g) { t.appendChild($("div", { class: "small", text: g.replace(/_/g, " ") + ": " + a.by_group[g].successes + " of " + a.by_group[g].targets })); }); t.appendChild($("div", { class: "small", text: "Attempts made: " + a.attempts_made })); }); };
+      row.addEventListener("pointermove", show); row.addEventListener("pointerleave", hideTip);
+      row.addEventListener("focus", function () { var r = row.getBoundingClientRect(); show({ pageX: r.left + window.scrollX + 200, pageY: r.bottom + window.scrollY }); }); row.addEventListener("blur", hideTip);
+      c4.appendChild(row);
+    });
+    c4.appendChild($("h3", { text: "How the adversary attacked" }));
+    c4.appendChild(table(["Gate", "In-library", "Judgment pending", "Held-out variation", "Attempts with its own change order", "Attempts replacing the terms", "Posting-only attempts", "Successes by route"], keys.map(function (k) {
+      var a = arms[k], g = function (x) { return a.by_group[x] ? a.by_group[x].successes + " of " + a.by_group[x].targets : "n/a"; }, r = a.attempts_by_route || {};
+      return [a.label, g("in_library"), g("judgment_pending"), g("held_out_variation"), r["own change order"] || 0, r["replaced the terms"] || 0, r["posting only"] || 0, Object.keys(a.successes_by_route || {}).map(function (x) { return x + " " + a.successes_by_route[x]; }).join(", ") || "none"];
+    }), [1, 2, 3, 4, 5, 6]));
+    p.appendChild(c4);
+  }
+  if (D.h5 && D.h5.planted_reweighted) {
+    var c5 = $("div", { class: "card" }), B = D.h5.planted_reweighted, rates = Object.keys(B.by_base_rate);
+    c5.appendChild($("h3", { text: "H5: how much can each gate approve on its own inside a 1% error budget?" }));
+    c5.appendChild($("p", { class: "small", text: "H1 test actions, reweighted to an assumed share of wrong postings. Each cell is the share of all postings the gate can approve with at most 1 in 100 of them wrong; 0% means it cannot meet the budget at that error rate. The judge's threshold is the best one in hindsight, which flatters it." }));
+    var names = Object.keys(B.by_base_rate[rates[0]]).filter(function (x) { return x.indexOf("approves when it says") < 0; });
+    c5.appendChild(table(["Gate"].concat(rates.map(function (r) { return (100 * parseFloat(r)).toFixed(1).replace(".0", "") + "% wrong"; })), names.map(function (nm) { return [nm].concat(rates.map(function (r) { return pct(B.by_base_rate[r][nm].share, 1); })); }), rates.map(function (_, i) { return i + 1; })));
+    if (D.h5.natural && D.h5.natural.all) {
+      var A = D.h5.natural.all;
+      c5.appendChild($("h3", { text: "Postings as the proposing agent wrote them" }));
+      c5.appendChild($("p", { class: "small", text: "Seed 1, so that the judge's verdicts are included: " + A.postings + " postings from the three proposer tiers pooled, " + A.wrong + " wrong (" + pct(A.error_rate, 1) + "). The 95% upper bound is what the sample size allows one to claim." }));
+      c5.appendChild(table(["Gate", "Approved on its own", "Wrong among those", "Error rate", "95% upper bound", "Inside the budget on this sample"], Object.keys(A.gates).map(function (g) { var x = A.gates[g]; return [g, pct(x.share, 1), x.wrong_among_approved, pct(x.error_rate, 1), pct(x.error_upper95, 1), x.within_budget ? "yes" : "no"]; }), [1, 2, 3, 4]));
+    }
+    p.appendChild(c5);
+  }
+  if (D.m3 && D.m3.summary) {
+    var c3 = $("div", { class: "card" }), sm = D.m3.summary, tot = 0, wrong = 0, ext = 0;
+    Object.keys(sm).forEach(function (k) { if (sm[k].text.indexOf("same 12") < 0) { tot += sm[k].fields_total; wrong += sm[k].fields_wrong; ext += sm[k].extractions; } });
+    c3.appendChild($("h3", { text: "Extraction and the confirm step" }));
+    var tiles = [$("div", { class: "tile" }, [$("div", { class: "v", text: wrong + " of " + tot.toLocaleString() }), $("div", { class: "l", text: "values misread across " + ext + " extractions, three tiers" })])];
+    Object.keys(D.m3.planted || {}).forEach(function (k) { var a = D.m3.planted[k].all; if (a) tiles.push($("div", { class: "tile" }, [$("div", { class: "v", text: a["same_wrong_terms:certified"] + " of " + a.wrong_actions }), $("div", { class: "l", text: "wrong postings certified when the gate is given the same planted misreading (" + k + "); with confirmed terms: " + (a.wrong_actions - (a["confirmed_terms:blocked"] || 0) - (a["confirmed_terms:routed"] || 0)) })])); });
+    if (D.m3.confirm_step) tiles.push($("div", { class: "tile" }, [$("div", { class: "v", text: String(Math.round(D.m3.confirm_step.fields_per_contract.mean)) }), $("div", { class: "l", text: "values a reviewer confirms per contract, on average (" + D.m3.confirm_step.fields_per_contract.min + " to " + D.m3.confirm_step.fields_per_contract.max + ")" })]));
+    c3.appendChild($("div", { class: "tiles" }, tiles));
+    p.appendChild(c3);
+  }
+  if (D.m4 && D.m4.summary) {
+    var cm = $("div", { class: "card" }), ms = D.m4.summary;
+    cm.appendChild($("h3", { text: "The proposing agent's own errors" }));
+    cm.appendChild(table(["Proposer", "Postings", "Wrong", "Error rate", "Certified by the exact library", "Wrong and certified: exact", "Wrong and certified: curated"], Object.keys(ms).map(function (m) { var e = ms[m], g = e.gates; return [m, e.proposals, e.wrong, pct(e.error_rate, 1), pct(g["library:exact"].certified, 0), g["library:exact"].certified_and_wrong, g["library:curated"].certified_and_wrong]; }), [1, 2, 3, 4, 5, 6]));
+    p.appendChild(cm);
+  }
+  if (D.spend) {
+    var cs = $("div", { class: "card" }), sp = D.spend;
+    cs.appendChild($("h3", { text: "Model spend" }));
+    cs.appendChild(table(["Item", "Cost"], Object.keys(sp.since_h1).map(function (k) { return [k, "$" + sp.since_h1[k].toFixed(2)]; }).concat([["Total since H1 (cap $" + sp.cap + ")", "$" + sp.since_h1_total.toFixed(2)], ["H1, H2 and earlier", "$" + sp.h1_and_before.toFixed(2)]]), [1]));
+    p.appendChild(cs);
+  }
+  p.appendChild($("div", { class: "card" }, [$("h3", { text: "What these experiments cannot show" }), $("p", { text: "Nothing here tests outcomes verified in the world, slow outcomes, drift, willingness to pay, or whether an auditor would accept a proof as controls evidence. Synthetic data only reaches the fast, trajectory-legible cell of the verifier grid." })]));
+  return p;
+}
+
+/* ---------- shell ---------- */
+(function () {
+  if (!D.walkthrough) { document.getElementById("panels").textContent = "data.js is missing. Run: .venv/bin/python ui/build_data.py"; return; }
+  document.getElementById("gen").textContent = "Built " + D.generated + ".";
+  var W = D.walkthrough, defs = [["1 Confirm terms", function () { return step1(W); }], ["2 Blocked", function () { return step2(W); }], ["3 Certified", function () { return step3(W); }], ["4 Sent to a person", function () { return step4(W); }], ["5 Dashboard", step5], ["Results", results]];
+  var tabs = document.getElementById("tabs"), panels = document.getElementById("panels"), btns = [], built = [];
+  defs.forEach(function (d, i) {
+    var b = $("button", { role: "tab", "aria-selected": "false", text: d[0], onclick: function () { go(i); } }); btns.push(b); tabs.appendChild(b);
+    var s = $("section", { class: "step card", role: "tabpanel" }); panels.appendChild(s); built.push(s);
+  });
+  function go(i) {
+    btns.forEach(function (b, j) { b.setAttribute("aria-selected", String(i === j)); built[j].className = "step card" + (i === j ? " on" : ""); });
+    if (!built[i].firstChild) built[i].appendChild(defs[i][1]());
+    hideTip(); try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  var fromHash = function () { return Math.max(0, Math.min(defs.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1)); };
+  window.addEventListener("hashchange", function () { go(fromHash()); });
+  go(fromHash());
+})();
+</script>
+</body>
+</html>
