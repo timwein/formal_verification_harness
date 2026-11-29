@@ -18,7 +18,7 @@ On the five error types the brief names, all three levels are identical: 77 of 7
 
 The exact level's 97% is not an out-of-sample figure. I wrote those seven rules after reading which planted errors the curated level missed. A fresh planted set from a new isolated author is needed before that number can be quoted (section 7).
 
-Two things are not done. Model-written contract text exists for 11 pilot contracts only. No real contract has been downloaded; that needs your go-ahead on specific files.
+Two things are not done. Model-written contract text exists for 12 pilot contracts only. No real contract has been downloaded; that needs your go-ahead on specific files.
 
 ## 1. What was built
 
@@ -58,7 +58,7 @@ The precedence rule between change orders is not a separate invariant: it is par
 - **Judgment clauses:** 17 contracts (14%), set by `judgment_rate`. This setting moves the certification rate directly.
 - **Held-out variations:** upfront deposit, late-delivery credit, milestone removal, volume discount, monthly minimum, annual escalator.
 - **Precedence cases:** 13 contracts have a locked term; in 3 a later change order expressly overrides it and in 1 it tries to and fails.
-- **Text:** a deterministic rendering for all 120; model-written text for 11.
+- **Text:** a deterministic rendering for all 120; model-written text for 12.
 
 ## 3. Checks
 
@@ -151,7 +151,7 @@ A research agent read 14 real services contracts filed with the SEC (list in `ge
 ## 7. Open items for you
 
 1. **An out-of-sample test for the exact level.** The exact rules were written after seeing the curated misses, so 97% is in-sample. Milestone 4's planted errors should come from a new isolated author who has seen neither this planter's script nor the library, and H1 should report all three levels on that set.
-2. **Model-written text.** The forked session ran the pilot with your go-ahead: 11 of 12 contracts written by Claude Fable 5.2 in isolated calls from the term sheet and the real-contract style digest, all passing the fidelity check, $5.20 spent, 2,075 to 3,161 words each. The twelfth failed twice on the connection at no cost. The full 120 would cost about $57 and has not been run.
+2. **Model-written text.** The forked session ran the pilot with your go-ahead: 12 contracts written by Claude Fable 5.2 in isolated calls from the term sheet and the real-contract style digest, all passing the fidelity check, $5.69 spent. The full 120 would cost about $57 and has not been run.
 3. **Real contracts as test data.** The 14 candidates are listed with links. Downloading any of them needs your go-ahead per file, and each needs a hand-confirmed answer key, which fits the milestone 3 confirm step. Seven have visible figures.
 4. **Realism additions.** Cap-as-estimate contracts and deliberately inconsistent documents would make extraction harder and are not in the brief.
 

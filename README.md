@@ -2,7 +2,7 @@
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is `certinia-proof-gate-brief.md`. Milestones 1 and 2 are built; results are in `docs/M1_M2_RESULTS.md`.
+The build brief is `certinia-proof-gate-brief.md`. Milestones 1 and 2 are built; results are in `docs/M1_M2_RESULTS.md`. H1 and H2 have been run on the test partition; results are in `docs/H1_H2_RESULTS.md`. The full record of what was done is `docs/BUILD_LOG.md`.
 
 Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
 
@@ -20,6 +20,7 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make data` | regenerates `data/v1`: 120 contracts, byte-identical for the same seed |
 | `make test` | simulator tests, hand-built gate cases, ledger and forward differential tests |
 | `make redteam` | re-plants errors with the isolated planter's script and scores each library level |
+| `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
 
 Python 3.9 or later. Tests are plain scripts, so pytest is not required.
 
@@ -51,8 +52,8 @@ The library has three nested levels, so results can be reported side by side:
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
 | `gate/` | `gate.py`: verdicts, counterexamples, certificates |
 | `tests/` | hand-built cases, differential tests, planted-error scorer |
-| `experiments/` | check runner and `results/` |
-| `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md` |
+| `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`), and `results/` |
+| `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md`, `H1_H2_RESULTS.md`, `BUILD_LOG.md` |
 | `data/v1/` | generated contracts: `terms.json` (the answer key), `history.json`, `ledger.json`, `meta.json`, `text/` |
 
 `extract/`, `agent/` and `ui/` are empty until milestones 3, 4 and 7.

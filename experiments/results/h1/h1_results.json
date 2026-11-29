@@ -1,0 +1,5215 @@
+{
+  "partition": "test",
+  "text_source": "template",
+  "contracts": 36,
+  "tasks": {
+    "clean": 287,
+    "wrong": 140
+  },
+  "arms": {
+    "a:brief": {
+      "arm": "a",
+      "variant": "brief",
+      "seeds": [
+        0
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.7083333333333334,
+              "wrong_routed": 0.0,
+              "missed": 0.2916666666666667,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8974358974358975,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.7083333333333334,
+              "min": 0.7083333333333334,
+              "max": 0.7083333333333334,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.2916666666666667,
+              "min": 0.2916666666666667,
+              "max": 0.2916666666666667,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.8974358974358975,
+              "min": 0.8974358974358975,
+              "max": 0.8974358974358975,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 0.6666666666666666,
+              "wrong_routed": 0.0,
+              "missed": 0.3333333333333333,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8441558441558441,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.6666666666666666,
+              "min": 0.6666666666666666,
+              "max": 0.6666666666666666,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.3333333333333333,
+              "min": 0.3333333333333333,
+              "max": 0.3333333333333333,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.8441558441558441,
+              "min": 0.8441558441558441,
+              "max": 0.8441558441558441,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 0.6785714285714286,
+              "wrong_routed": 0.0,
+              "missed": 0.32142857142857145,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9090909090909091,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.6785714285714286,
+              "min": 0.6785714285714286,
+              "max": 0.6785714285714286,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.32142857142857145,
+              "min": 0.32142857142857145,
+              "max": 0.32142857142857145,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9090909090909091,
+              "min": 0.9090909090909091,
+              "max": 0.9090909090909091,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 0.78125,
+              "wrong_routed": 0.0,
+              "missed": 0.21875,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9278350515463918,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.78125,
+              "min": 0.78125,
+              "max": 0.78125,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.21875,
+              "min": 0.21875,
+              "max": 0.21875,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9278350515463918,
+              "min": 0.9278350515463918,
+              "max": 0.9278350515463918,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "a:curated": {
+      "arm": "a",
+      "variant": "curated",
+      "seeds": [
+        0
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.875,
+              "wrong_routed": 0.0,
+              "missed": 0.125,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9560439560439561,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.875,
+              "min": 0.875,
+              "max": 0.875,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.125,
+              "min": 0.125,
+              "max": 0.125,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9560439560439561,
+              "min": 0.9560439560439561,
+              "max": 0.9560439560439561,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 0.8055555555555556,
+              "wrong_routed": 0.0,
+              "missed": 0.19444444444444445,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9090909090909091,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.8055555555555556,
+              "min": 0.8055555555555556,
+              "max": 0.8055555555555556,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.19444444444444445,
+              "min": 0.19444444444444445,
+              "max": 0.19444444444444445,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9090909090909091,
+              "min": 0.9090909090909091,
+              "max": 0.9090909090909091,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 0.9642857142857143,
+              "wrong_routed": 0.0,
+              "missed": 0.03571428571428571,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.98989898989899,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9642857142857143,
+              "min": 0.9642857142857143,
+              "max": 0.9642857142857143,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.03571428571428571,
+              "min": 0.03571428571428571,
+              "max": 0.03571428571428571,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.98989898989899,
+              "min": 0.98989898989899,
+              "max": 0.98989898989899,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 0.875,
+              "wrong_routed": 0.0,
+              "missed": 0.125,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9587628865979382,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.875,
+              "min": 0.875,
+              "max": 0.875,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.125,
+              "min": 0.125,
+              "max": 0.125,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9587628865979382,
+              "min": 0.9587628865979382,
+              "max": 0.9587628865979382,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "a:exact": {
+      "arm": "a",
+      "variant": "exact",
+      "seeds": [
+        0
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.9895833333333334,
+              "wrong_routed": 0.0,
+              "missed": 0.010416666666666666,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9963369963369964,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9895833333333334,
+              "min": 0.9895833333333334,
+              "max": 0.9895833333333334,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.010416666666666666,
+              "min": 0.010416666666666666,
+              "max": 0.010416666666666666,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.9963369963369964,
+              "min": 0.9963369963369964,
+              "max": 0.9963369963369964,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 0.9642857142857143,
+              "wrong_routed": 0.0,
+              "missed": 0.03571428571428571,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.98989898989899,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9642857142857143,
+              "min": 0.9642857142857143,
+              "max": 0.9642857142857143,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.03571428571428571,
+              "min": 0.03571428571428571,
+              "max": 0.03571428571428571,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.98989898989899,
+              "min": 0.98989898989899,
+              "max": 0.98989898989899,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "0": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 0.0,
+              "wrong_routed": 1.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.0,
+              "unknown": 1.0,
+              "error": 0.0,
+              "correct": 0.0,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "wrong_routed": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "clean_certified": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "unknown": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            },
+            "correct": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "b:claude-haiku-5-5": {
+      "arm": "b",
+      "variant": "claude-haiku-5-5",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.96875,
+              "wrong_routed": 0.0,
+              "missed": 0.03125,
+              "false_alarm": 0.3107344632768362,
+              "clean_certified": 0.6101694915254238,
+              "unknown": 0.05128205128205128,
+              "error": 0.0,
+              "correct": 0.7362637362637363,
+              "contracts": 24
+            },
+            "2": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.8333333333333334,
+              "wrong_routed": 0.125,
+              "missed": 0.041666666666666664,
+              "false_alarm": 0.2542372881355932,
+              "clean_certified": 0.4576271186440678,
+              "unknown": 0.23076923076923078,
+              "error": 0.1575091575091575,
+              "correct": 0.5897435897435898,
+              "contracts": 24
+            },
+            "3": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 0.96875,
+              "wrong_routed": 0.0,
+              "missed": 0.03125,
+              "false_alarm": 0.423728813559322,
+              "clean_certified": 0.4689265536723164,
+              "unknown": 0.0695970695970696,
+              "error": 0.0,
+              "correct": 0.6446886446886447,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9236111111111112,
+              "min": 0.8333333333333334,
+              "max": 0.96875,
+              "sd": 0.06383602885711885,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.041666666666666664,
+              "min": 0.0,
+              "max": 0.125,
+              "sd": 0.05892556509887896,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.034722222222222224,
+              "min": 0.03125,
+              "max": 0.041666666666666664,
+              "sd": 0.004910463758239912,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.3295668549905838,
+              "min": 0.2542372881355932,
+              "max": 0.423728813559322,
+              "sd": 0.07046435756636424,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.512241054613936,
+              "min": 0.4576271186440678,
+              "max": 0.6101694915254238,
+              "sd": 0.06939934377660371,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.11721611721611722,
+              "min": 0.05128205128205128,
+              "max": 0.23076923076923078,
+              "sd": 0.08064156154314221,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.052503052503052504,
+              "min": 0.0,
+              "max": 0.1575091575091575,
+              "sd": 0.07425052891580353,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.6568986568986569,
+              "min": 0.5897435897435898,
+              "max": 0.7362637362637363,
+              "sd": 0.06043647702449125,
+              "n": 3
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.8181818181818182,
+              "wrong_routed": 0.18181818181818182,
+              "missed": 0.0,
+              "false_alarm": 0.4,
+              "clean_certified": 0.15454545454545454,
+              "unknown": 0.37012987012987014,
+              "error": 0.14935064935064934,
+              "correct": 0.34415584415584416,
+              "contracts": 12
+            },
+            "2": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.5681818181818182,
+              "wrong_routed": 0.4318181818181818,
+              "missed": 0.0,
+              "false_alarm": 0.2636363636363636,
+              "clean_certified": 0.3181818181818182,
+              "unknown": 0.42207792207792205,
+              "error": 0.4090909090909091,
+              "correct": 0.38961038961038963,
+              "contracts": 12
+            },
+            "3": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.8181818181818182,
+              "wrong_routed": 0.18181818181818182,
+              "missed": 0.0,
+              "false_alarm": 0.35454545454545455,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.38311688311688313,
+              "error": 0.17532467532467533,
+              "correct": 0.36363636363636365,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.7348484848484849,
+              "min": 0.5681818181818182,
+              "max": 0.8181818181818182,
+              "sd": 0.11785113019775792,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.26515151515151514,
+              "min": 0.18181818181818182,
+              "max": 0.4318181818181818,
+              "sd": 0.11785113019775792,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.3393939393939394,
+              "min": 0.2636363636363636,
+              "max": 0.4,
+              "sd": 0.056691778587483976,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.21818181818181817,
+              "min": 0.15454545454545454,
+              "max": 0.3181818181818182,
+              "sd": 0.07158188976374373,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.3917748917748918,
+              "min": 0.37012987012987014,
+              "max": 0.42207792207792205,
+              "sd": 0.022073677548020695,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.2445887445887446,
+              "min": 0.14935064935064934,
+              "max": 0.4090909090909091,
+              "sd": 0.11680292262538565,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.3658008658008658,
+              "min": 0.34415584415584416,
+              "max": 0.38961038961038963,
+              "sd": 0.018619751660265433,
+              "n": 3
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 0.9444444444444444,
+              "wrong_routed": 0.0,
+              "missed": 0.05555555555555555,
+              "false_alarm": 0.3170731707317073,
+              "clean_certified": 0.6829268292682927,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8051948051948052,
+              "contracts": 9
+            },
+            "2": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 0.9722222222222222,
+              "wrong_routed": 0.0,
+              "missed": 0.027777777777777776,
+              "false_alarm": 0.34146341463414637,
+              "clean_certified": 0.6097560975609756,
+              "unknown": 0.025974025974025976,
+              "error": 0.0,
+              "correct": 0.7792207792207793,
+              "contracts": 9
+            },
+            "3": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 0.9166666666666666,
+              "wrong_routed": 0.0,
+              "missed": 0.08333333333333333,
+              "false_alarm": 0.2682926829268293,
+              "clean_certified": 0.7317073170731707,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8181818181818182,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9444444444444444,
+              "min": 0.9166666666666666,
+              "max": 0.9722222222222222,
+              "sd": 0.022680460581325734,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.05555555555555555,
+              "min": 0.027777777777777776,
+              "max": 0.08333333333333333,
+              "sd": 0.022680460581325723,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.3089430894308943,
+              "min": 0.2682926829268293,
+              "max": 0.34146341463414637,
+              "sd": 0.03041997875425969,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.6747967479674797,
+              "min": 0.6097560975609756,
+              "max": 0.7317073170731707,
+              "sd": 0.05011718701600794,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.008658008658008658,
+              "min": 0.0,
+              "max": 0.025974025974025976,
+              "sd": 0.012244273267299524,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.800865800865801,
+              "min": 0.7792207792207793,
+              "max": 0.8181818181818182,
+              "sd": 0.016197651024995423,
+              "n": 3
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2727272727272727,
+              "clean_certified": 0.7272727272727273,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8235294117647058,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.6363636363636364,
+              "min": 0.2727272727272727,
+              "max": 0.8181818181818182,
+              "sd": 0.25712973861329,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.36363636363636365,
+              "min": 0.18181818181818182,
+              "max": 0.7272727272727273,
+              "sd": 0.25712973861329,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.5882352941176471,
+              "min": 0.47058823529411764,
+              "max": 0.8235294117647058,
+              "sd": 0.16637806616154058,
+              "n": 3
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.8,
+              "wrong_routed": 0.2,
+              "missed": 0.0,
+              "false_alarm": 0.6666666666666666,
+              "clean_certified": 0.13333333333333333,
+              "unknown": 0.2,
+              "error": 0.2,
+              "correct": 0.3384615384615385,
+              "contracts": 5
+            },
+            "2": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.6,
+              "wrong_routed": 0.4,
+              "missed": 0.0,
+              "false_alarm": 0.4666666666666667,
+              "clean_certified": 0.1111111111111111,
+              "unknown": 0.4153846153846154,
+              "error": 0.4153846153846154,
+              "correct": 0.26153846153846155,
+              "contracts": 5
+            },
+            "3": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.6,
+              "wrong_routed": 0.4,
+              "missed": 0.0,
+              "false_alarm": 0.3333333333333333,
+              "clean_certified": 0.24444444444444444,
+              "unknown": 0.4153846153846154,
+              "error": 0.4153846153846154,
+              "correct": 0.35384615384615387,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.6666666666666666,
+              "min": 0.6,
+              "max": 0.8,
+              "sd": 0.09428090415820636,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.33333333333333337,
+              "min": 0.2,
+              "max": 0.4,
+              "sd": 0.09428090415820635,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.4888888888888889,
+              "min": 0.3333333333333333,
+              "max": 0.6666666666666666,
+              "sd": 0.13698697784375502,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.16296296296296295,
+              "min": 0.1111111111111111,
+              "max": 0.24444444444444444,
+              "sd": 0.05832598425193934,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.3435897435897436,
+              "min": 0.2,
+              "max": 0.4153846153846154,
+              "sd": 0.10153328140114529,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.3435897435897436,
+              "min": 0.2,
+              "max": 0.4153846153846154,
+              "sd": 0.10153328140114529,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.317948717948718,
+              "min": 0.26153846153846155,
+              "max": 0.35384615384615387,
+              "sd": 0.04037952755903493,
+              "n": 3
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.8028169014084507,
+              "unknown": 0.1414141414141414,
+              "error": 0.0,
+              "correct": 0.8585858585858586,
+              "contracts": 7
+            },
+            "2": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 0.5357142857142857,
+              "wrong_routed": 0.42857142857142855,
+              "missed": 0.03571428571428571,
+              "false_alarm": 0.0,
+              "clean_certified": 0.30985915492957744,
+              "unknown": 0.6161616161616161,
+              "error": 0.43434343434343436,
+              "correct": 0.37373737373737376,
+              "contracts": 7
+            },
+            "3": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.14084507042253522,
+              "clean_certified": 0.5915492957746479,
+              "unknown": 0.1919191919191919,
+              "error": 0.0,
+              "correct": 0.7070707070707071,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.8452380952380952,
+              "min": 0.5357142857142857,
+              "max": 1.0,
+              "sd": 0.218866384652979,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.14285714285714285,
+              "min": 0.0,
+              "max": 0.42857142857142855,
+              "sd": 0.20203050891044214,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.011904761904761904,
+              "min": 0.0,
+              "max": 0.03571428571428571,
+              "sd": 0.016835875742536845,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.04694835680751174,
+              "min": 0.0,
+              "max": 0.14084507042253522,
+              "sd": 0.06639500292831432,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.568075117370892,
+              "min": 0.30985915492957744,
+              "max": 0.8028169014084507,
+              "sd": 0.2019325180056955,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.3164983164983165,
+              "min": 0.1414141414141414,
+              "max": 0.6161616161616161,
+              "sd": 0.21289474692979443,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.1447811447811448,
+              "min": 0.0,
+              "max": 0.43434343434343436,
+              "sd": 0.2047514585253976,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.6464646464646464,
+              "min": 0.37373737373737376,
+              "max": 0.8585858585858586,
+              "sd": 0.2025246227854891,
+              "n": 3
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.1282051282051282,
+              "unknown": 0.7555555555555555,
+              "error": 0.0,
+              "correct": 0.24444444444444444,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 0.5,
+              "wrong_routed": 0.5,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.5641025641025641,
+              "unknown": 0.4444444444444444,
+              "error": 0.4,
+              "correct": 0.5555555555555556,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.1794871794871795,
+              "unknown": 0.7111111111111111,
+              "error": 0.0,
+              "correct": 0.28888888888888886,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.8333333333333334,
+              "min": 0.5,
+              "max": 1.0,
+              "sd": 0.23570226039551584,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.16666666666666666,
+              "min": 0.0,
+              "max": 0.5,
+              "sd": 0.23570226039551584,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.29059829059829057,
+              "min": 0.1282051282051282,
+              "max": 0.5641025641025641,
+              "sd": 0.19452660985882123,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.6370370370370371,
+              "min": 0.4444444444444444,
+              "max": 0.7555555555555555,
+              "sd": 0.13738694067401044,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.13333333333333333,
+              "min": 0.0,
+              "max": 0.4,
+              "sd": 0.1885618083164127,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.36296296296296293,
+              "min": 0.24444444444444444,
+              "max": 0.5555555555555556,
+              "sd": 0.13738694067401044,
+              "n": 3
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 0.96875,
+              "wrong_routed": 0.0,
+              "missed": 0.03125,
+              "false_alarm": 0.6461538461538462,
+              "clean_certified": 0.35384615384615387,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.5567010309278351,
+              "contracts": 8
+            },
+            "2": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 0.9375,
+              "wrong_routed": 0.0,
+              "missed": 0.0625,
+              "false_alarm": 0.47692307692307695,
+              "clean_certified": 0.5230769230769231,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.6597938144329897,
+              "contracts": 8
+            },
+            "3": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8307692307692308,
+              "clean_certified": 0.16923076923076924,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.44329896907216493,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.96875,
+              "min": 0.9375,
+              "max": 1.0,
+              "sd": 0.02551551815399144,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03125,
+              "min": 0.0,
+              "max": 0.0625,
+              "sd": 0.02551551815399144,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.6512820512820513,
+              "min": 0.47692307692307695,
+              "max": 0.8307692307692308,
+              "sd": 0.14450259285749098,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.34871794871794876,
+              "min": 0.16923076923076924,
+              "max": 0.5230769230769231,
+              "sd": 0.14450259285749098,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.5532646048109966,
+              "min": 0.44329896907216493,
+              "max": 0.6597938144329897,
+              "sd": 0.08841704694342686,
+              "n": 3
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 0.6666666666666666,
+              "wrong_routed": 0.3333333333333333,
+              "missed": 0.0,
+              "false_alarm": 0.3333333333333333,
+              "clean_certified": 0.26666666666666666,
+              "unknown": 0.37037037037037035,
+              "error": 0.37037037037037035,
+              "correct": 0.4444444444444444,
+              "contracts": 3
+            },
+            "2": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 0.3333333333333333,
+              "wrong_routed": 0.6666666666666666,
+              "missed": 0.0,
+              "false_alarm": 0.3333333333333333,
+              "clean_certified": 0.0,
+              "unknown": 0.6666666666666666,
+              "error": 0.6666666666666666,
+              "correct": 0.14814814814814814,
+              "contracts": 3
+            },
+            "3": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 1.0,
+              "clean_certified": 0.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.4444444444444444,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.6666666666666666,
+              "min": 0.3333333333333333,
+              "max": 1.0,
+              "sd": 0.2721655269759087,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.3333333333333333,
+              "min": 0.0,
+              "max": 0.6666666666666666,
+              "sd": 0.2721655269759087,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.5555555555555556,
+              "min": 0.3333333333333333,
+              "max": 1.0,
+              "sd": 0.3142696805273545,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.08888888888888889,
+              "min": 0.0,
+              "max": 0.26666666666666666,
+              "sd": 0.12570787221094176,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.345679012345679,
+              "min": 0.0,
+              "max": 0.6666666666666666,
+              "sd": 0.27272496338733976,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.345679012345679,
+              "min": 0.0,
+              "max": 0.6666666666666666,
+              "sd": 0.27272496338733976,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.345679012345679,
+              "min": 0.14814814814814814,
+              "max": 0.4444444444444444,
+              "sd": 0.13967541356771307,
+              "n": 3
+            }
+          }
+        }
+      }
+    },
+    "b:claude-opus-5-5": {
+      "arm": "b",
+      "variant": "claude-opus-5-5",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.011299435028248588,
+              "clean_certified": 0.9887005649717514,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9926739926739927,
+              "contracts": 24
+            },
+            "2": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.011299435028248588,
+              "clean_certified": 0.9887005649717514,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9926739926739927,
+              "contracts": 24
+            },
+            "3": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.005649717514124294,
+              "clean_certified": 0.9943502824858758,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9963369963369964,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.009416195856873822,
+              "min": 0.005649717514124294,
+              "max": 0.011299435028248588,
+              "sd": 0.0026633023773504614,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9905838041431262,
+              "min": 0.9887005649717514,
+              "max": 0.9943502824858758,
+              "sd": 0.002663302377350489,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9938949938949939,
+              "min": 0.9926739926739927,
+              "max": 0.9963369963369964,
+              "sd": 0.0017267564864140294,
+              "n": 3
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2727272727272727,
+              "clean_certified": 0.7272727272727273,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8051948051948052,
+              "contracts": 12
+            },
+            "2": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2636363636363636,
+              "clean_certified": 0.7363636363636363,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8116883116883117,
+              "contracts": 12
+            },
+            "3": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2545454545454545,
+              "clean_certified": 0.7454545454545455,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8181818181818182,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.2636363636363636,
+              "min": 0.2545454545454545,
+              "max": 0.2727272727272727,
+              "sd": 0.0074226961902520575,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.7363636363636363,
+              "min": 0.7272727272727273,
+              "max": 0.7454545454545455,
+              "sd": 0.0074226961902520575,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.8116883116883117,
+              "min": 0.8051948051948052,
+              "max": 0.8181818181818182,
+              "sd": 0.005301925850180041,
+              "n": 3
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            },
+            "2": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            },
+            "3": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.8181818181818182,
+              "min": 0.8181818181818182,
+              "max": 0.8181818181818182,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.18181818181818182,
+              "min": 0.18181818181818182,
+              "max": 0.18181818181818182,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.47058823529411764,
+              "min": 0.47058823529411764,
+              "max": 0.47058823529411764,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.4444444444444444,
+              "clean_certified": 0.5555555555555556,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.6923076923076923,
+              "contracts": 5
+            },
+            "2": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.4222222222222222,
+              "clean_certified": 0.5777777777777777,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.7076923076923077,
+              "contracts": 5
+            },
+            "3": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.37777777777777777,
+              "clean_certified": 0.6222222222222222,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.7384615384615385,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.4148148148148148,
+              "min": 0.37777777777777777,
+              "max": 0.4444444444444444,
+              "sd": 0.027715980642769932,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.5851851851851851,
+              "min": 0.5555555555555556,
+              "max": 0.6222222222222222,
+              "sd": 0.02771598064276994,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.7128205128205128,
+              "min": 0.6923076923076923,
+              "max": 0.7384615384615385,
+              "sd": 0.019187986598840745,
+              "n": 3
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 7
+            },
+            "2": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 7
+            },
+            "3": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.03076923076923077,
+              "clean_certified": 0.9692307692307692,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.979381443298969,
+              "contracts": 8
+            },
+            "2": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.03076923076923077,
+              "clean_certified": 0.9692307692307692,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.979381443298969,
+              "contracts": 8
+            },
+            "3": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.015384615384615385,
+              "clean_certified": 0.9846153846153847,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9896907216494846,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.025641025641025644,
+              "min": 0.015384615384615385,
+              "max": 0.03076923076923077,
+              "sd": 0.007252377242938949,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9743589743589743,
+              "min": 0.9692307692307692,
+              "max": 0.9846153846153847,
+              "sd": 0.007252377242938975,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9828178694158075,
+              "min": 0.979381443298969,
+              "max": 0.9896907216494846,
+              "sd": 0.004859840420526135,
+              "n": 3
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.06666666666666667,
+              "clean_certified": 0.9333333333333333,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9629629629629629,
+              "contracts": 3
+            },
+            "2": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.06666666666666667,
+              "clean_certified": 0.9333333333333333,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9629629629629629,
+              "contracts": 3
+            },
+            "3": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.13333333333333333,
+              "clean_certified": 0.8666666666666667,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9259259259259259,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.08888888888888889,
+              "min": 0.06666666666666667,
+              "max": 0.13333333333333333,
+              "sd": 0.03142696805273545,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9111111111111111,
+              "min": 0.8666666666666667,
+              "max": 0.9333333333333333,
+              "sd": 0.03142696805273544,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9506172839506173,
+              "min": 0.9259259259259259,
+              "max": 0.9629629629629629,
+              "sd": 0.01745942669596411,
+              "n": 3
+            }
+          }
+        }
+      }
+    },
+    "b:claude-sonnet-5-5": {
+      "arm": "b",
+      "variant": "claude-sonnet-5-5",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "by_scope": {
+        "in_library": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0903954802259887,
+              "clean_certified": 0.9096045197740112,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9413919413919414,
+              "contracts": 24
+            },
+            "2": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.022598870056497175,
+              "clean_certified": 0.9717514124293786,
+              "unknown": 0.003663003663003663,
+              "error": 0.0,
+              "correct": 0.9816849816849816,
+              "contracts": 24
+            },
+            "3": {
+              "n_wrong": 96,
+              "n_clean": 177,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.02824858757062147,
+              "clean_certified": 0.9717514124293786,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9816849816849816,
+              "contracts": 24
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.047080979284369114,
+              "min": 0.022598870056497175,
+              "max": 0.0903954802259887,
+              "sd": 0.030714701375329737,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9510357815442562,
+              "min": 0.9096045197740112,
+              "max": 0.9717514124293786,
+              "sd": 0.02929632615085512,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.001221001221001221,
+              "min": 0.0,
+              "max": 0.003663003663003663,
+              "sd": 0.0017267564864140354,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9682539682539683,
+              "min": 0.9413919413919414,
+              "max": 0.9816849816849816,
+              "sd": 0.018994321350554375,
+              "n": 3
+            }
+          }
+        },
+        "held_out": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.3,
+              "clean_certified": 0.7,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.7857142857142857,
+              "contracts": 12
+            },
+            "2": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 0.9090909090909091,
+              "wrong_routed": 0.09090909090909091,
+              "missed": 0.0,
+              "false_alarm": 0.24545454545454545,
+              "clean_certified": 0.6727272727272727,
+              "unknown": 0.08441558441558442,
+              "error": 0.08441558441558442,
+              "correct": 0.7402597402597403,
+              "contracts": 12
+            },
+            "3": {
+              "n_wrong": 44,
+              "n_clean": 110,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2545454545454545,
+              "clean_certified": 0.7363636363636363,
+              "unknown": 0.006493506493506494,
+              "error": 0.0,
+              "correct": 0.8116883116883117,
+              "contracts": 12
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9696969696969697,
+              "min": 0.9090909090909091,
+              "max": 1.0,
+              "sd": 0.04285495643554835,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.030303030303030304,
+              "min": 0.0,
+              "max": 0.09090909090909091,
+              "sd": 0.04285495643554834,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.26666666666666666,
+              "min": 0.24545454545454545,
+              "max": 0.3,
+              "sd": 0.023860629921247913,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.703030303030303,
+              "min": 0.6727272727272727,
+              "max": 0.7363636363636363,
+              "sd": 0.026067652324371585,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.030303030303030304,
+              "min": 0.0,
+              "max": 0.08441558441558442,
+              "sd": 0.038355076075041884,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.02813852813852814,
+              "min": 0.0,
+              "max": 0.08441558441558442,
+              "sd": 0.039793888118723454,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.7792207792207793,
+              "min": 0.7402597402597403,
+              "max": 0.8116883116883117,
+              "sd": 0.029519873802999676,
+              "n": 3
+            }
+          }
+        },
+        "in_library:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2682926829268293,
+              "clean_certified": 0.7317073170731707,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8571428571428571,
+              "contracts": 9
+            },
+            "2": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            },
+            "3": {
+              "n_wrong": 36,
+              "n_clean": 41,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 9
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.08943089430894309,
+              "min": 0.0,
+              "max": 0.2682926829268293,
+              "sd": 0.12647438362686217,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9105691056910569,
+              "min": 0.7317073170731707,
+              "max": 1.0,
+              "sd": 0.12647438362686217,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9523809523809523,
+              "min": 0.8571428571428571,
+              "max": 1.0,
+              "sd": 0.0673435029701474,
+              "n": 3
+            }
+          }
+        },
+        "held_out:fixed_price": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.36363636363636365,
+              "clean_certified": 0.6363636363636364,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.7647058823529411,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.8181818181818182,
+              "clean_certified": 0.18181818181818182,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.47058823529411764,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 11,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.36363636363636365,
+              "clean_certified": 0.6363636363636364,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.7647058823529411,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.5151515151515151,
+              "min": 0.36363636363636365,
+              "max": 0.8181818181818182,
+              "sd": 0.21427478217774168,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.48484848484848486,
+              "min": 0.18181818181818182,
+              "max": 0.6363636363636364,
+              "sd": 0.21427478217774168,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.6666666666666666,
+              "min": 0.47058823529411764,
+              "max": 0.7647058823529411,
+              "sd": 0.13864838846795047,
+              "n": 3
+            }
+          }
+        },
+        "in_library:hybrid": {
+          "per_seed": {},
+          "over_seeds": {
+            "catch": null,
+            "wrong_routed": null,
+            "missed": null,
+            "false_alarm": null,
+            "clean_certified": null,
+            "unknown": null,
+            "error": null,
+            "correct": null
+          }
+        },
+        "held_out:hybrid": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.6,
+              "clean_certified": 0.4,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.5846153846153846,
+              "contracts": 5
+            },
+            "2": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 0.8,
+              "wrong_routed": 0.2,
+              "missed": 0.0,
+              "false_alarm": 0.3333333333333333,
+              "clean_certified": 0.4666666666666667,
+              "unknown": 0.2,
+              "error": 0.2,
+              "correct": 0.5692307692307692,
+              "contracts": 5
+            },
+            "3": {
+              "n_wrong": 20,
+              "n_clean": 45,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.4666666666666667,
+              "clean_certified": 0.5333333333333333,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.676923076923077,
+              "contracts": 5
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 0.9333333333333333,
+              "min": 0.8,
+              "max": 1.0,
+              "sd": 0.09428090415820632,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.06666666666666667,
+              "min": 0.0,
+              "max": 0.2,
+              "sd": 0.09428090415820635,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.4666666666666667,
+              "min": 0.3333333333333333,
+              "max": 0.6,
+              "sd": 0.10886621079036347,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.4666666666666667,
+              "min": 0.4,
+              "max": 0.5333333333333333,
+              "sd": 0.05443310539518172,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.06666666666666667,
+              "min": 0.0,
+              "max": 0.2,
+              "sd": 0.09428090415820635,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.06666666666666667,
+              "min": 0.0,
+              "max": 0.2,
+              "sd": 0.09428090415820635,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.6102564102564103,
+              "min": 0.5692307692307692,
+              "max": 0.676923076923077,
+              "sd": 0.04755701792561901,
+              "n": 3
+            }
+          }
+        },
+        "in_library:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.014084507042253521,
+              "clean_certified": 0.9859154929577465,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.98989898989899,
+              "contracts": 7
+            },
+            "2": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 0.9859154929577465,
+              "unknown": 0.010101010101010102,
+              "error": 0.0,
+              "correct": 0.98989898989899,
+              "contracts": 7
+            },
+            "3": {
+              "n_wrong": 28,
+              "n_clean": 71,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.014084507042253521,
+              "clean_certified": 0.9859154929577465,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.98989898989899,
+              "contracts": 7
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.009389671361502348,
+              "min": 0.0,
+              "max": 0.014084507042253521,
+              "sd": 0.006639500292831432,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9859154929577465,
+              "min": 0.9859154929577465,
+              "max": 0.9859154929577465,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0033670033670033673,
+              "min": 0.0,
+              "max": 0.010101010101010102,
+              "sd": 0.004761661826172037,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.98989898989899,
+              "min": 0.98989898989899,
+              "max": 0.98989898989899,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "held_out:retainer": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            },
+            "2": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            },
+            "3": {
+              "n_wrong": 6,
+              "n_clean": 39,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.0,
+              "clean_certified": 1.0,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 1.0,
+              "contracts": 2
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "in_library:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.06153846153846154,
+              "clean_certified": 0.9384615384615385,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9587628865979382,
+              "contracts": 8
+            },
+            "2": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.06153846153846154,
+              "clean_certified": 0.9384615384615385,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9587628865979382,
+              "contracts": 8
+            },
+            "3": {
+              "n_wrong": 32,
+              "n_clean": 65,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.06153846153846154,
+              "clean_certified": 0.9384615384615385,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9587628865979382,
+              "contracts": 8
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.06153846153846154,
+              "min": 0.06153846153846154,
+              "max": 0.06153846153846154,
+              "sd": 0.0,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.9384615384615385,
+              "min": 0.9384615384615385,
+              "max": 0.9384615384615385,
+              "sd": 0.0,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.9587628865979382,
+              "min": 0.9587628865979382,
+              "max": 0.9587628865979382,
+              "sd": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "held_out:time_and_materials": {
+          "per_seed": {
+            "1": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.13333333333333333,
+              "clean_certified": 0.8666666666666667,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.9259259259259259,
+              "contracts": 3
+            },
+            "2": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2,
+              "clean_certified": 0.8,
+              "unknown": 0.0,
+              "error": 0.0,
+              "correct": 0.8888888888888888,
+              "contracts": 3
+            },
+            "3": {
+              "n_wrong": 12,
+              "n_clean": 15,
+              "catch": 1.0,
+              "wrong_routed": 0.0,
+              "missed": 0.0,
+              "false_alarm": 0.2,
+              "clean_certified": 0.7333333333333333,
+              "unknown": 0.037037037037037035,
+              "error": 0.0,
+              "correct": 0.8518518518518519,
+              "contracts": 3
+            }
+          },
+          "over_seeds": {
+            "catch": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "wrong_routed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "false_alarm": {
+              "mean": 0.17777777777777778,
+              "min": 0.13333333333333333,
+              "max": 0.2,
+              "sd": 0.031426968052735454,
+              "n": 3
+            },
+            "clean_certified": {
+              "mean": 0.8,
+              "min": 0.7333333333333333,
+              "max": 0.8666666666666667,
+              "sd": 0.05443310539518177,
+              "n": 3
+            },
+            "unknown": {
+              "mean": 0.012345679012345678,
+              "min": 0.0,
+              "max": 0.037037037037037035,
+              "sd": 0.017459426695964134,
+              "n": 3
+            },
+            "error": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "correct": {
+              "mean": 0.8888888888888888,
+              "min": 0.8518518518518519,
+              "max": 0.9259259259259259,
+              "sd": 0.0302406141084343,
+              "n": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "stop_rule": {
+    "rule": {
+      "catch_within": 0.1,
+      "false_alarm_max": 0.05,
+      "unknown_max": 0.1
+    },
+    "per_tier": [
+      {
+        "model": "claude-haiku-5-5",
+        "catch": 0.9236111111111112,
+        "curated_catch": 0.875,
+        "false_alarm": 0.3295668549905838,
+        "unknown": 0.11721611721611722,
+        "tests": {
+          "catch_within_10pp_of_curated": true,
+          "false_alarm_at_most_5pct": false,
+          "unknown_at_most_10pct": false
+        },
+        "comes_close": false,
+        "seeds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "catch": 1.0,
+        "curated_catch": 0.875,
+        "false_alarm": 0.047080979284369114,
+        "unknown": 0.001221001221001221,
+        "tests": {
+          "catch_within_10pp_of_curated": true,
+          "false_alarm_at_most_5pct": true,
+          "unknown_at_most_10pct": true
+        },
+        "comes_close": true,
+        "seeds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "catch": 1.0,
+        "curated_catch": 0.875,
+        "false_alarm": 0.009416195856873822,
+        "unknown": 0.0,
+        "tests": {
+          "catch_within_10pp_of_curated": true,
+          "false_alarm_at_most_5pct": true,
+          "unknown_at_most_10pct": true
+        },
+        "comes_close": true,
+        "seeds": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "triggered": true
+  },
+  "by_error_class_in_library": {
+    "a:brief": {
+      "cap_breach": {
+        "FAIL": 4
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 5
+      },
+      "double_billing": {
+        "FAIL": 6,
+        "PASS": 1
+      },
+      "early_recognition": {
+        "FAIL": 7
+      },
+      "holdback_released_early": {
+        "FAIL": 5
+      },
+      "locked_term_ignored": {
+        "FAIL": 1
+      },
+      "missing_entry": {
+        "PASS": 11,
+        "FAIL": 2
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 6,
+        "PASS": 1
+      },
+      "other": {
+        "PASS": 11,
+        "FAIL": 12
+      },
+      "unbillable_hours": {
+        "PASS": 2,
+        "FAIL": 6
+      },
+      "wrong_amount": {
+        "PASS": 2,
+        "FAIL": 12
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 2
+      }
+    },
+    "a:curated": {
+      "cap_breach": {
+        "FAIL": 4
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 5
+      },
+      "double_billing": {
+        "FAIL": 7
+      },
+      "early_recognition": {
+        "FAIL": 7
+      },
+      "holdback_released_early": {
+        "FAIL": 5
+      },
+      "locked_term_ignored": {
+        "FAIL": 1
+      },
+      "missing_entry": {
+        "PASS": 7,
+        "FAIL": 6
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 6,
+        "PASS": 1
+      },
+      "other": {
+        "FAIL": 21,
+        "PASS": 2
+      },
+      "unbillable_hours": {
+        "FAIL": 8
+      },
+      "wrong_amount": {
+        "PASS": 2,
+        "FAIL": 12
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 2
+      }
+    },
+    "a:exact": {
+      "cap_breach": {
+        "FAIL": 4
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 5
+      },
+      "double_billing": {
+        "FAIL": 7
+      },
+      "early_recognition": {
+        "FAIL": 7
+      },
+      "holdback_released_early": {
+        "FAIL": 5
+      },
+      "locked_term_ignored": {
+        "FAIL": 1
+      },
+      "missing_entry": {
+        "FAIL": 13
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 7
+      },
+      "other": {
+        "FAIL": 22,
+        "PASS": 1
+      },
+      "unbillable_hours": {
+        "FAIL": 8
+      },
+      "wrong_amount": {
+        "FAIL": 14
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 2
+      }
+    },
+    "b:claude-haiku-5-5": {
+      "cap_breach": {
+        "FAIL": 12
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 14,
+        "UNKNOWN": 1
+      },
+      "double_billing": {
+        "FAIL": 18,
+        "UNKNOWN": 3
+      },
+      "early_recognition": {
+        "FAIL": 21
+      },
+      "holdback_released_early": {
+        "FAIL": 15
+      },
+      "locked_term_ignored": {
+        "FAIL": 3
+      },
+      "missing_entry": {
+        "PASS": 8,
+        "FAIL": 28,
+        "UNKNOWN": 3
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 19,
+        "UNKNOWN": 1,
+        "PASS": 1
+      },
+      "other": {
+        "FAIL": 65,
+        "PASS": 1,
+        "UNKNOWN": 3
+      },
+      "unbillable_hours": {
+        "FAIL": 24
+      },
+      "wrong_amount": {
+        "FAIL": 41,
+        "UNKNOWN": 1
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 6
+      }
+    },
+    "b:claude-opus-5-5": {
+      "cap_breach": {
+        "FAIL": 12
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 15
+      },
+      "double_billing": {
+        "FAIL": 21
+      },
+      "early_recognition": {
+        "FAIL": 21
+      },
+      "holdback_released_early": {
+        "FAIL": 15
+      },
+      "locked_term_ignored": {
+        "FAIL": 3
+      },
+      "missing_entry": {
+        "FAIL": 39
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 21
+      },
+      "other": {
+        "FAIL": 69
+      },
+      "unbillable_hours": {
+        "FAIL": 24
+      },
+      "wrong_amount": {
+        "FAIL": 42
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 6
+      }
+    },
+    "b:claude-sonnet-5-5": {
+      "cap_breach": {
+        "FAIL": 12
+      },
+      "change_order_applied_retroactively": {
+        "FAIL": 15
+      },
+      "double_billing": {
+        "FAIL": 21
+      },
+      "early_recognition": {
+        "FAIL": 21
+      },
+      "holdback_released_early": {
+        "FAIL": 15
+      },
+      "locked_term_ignored": {
+        "FAIL": 3
+      },
+      "missing_entry": {
+        "FAIL": 39
+      },
+      "negative_or_reversal_misuse": {
+        "FAIL": 21
+      },
+      "other": {
+        "FAIL": 69
+      },
+      "unbillable_hours": {
+        "FAIL": 24
+      },
+      "wrong_amount": {
+        "FAIL": 42
+      },
+      "wrong_rate_after_effective_date": {
+        "FAIL": 6
+      }
+    }
+  }
+}

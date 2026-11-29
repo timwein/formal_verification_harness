@@ -1,7 +1,7 @@
 # One command per job. `make all` regenerates the data and reruns every check.
 PY := .venv/bin/python
 
-.PHONY: all setup data test redteam clean-data
+.PHONY: all setup data test redteam h1
 
 all: data test
 
@@ -20,3 +20,9 @@ redteam:          ## re-plant errors with the isolated planter's script and scor
 	$(PY) tests/redteam_run.py --level brief
 	$(PY) tests/redteam_run.py --level curated
 	$(PY) tests/redteam_run.py --level exact --show-misses
+
+h1:               ## re-score H1 and H2 from the saved model-written modules (no model calls, no cost)
+	$(PY) experiments/h1_tasks.py --partition test
+	$(PY) experiments/h1_evaluate.py --partition test
+	$(PY) experiments/h1_report.py
+	$(PY) experiments/h1_analysis.py
