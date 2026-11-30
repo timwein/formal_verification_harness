@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21, 28 and 29 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` on the same branch. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -76,7 +76,7 @@ Full results are in `docs/M3_TO_H5_RESULTS.md`.
 6. **H3** (`experiments/h3_growth.py`): the library gained a coverage option so it can be rebuilt one unit at a time; no model calls.
 7. **H4** (`experiments/h4_adversary.py`): a gate mode with no UNKNOWN route, a small Z3 worker process, 24 targets, six gates, six attempts each; then scripted probes, a replay of every attack against a confirmed-terms-only policy, and that policy as a seventh gate.
 8. **H5** (`experiments/h5_downside.py`): analysis only, from the saved verdicts.
-9. **Demo page** (`ui/`): five walkthrough steps and a results section. Every verdict on it is computed by the real gate when `ui/build_data.py` runs.
+9. **Demo page** (`ui/`): five walkthrough steps and a results section (rebuilt on 30 Nov, see below). Every verdict on it is computed by the real gate when `ui/build_data.py` runs.
 
 ## Who wrote what
 
@@ -188,6 +188,33 @@ Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` an
 - **Limits:** both kinds of contract text state only figures the terms use, so coverage's zero false alarms will not hold on real contracts; each misreading is a single fault; I knew the kinds of misreading planted before writing the checks, which were adjusted only on correct readings and then run once.
 
 Two corrections made while settling the checks on correct readings: an hours figure can follow the word "hours" ("the included hours are 120 per month"), and a change order may set a rate for a role the base rate card does not list (eight answer keys do), so that is not treated as an inconsistency.
+
+## 30 Nov: the demo page rebuilt as a control panel
+
+You asked for the page to look like a product, an agent control panel for work validation, with less text, showing inputs, outputs and the effect of one on the other, and leading with the certification rate. `ui/index.html` was rewritten and `ui/build_data.py` extended. No model calls, no cost. Nothing in the gate, the library or the experiments changed.
+
+| Screen | Contents |
+|---|---|
+| Overview | Certification rate, postings sent to a person and why, wrongly blocked, planted errors caught; the three queued actions; the rate as rules are added (a slider); one tile per contract |
+| Review queue | Three actions, each drawn as inputs, gate and output, with the result in three figures under it. These are the old walkthrough steps 1 to 4: steps 2 and 3 are now two attempts at one change order |
+| Gate log | The 147 gate runs behind the certification rate, one row each, filtered by verdict and contract shape |
+| Evidence | The experiment results, as before; the long descriptions are behind "How this was measured" |
+
+What the page data now carries that it did not: for each queued action, the gate's four inputs as figures and their SHA-256 hashes (the same hashes a certificate carries; checked equal for the certified attempt); for the invoice, the cap, the amount billed, the invoice lines and each decision's cap in effect; and one row per gate run for the log (contract, month, amounts posted, verdict, reason, number of obligations, time, start of the certificate id).
+
+New on the page, all computed from that data:
+
+- A timeline for the change order, showing each revenue entry against the milestone it depends on.
+- A bar of billing against the cap for the invoice, which moves when a decision is recorded.
+- On the Overview, ticking a missing rule shows the certification rate if that rule were written. This is an upper bound: it assumes the rule would be right, as the H3 table of missing rules does.
+- When a reviewer picks a reading, the page says whether that figure is in the contract text and under which heading. This is a plain text search, not the F1 grounding check.
+- The contract text is shown as a document. Counterexamples show the rule broken, and certificates show their assumptions.
+
+Old links ending `#1` to `#6` still open the matching screen. A light and dark switch was added; the page follows the system setting until it is used.
+
+**Checked in a browser:** every screen at 1280, 589 (the app's side pane) and 375 pixels wide, in light and dark; the change order run as original (blocked) and revised (certified); the invoice with no decision, $2,000 and $10,000; the terms confirmed with the right reading and with the wrong one. No console errors, no sideways scrolling at 375.
+
+**Not checked:** Safari and Firefox; a screen reader; the page as served by Vercel, which still shows the old version until this is pushed.
 
 ## Not done
 

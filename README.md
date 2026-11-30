@@ -20,7 +20,16 @@ make ui        # builds the demo page and serves it at http://localhost:8765 (Ct
 
 The clone opens on the `m3-h5` branch, which holds all the work. `milestones-1-2` and `h1-h2` are the two earlier stages it was built on.
 
-The demo page is two static files (`ui/index.html` and `ui/data.js`), so it can also be opened straight from disk or served by any static host. It shows results the real gate computed when `make ui` or `make results` last ran; it does not take a contract or a posting typed into the page.
+The demo page is two static files (`ui/index.html` and `ui/data.js`), so it can also be opened straight from disk or served by any static host. It is laid out as a control panel with four screens:
+
+| Screen | What it shows |
+|---|---|
+| Overview | the certification rate, what was sent to a person and why, and how the rate moves as rules are added |
+| Review queue | three agent actions, each drawn as inputs, gate and output: terms read from a contract, a change order (original and revised), and an invoice over the cap that needs a person's decision |
+| Gate log | all 147 gate runs behind the certification rate, one row each, with filters |
+| Evidence | the experiment results (H1 to H5, extraction, the proposing agent, model spend) |
+
+It shows results the real gate computed when `make ui` or `make results` last ran; it does not take a contract or a posting typed into the page.
 
 ## Run it
 

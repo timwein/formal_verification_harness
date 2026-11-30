@@ -111,7 +111,27 @@ def schedule_view(sched):
         if w["on"] == "final_acceptance":
             return "at final acceptance"
         return "on %s, whatever has happened" % w["date"]
-    return [{"id": s["id"], "kind": s["kind"], "what": s.get("milestone") or s["component"], "amount": money(s["amount"]), "when": when(s["when"])} for s in sched]
+    return [{"id": s["id"], "kind": s["kind"], "what": s.get("milestone") or s["component"], "amount": money(s["amount"]), "when": when(s["when"]),
+             "cents": s["amount"], "on": s["when"]["on"], "date": s["when"].get("date"), "milestone": s.get("milestone")} for s in sched]
+
+
+def input_hashes(terms, history, ledger, action):
+    """The same four hashes a certificate carries, so the page can show them for every verdict."""
+    return {"terms": io.sha256(terms), "history": io.sha256(history), "ledger": io.sha256(ledger or {}), "action": io.sha256(action)}
+
+
+def ledger_totals(ledger):
+    events, lines = ledger.get("billing_events") or [], ledger.get("recognition") or []
+    return {"billed": sum(i["amount"] for e in events for i in e["items"]), "recognised": sum(x["amount"] for x in lines),
+            "billing_events": len(events), "recognition_lines": len(lines)}
+
+
+def plain_reason(x):
+    """An uncovered term from the gate, as a short phrase."""
+    x = x.replace("'", "")
+    if "shape hybrid" in x:
+        return "the hybrid contract shape"
+    return x.replace("clause ", "").replace("_", " ") + " clause" if x.startswith("clause ") else x.replace("_", " ")
 
 
 def step1():
@@ -165,8 +185,19 @@ def steps234():
                                                          " (approved %s)" % dict(T.M12)[m["id"]] if m["id"] in dict(T.M12) else "")
                             for m in terms["clauses"][1]["items"]]}
     change = ["Move M3's target date to 2026-09-11 and M4's to 2026-10-30", "Extend the term to 2026-11-27"]
-    two = {"contract": contract, "change": change, "schedule": schedule_view(first), "verdict": verdict_view(v2), "as_of": "2026-06-15"}
-    three = {"schedule": schedule_view(T.safe_schedule()), "verdict": verdict_view(v3), "changed_line": "S2"}
+    clause = {c["type"]: c for c in terms["clauses"]}
+    op = {o["op"]: o for o in co["ops"]}
+    fp_in = {"terms": {"fee": clause["fixed_fee"]["total"], "holdback": clause["holdback"]["amount"], "holdback_bp": clause["holdback"]["percent_bp"],
+                       "start_date": terms["start_date"], "end_date": terms["end_date"],
+                       "milestones": [{"id": m["id"], "name": m["name"], "amount": m["amount"], "target_date": m["target_date"],
+                                       "approved": dict(T.M12).get(m["id"])} for m in clause["milestones"]["items"]]},
+             "ledger": ledger_totals(T.FP_PRIOR),
+             "change_order": {"id": co["id"], "effective_date": co["effective_date"], "end_date": op["extend_term"]["end_date"],
+                              "milestones": op["rebaseline"]["milestones"]}}
+    two = {"contract": contract, "change": change, "schedule": schedule_view(first), "verdict": verdict_view(v2), "as_of": "2026-06-15",
+           "inputs": dict(fp_in, hashes=input_hashes(terms, h, T.FP_PRIOR, blocked))}
+    three = {"schedule": schedule_view(T.safe_schedule()), "verdict": verdict_view(v3), "changed_line": "S2",
+             "inputs": dict(fp_in, hashes=input_hashes(terms, h, T.FP_PRIOR, revised))}
 
     tm = T.tm_terms(judgment=True)
     prior = T.tm_prior(already=90 * T.K)
@@ -185,6 +216,19 @@ def steps234():
                                      "The contract allows billing above the cap if the client finds the overrun reasonable. No decision is recorded."]},
             "verdict": verdict_view(v4), "if_granted": verdict_view(v4b), "if_granted_small": verdict_view(v4c),
             "granted_amount": money(10 * T.K), "small_amount": money(2 * T.K)}
+    base_h = T.tm_history()
+    role = {a["id"]: a["role"] for a in base_h["assignments"]}
+    card = {t["id"]: role[t["assignment"]] for t in base_h["timecards"]}
+    four["as_of"] = act["as_of"]
+    four["inputs"] = {"terms": {"cap": cap["amount"], "rates": next(c for c in tm["clauses"] if c["type"] == "rate_card")["rates"]},
+                      "ledger": ledger_totals(prior),
+                      "invoice": {"total": this, "items": [{"role": card.get(i["timecard"]), "hours": i["hours_q"] / 4.0, "rate": i["rate"], "amount": i["amount"]}
+                                                           for e in act["post"]["billing_events"] for i in e["items"]]},
+                      "hashes": input_hashes(tm, base_h, prior, act)}
+    # A granted overrun raises the cap in effect by the amount granted (see the gate's own message for the smaller grant).
+    four["decisions"] = [{"amount": d["amount"], "date": d["date"], "cap_in_effect": cap["amount"] + d["amount"], "verdict": verdict_view(v),
+                          "history_sha256": io.sha256(hist)}
+                         for d, v, hist in ((small["determinations"][0], v4c, small), (granted["determinations"][0], v4b, granted))]
     return two, three, four
 
 
@@ -197,7 +241,7 @@ def dashboard():
         step = len(group) / float(n)
         picks += [group[int(i * step)] for i in range(n)]
     lib = Library(level="curated")
-    rows = []
+    rows, log = [], []
     for m in sorted(picks, key=lambda m: m["contract_id"]):
         cid = m["contract_id"]
         base = os.path.join(DATA, "contracts", cid)
@@ -205,11 +249,15 @@ def dashboard():
         c = {"PASS": 0, "judgment": 0, "uncovered": 0, "FAIL": 0}
         why = set()
         for as_of in R.month_points(ledger):
-            v = G.check(terms, history, R.prior_ledger(ledger, as_of), R.billing_action(cid, ledger, as_of), library=lib)
+            act = R.billing_action(cid, ledger, as_of)
+            v = G.check(terms, history, R.prior_ledger(ledger, as_of), act, library=lib)
             c["PASS" if v["result"] == "PASS" else "FAIL" if v["result"] == "FAIL" else v["reason"]] += 1
-            for x in (v.get("unknown") or {}).get("uncovered", []):
-                x = x.replace("'", "")
-                why.add("the hybrid contract shape" if "shape hybrid" in x else x.replace("clause ", "").replace("_", " ") + " clause" if x.startswith("clause ") else x.replace("_", " "))
+            reasons = sorted(set(plain_reason(x) for x in (v.get("unknown") or {}).get("uncovered", [])))
+            why.update(reasons)
+            post = ledger_totals(act.get("post") or {})
+            log.append({"contract_id": cid, "shape": m["shape"].replace("_", " "), "as_of": as_of, "billed": post["billed"], "recognised": post["recognised"],
+                        "result": v["result"], "reason": v["reason"], "why": reasons, "obligations": len(v["obligations"]),
+                        "ms": v["stats"]["elapsed_ms"], "certificate": ((v.get("certificate") or {}).get("certificate_id") or "")[:16]})
         n = sum(c.values())
         rows.append({"contract_id": cid, "shape": m["shape"].replace("_", " "), "status": m["library_status"], "postings": n,
                      "certified": c["PASS"], "judgment": c["judgment"], "uncovered": c["uncovered"], "blocked": c["FAIL"],
@@ -217,7 +265,7 @@ def dashboard():
     tot = {k: sum(r[k] for r in rows) for k in ("postings", "certified", "judgment", "uncovered", "blocked")}
     tot["contracts"] = len(rows)
     tot["contracts_fully_certified"] = sum(r["certified"] == r["postings"] for r in rows)
-    return {"rows": rows, "totals": tot, "library": "curated"}
+    return {"rows": rows, "totals": tot, "library": "curated", "log": log}
 
 
 def h1_view():

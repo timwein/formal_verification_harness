@@ -4,92 +4,329 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof gate demo</title>
+<script>
+/* Theme: the saved choice if there is one, otherwise the system setting. Set before first paint. */
+(function () {
+  var key = "proof-gate-theme", root = document.documentElement, saved = null, mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  var apply = function (t) { root.setAttribute("data-theme", t); };
+  apply(saved === "dark" || saved === "light" ? saved : mq && mq.matches ? "dark" : "light");
+  if (mq && mq.addEventListener) mq.addEventListener("change", function (e) { if (!saved) apply(e.matches ? "dark" : "light"); });
+  window.toggleTheme = function () { saved = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; apply(saved); try { localStorage.setItem(key, saved); } catch (e) {} };
+})();
+</script>
 <style>
 :root {
   color-scheme: light;
-  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
-  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #c3c2b7;
-  --good: #0ca30c; --good-ink: #006300; --critical: #d03b3b; --warning: #fab219;
-  --wash-bad: #fbeaea; --wash-good: #e8f5e8; --wash-warn: #fdf3d9; --wash-pick: #eaf2fc;
+  --page: #f4f4f1; --surface: #ffffff; --sunken: #ecece7; --paper: #fffefa;
+  --ink: #16150f; --ink2: #55534b; --muted: #737068;
+  --line: rgba(21,20,15,.10); --line2: rgba(21,20,15,.22);
+  --grid: #e4e3dc; --axis: #c3c2b7; --neutral: #cfcec5;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+  --accent: #2466c9; --accent-wash: #e8f0fc;
+  --pass: #11703a; --pass-solid: #17924a; --pass-wash: #e8f5ec; --pass-line: #b9dfc6;
+  --fail: #ad2c27; --fail-solid: #d03b3b; --fail-wash: #fcedeb; --fail-line: #f0c4c0;
+  --hold: #7d5200; --hold-solid: #e0a214; --hold-wash: #fdf4da; --hold-line: #ecd28a;
+  --mark: #ffe066; --gate: #16150f; --gate-ink: #f4f4f1;
+  --shadow: 0 1px 2px rgba(21,20,15,.04), 0 8px 22px -14px rgba(21,20,15,.16);
+  --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #52514e;
-    --good: #0ca30c; --good-ink: #0ca30c; --critical: #d03b3b; --warning: #fab219;
-    --wash-bad: #3a1c1c; --wash-good: #16301a; --wash-warn: #3a2f12; --wash-pick: #16263a;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e0e0d; --surface: #181817; --sunken: #232321; --paper: #1c1c1a;
+  --ink: #f2f1ed; --ink2: #bebcb3; --muted: #8f8c84;
+  --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.20);
+  --grid: #2b2b29; --axis: #3a3a37; --neutral: #4a4946;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+  --accent: #6aa6f5; --accent-wash: #14253c;
+  --pass: #5bc987; --pass-solid: #1f9a52; --pass-wash: #10261a; --pass-line: #1f4a31;
+  --fail: #f28d86; --fail-solid: #d24a44; --fail-wash: #2c1615; --fail-line: #5a2623;
+  --hold: #ebbd50; --hold-solid: #e0a214; --hold-wash: #2a210c; --hold-line: #57430f;
+  --mark: #f3cf52; --gate: #2b2b28; --gate-ink: #f2f1ed;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.7);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 24px; margin: 0 0 4px; }
-h2 { font-size: 19px; margin: 0 0 4px; }
-h3 { font-size: 15px; margin: 20px 0 6px; }
-p { margin: 6px 0; }
-.sub { color: var(--ink2); }
-.small { font-size: 13px; color: var(--ink2); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
-nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 4px; }
-button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-button:hover { border-color: var(--ink2); }
-button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
-button.primary { background: var(--s1); border-color: var(--s1); color: #fff; }
-button[aria-selected="true"], button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-button:disabled { opacity: .45; cursor: default; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
-.doc { white-space: pre-wrap; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--page); }
-mark { background: var(--warning); color: #0b0b0b; padding: 0 2px; border-radius: 2px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
-td:first-child, th:first-child { min-width: 150px; }
-th { font-weight: 600; font-size: 13px; color: var(--ink2); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+p { margin: 0 0 8px; }
+.small { font-size: 12.5px; color: var(--ink2); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.eyebrow { font: 600 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+button { font: inherit; color: inherit; }
+button:focus-visible, .paper:focus-visible, summary:focus-visible, .hb:focus-visible, input:focus-visible, svg rect:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--page); background: color-mix(in srgb, var(--page) 84%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.bar .in { display: flex; align-items: center; gap: 18px; height: 56px; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.seal { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--page); }
+.tag { font: 600 10.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line2); border-radius: 5px; padding: 3px 5px; }
+.nav { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav button { flex: none; display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; color: var(--ink2); font-weight: 500; padding: 7px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.nav button:hover { background: var(--sunken); color: var(--ink); }
+.nav button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.badge { min-width: 18px; height: 18px; border-radius: 9px; background: var(--hold-solid); color: #221700; font: 700 11px/18px var(--sans); text-align: center; padding: 0 5px; }
+.badge:empty { display: none; }
+.barmeta { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.iconbtn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink2); cursor: pointer; }
+.iconbtn:hover { color: var(--ink); border-color: var(--line2); }
+
+/* layout */
+main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 0; }
+.view { display: none; } .view.on { display: block; animation: rise .22s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { background: var(--accent-wash); box-shadow: 0 0 0 2px var(--accent); } 100% { background: var(--surface); } }
+.ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+h1 { font: 700 22px/1.2 var(--sans); letter-spacing: -.015em; margin: 0; }
+.phs { color: var(--muted); margin: 3px 0 0; font-size: 13px; }
+h3 { font: 650 14px/1.3 var(--sans); margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; scroll-margin-top: 72px; }
+.card > .ch { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 13px 16px 0; }
+.card > .ch .cs { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.card > .cb { padding: 14px 16px 16px; }
+.card > .cb > :last-child { margin-bottom: 0; }
+.card > .scroll th:first-child, .card > .scroll td:first-child { padding-left: 16px; } .card > .scroll th:last-child, .card > .scroll td:last-child { padding-right: 16px; }
+.row { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+.row.r2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } .row.r11 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .row.docfirst { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.stack > * + * { margin-top: 16px; }
+
+/* chips, buttons, controls */
+.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; background: var(--sunken); color: var(--ink2); }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.chip.pass { background: var(--pass-wash); color: var(--pass); } .chip.pass i { background: var(--pass-solid); }
+.chip.fail { background: var(--fail-wash); color: var(--fail); } .chip.fail i { background: var(--fail-solid); }
+.chip.hold { background: var(--hold-wash); color: var(--hold); } .chip.hold i { background: var(--hold-solid); }
+.pill { display: inline-block; border: 1px solid var(--line2); border-radius: 999px; padding: 0 8px; font-size: 11.5px; line-height: 1.6; color: var(--ink2); white-space: nowrap; }
+.glyph { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; }
+.glyph.big { width: 34px; height: 34px; }
+.glyph.pass { background: var(--pass-solid); } .glyph.fail { background: var(--fail-solid); } .glyph.hold { background: var(--hold-solid); color: #221700; }
+.btn { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line2); border-radius: 9px; padding: 8px 14px; cursor: pointer; transition: transform .08s ease, opacity .15s ease, border-color .15s ease; }
+.btn:hover { border-color: var(--ink2); } .btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #0b1626; }
+.btn.primary:hover { opacity: .9; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.wide { width: 100%; justify-content: center; }
+.btn.link { border-color: transparent; background: none; color: var(--accent); padding: 4px 6px; }
+.segc { display: inline-flex; background: var(--sunken); border-radius: 9px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.segc button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; border-radius: 7px; padding: 5px 11px; cursor: pointer; color: var(--ink2); font-weight: 500; white-space: nowrap; }
+.segc button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.segc .n { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 16px; min-width: 0; }
+.kpi .kl { font-weight: 600; color: var(--ink2); font-size: 13px; }
+.kpi .kv { font: 700 34px/1.1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.kpi .ks { color: var(--muted); font-size: 12.5px; }
+.kpi.main { display: flex; align-items: center; gap: 16px; }
+.ringbox { position: relative; flex: none; width: 96px; height: 96px; }
+.ringbox .num { position: absolute; inset: 0; display: grid; place-items: center; font: 700 24px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi.main .kl { font-size: 15px; color: var(--ink); }
+
+/* flow bar */
+.flow { display: flex; gap: 2px; height: 40px; }
+.flow .fs { display: flex; align-items: center; gap: 6px; padding: 0 10px; min-width: 0; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; transition: flex-grow .35s ease; }
+.flow .fs:first-child { border-radius: 8px 0 0 8px; } .flow .fs:last-child { border-radius: 0 8px 8px 0; } .flow .fs:only-child { border-radius: 8px; }
+.flow .fs span { font-weight: 500; opacity: .92; }
+.flow .pass { background: var(--pass-solid); } .flow .hold { background: var(--hold-solid); color: #221700; } .flow .fail { background: var(--fail-solid); }
+.flow .would { background: repeating-linear-gradient(135deg, var(--pass-solid) 0 6px, color-mix(in srgb, var(--pass-solid) 62%, var(--surface)) 6px 12px); }
+.flowleg { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 10px; color: var(--ink2); font-size: 13px; }
+.flowleg span { display: inline-flex; align-items: center; gap: 7px; } .flowleg b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.whatif { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.wh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.proj { font-variant-numeric: tabular-nums; color: var(--ink2); } .proj b { color: var(--ink); font-size: 16px; }
+.rr { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(60px, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.rr:first-of-type { border-top: 0; }
+.rr input { width: 16px; height: 16px; margin: 0; accent-color: var(--pass-solid); }
+.rr .track { height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; } .rr .track span { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--hold-solid); }
+.rr .val { font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 12.5px; white-space: nowrap; }
+
+/* queue */
+.qrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 11px 16px; border-top: 1px solid var(--line); cursor: pointer; }
+.qrow:first-of-type { border-top: 0; } .qrow:hover { background: var(--sunken); }
+.qic { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--sunken); color: var(--ink2); }
+.qt { font-weight: 600; } .qs { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { color: var(--muted); display: inline-grid; }
+.split { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 16px; align-items: start; }
+.qlist { display: grid; gap: 8px; position: sticky; top: 72px; }
+.qi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 11px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
+.qi:hover { border-color: var(--line2); }
+.qi[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.qi .chip { grid-column: 2; justify-self: start; margin-top: 4px; }
+.dh { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.dh h2 { font: 700 19px/1.25 var(--sans); letter-spacing: -.01em; margin: 0; }
+.dh .dm { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+/* pipeline */
+.pipe { display: grid; grid-template-columns: minmax(0, 1.25fr) 40px minmax(170px, .6fr) 40px minmax(0, 1fr); align-items: stretch; margin-top: 16px; }
+.plab { margin-bottom: 7px; }
+.pcol { display: flex; flex-direction: column; min-width: 0; }
+.pins { display: grid; gap: 8px; flex: 1; }
+.pin { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.pin.flash { animation: flash 1s ease; }
+.pin .pi { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--sunken); color: var(--ink2); }
+.pin.accent { border-color: var(--accent); } .pin.accent .pi { background: var(--accent-wash); color: var(--accent); }
+.pin .pb { flex: 1; min-width: 0; }
+.pin .pl { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pin .phash { color: var(--muted); font: 11px/1 var(--mono); }
+.pin .pv { font-weight: 650; line-height: 1.3; margin-top: 3px; }
+.pin .ps { color: var(--ink2); font-size: 12.5px; line-height: 1.35; margin-top: 1px; }
+.parrow { display: grid; place-items: center; color: var(--line2); padding-top: 22px; } .pipe.ran .parrow { color: var(--ink2); }
+.pgate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; background: var(--gate); color: var(--gate-ink); border: 1px solid var(--line2); border-radius: 14px; padding: 16px 12px; }
+.pgate .gt { font-weight: 700; font-size: 15px; margin-top: 4px; } .pgate .gs { font-size: 12px; opacity: .7; }
+.pgate .gstat { font-size: 12.5px; font-variant-numeric: tabular-nums; opacity: .92; min-height: 19px; }
+.pgate .btn { margin-top: 8px; background: var(--gate-ink); color: var(--gate); border-color: transparent; }
+.pout { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-radius: 14px; padding: 16px; border: 1.5px dashed var(--line2); color: var(--muted); min-height: 120px; }
+.pout.pass, .pout.fail, .pout.hold { border-style: solid; border-width: 1px; color: var(--ink); animation: pop .26s ease both; }
+.pout.pass { background: var(--pass-wash); border-color: var(--pass-line); } .pout.fail { background: var(--fail-wash); border-color: var(--fail-line); } .pout.hold { background: var(--hold-wash); border-color: var(--hold-line); }
+.pout .oh { display: flex; align-items: center; gap: 10px; }
+.pout .ow { font: 700 11px/1.2 var(--sans); letter-spacing: .1em; }
+.pout.pass .ow { color: var(--pass); } .pout.fail .ow { color: var(--fail); } .pout.hold .ow { color: var(--hold); }
+.pout .ot { font: 700 20px/1.15 var(--sans); letter-spacing: -.015em; }
+.pout .os { font-size: 13px; color: var(--ink2); }
+
+/* impact */
+.imp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.imp > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; box-shadow: inset 0 3px 0 var(--line2); animation: pop .26s ease both; }
+.imp > .pass { box-shadow: inset 0 3px 0 var(--pass-solid); } .imp > .fail { box-shadow: inset 0 3px 0 var(--fail-solid); } .imp > .hold { box-shadow: inset 0 3px 0 var(--hold-solid); }
+.imp .iv { font: 700 24px/1.15 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.imp .il { color: var(--ink2); font-size: 12.5px; margin-top: 3px; }
+
+/* verdict detail */
+.vd .lead { margin: 0 0 10px; }
+.cx { background: var(--sunken); border-radius: 10px; padding: 11px 13px; margin-top: 10px; }
+.cx:first-child { margin-top: 0; }
+.cx .cxh { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cx .cxt { font-size: 15px; line-height: 1.45; margin: 7px 0 0; }
+.cx .small { margin: 7px 0 0; }
+.cx .id { font: 12px/1.5 var(--mono); word-break: break-all; margin-top: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fact { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--ink2); } .fact b { color: var(--ink); font-variant-numeric: tabular-nums; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--ink2); font-size: 13px; font-weight: 500; } summary:hover { color: var(--ink); }
+details > :not(summary) { margin-top: 10px; }
+details.info { margin-top: 8px; } details.info p { color: var(--ink2); font-size: 13px; max-width: 96ch; }
+.hashes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; font: 11.5px/1.6 var(--mono); color: var(--ink2); word-break: break-all; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 600 12px/1.35 var(--sans); color: var(--muted); vertical-align: bottom; border-bottom-color: var(--line2); background: var(--surface); }
+tbody tr:last-child > * { border-bottom: 0; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll { overflow-x: auto; }
-tr.differ td { background: var(--wash-warn); }
-.pick { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.verdict { border-radius: 8px; padding: 12px 14px; margin-top: 12px; border: 1px solid var(--border); }
-.verdict .tag { font-weight: 700; letter-spacing: .02em; }
-.verdict.fail { background: var(--wash-bad); } .verdict.pass { background: var(--wash-good); } .verdict.unknown { background: var(--wash-warn); }
-.verdict ul { margin: 6px 0 0 18px; padding: 0; }
-.mono { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-.tile .v { font-size: 28px; font-weight: 650; line-height: 1.15; }
-.tile.hero .v { font-size: 52px; }
-.tile .l { color: var(--ink2); font-size: 13px; }
-.seg { display: flex; gap: 2px; height: 8px; min-width: 120px; }
-.seg span { display: block; height: 8px; border-radius: 4px; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); margin: 6px 0; }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+tr.flag-hold > * { background: var(--hold-wash); } tr.flag-fail > * { background: var(--fail-wash); } tr.flag-pass > * { background: var(--pass-wash); }
+tr.flag-hold > :first-child { box-shadow: inset 3px 0 0 var(--hold-solid); } tr.flag-fail > :first-child { box-shadow: inset 3px 0 0 var(--fail-solid); } tr.flag-pass > :first-child { box-shadow: inset 3px 0 0 var(--pass-solid); }
+.was { display: block; color: var(--muted); font-size: 12px; text-decoration: line-through; }
+.zero { color: var(--muted); }
+.logwrap { max-height: 68vh; overflow: auto; } .logwrap thead th { position: sticky; top: 0; z-index: 1; } .logwrap td { white-space: nowrap; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sum { display: flex; gap: 6px 22px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+.sum b { color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; margin-right: 5px; }
+
+/* charts */
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink2); margin: 6px 0; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .legend i.line { height: 2px; width: 16px; border-radius: 1px; vertical-align: 4px; }
+.legend i.ring { background: none; border: 2px solid var(--ink); border-radius: 50%; } .legend i.dia { transform: rotate(45deg) scale(.8); border-radius: 1px; background: var(--ink); }
 .chart { position: relative; }
-.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,.12); display: none; min-width: 170px; z-index: 5; }
-.tip b { font-variant-numeric: tabular-nums; }
-.tip .k { display: inline-block; width: 14px; height: 2px; vertical-align: 4px; margin-right: 6px; }
-.hb { display: grid; grid-template-columns: minmax(180px, 320px) 1fr 86px; gap: 10px; align-items: center; padding: 5px 0; }
-.hb .track { height: 16px; }
-.hb .bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 0; }
-.hb:hover .bar, .hb:focus .bar { filter: brightness(1.15); }
-.hb .val { font-variant-numeric: tabular-nums; }
-.step { display: none; } .step.on { display: block; }
-.note { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; margin: 10px 0; color: var(--ink2); }
-details { margin-top: 8px; } summary { cursor: pointer; color: var(--ink2); }
-.pill { display: inline-block; border: 1px solid var(--axis); border-radius: 99px; padding: 0 8px; font-size: 12px; color: var(--ink2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; box-shadow: var(--shadow); display: none; min-width: 160px; max-width: 320px; z-index: 30; }
+.tip b { font-variant-numeric: tabular-nums; } .tip .k { display: inline-block; width: 14px; height: 2px; vertical-align: 4px; margin-right: 6px; }
+.readout { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+.readout .big { font: 700 30px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.readout .delta { font-weight: 600; color: var(--pass); font-variant-numeric: tabular-nums; }
+.slider { width: 100%; margin: 6px 0 2px; accent-color: var(--accent); }
+.meter { height: 4px; border-radius: 2px; background: var(--sunken); margin-top: 5px; min-width: 90px; overflow: hidden; } .meter span { display: block; height: 4px; border-radius: 0 2px 2px 0; background: var(--s1); }
+.hb { display: grid; grid-template-columns: minmax(200px, 360px) minmax(60px, 1fr) 72px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.hb:first-of-type { border-top: 0; }
+.hb .track { height: 12px; border-radius: 4px; background: var(--sunken); } .hb .bar { height: 12px; background: var(--s1); border-radius: 0 4px 4px 0; }
+.hb:hover .bar, .hb:focus .bar { filter: brightness(1.12); }
+.hb .val { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+td.heat { position: relative; }
+
+/* contracts grid */
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+.ct { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; min-width: 0; }
+.ct .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ct .sh { color: var(--muted); font-size: 12px; margin: 1px 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct .glyph { width: 16px; height: 16px; }
+.seg { display: flex; gap: 2px; height: 6px; } .seg span { display: block; height: 6px; border-radius: 3px; }
+
+/* cap meter */
+.cap { position: relative; padding: 26px 0 4px; }
+.capbar { display: flex; gap: 2px; height: 22px; background: var(--sunken); border-radius: 6px; overflow: hidden; }
+.capbar span { display: block; height: 22px; transition: width .35s ease, background .2s ease; }
+.capmark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); transition: left .35s ease; }
+.capmark b { position: absolute; top: 0; right: 6px; white-space: nowrap; font-size: 12px; line-height: 1.3; }
+.capmark.ghost { border-left: 2px dashed var(--muted); top: 22px; }
+.decide { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* contract text */
+.paper { background: var(--paper); font: 14px/1.6 var(--serif); padding: 22px 26px 30px; max-height: 560px; overflow: auto; border-top: 1px solid var(--line); margin-top: 12px; }
+.paper p { margin: 0 0 .8em; }
+.paper .title { text-align: center; margin: 0 0 .35em; letter-spacing: .02em; } .paper .title.t1 { font-size: 16px; margin-top: .3em; }
+.paper .title + :not(.title) { margin-top: 1.4em; }
+.paper .h { margin: 1.6em 0 .6em; } .paper .h.ex { text-align: center; border-top: 1px solid var(--line2); padding-top: 1.6em; margin-top: 2.2em; }
+.paper .clause { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); margin: 0 0 .7em; }
+.paper .clause.subc { margin-left: 3.1em; grid-template-columns: 2.2em minmax(0, 1fr); }
+.paper .clause .no { color: var(--muted); font-variant-numeric: tabular-nums; }
+.paper table { width: auto; min-width: 62%; margin: .5em 0 1.1em; font: 13px/1.4 var(--sans); border: 1px solid var(--line); } .paper th { background: var(--sunken); }
+.paper .sig { display: inline-block; width: 11em; height: 1em; border-bottom: 1px solid var(--line2); }
+.paper .brk { margin: 30px -26px 22px; padding: 8px 26px; background: var(--sunken); border-block: 1px solid var(--line); font: 600 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.paper .brk:first-child { margin-top: -22px; }
+mark { background: var(--mark); color: #15140f; padding: 1px 3px; border-radius: 3px; box-shadow: 0 0 0 4px rgba(255,214,64,.3); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice button { display: block; text-align: left; background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.choice button:hover { border-color: var(--ink2); }
+.choice button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-wash); }
+.choice .cl { display: block; font-size: 12px; color: var(--muted); } .choice .cv { display: block; font: 700 20px/1.3 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.found { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 13px; color: var(--ink2); } .found:empty { display: none; } .found .glyph { width: 18px; height: 18px; }
+.terms th { font-weight: 400; color: var(--ink2); } .terms td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; max-width: 100ch; }
+footer { color: var(--muted); font-size: 12.5px; max-width: 1280px; margin: 0 auto; padding: 26px 20px 48px; }
+
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); } .qlist { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pipe { grid-template-columns: minmax(0, 1fr); } .pins { grid-template-columns: 1fr 1fr; }
+  .parrow { padding: 6px 0; } .parrow svg { transform: rotate(90deg); }
+  .pgate { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; gap: 4px 14px; padding: 12px 16px; } .pgate .gt { margin-top: 0; } .pgate .btn { margin: 0 0 0 auto; }
+  .pout { min-height: 0; }
+}
+@media (max-width: 940px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi.main { grid-column: 1 / -1; } .row.r2, .row.r11, .row.docfirst { grid-template-columns: minmax(0, 1fr); }
+  .barmeta .built { display: none; }
+}
+@media (max-width: 640px) {
+  .bar .in { gap: 10px; padding: 0 14px; } main { padding: 16px 14px 0; } footer { padding-left: 14px; padding-right: 14px; }
+  .brand .tag, .brand .bn { display: none; } .nav button { padding: 7px 9px; }
+  .kpi { padding: 13px; } .kpi .kv { font-size: 28px; }
+  .qi { grid-template-columns: minmax(0, 1fr); padding: 10px; } .qi .qic, .qi .qs { display: none; } .qi .chip { grid-column: 1; }
+  .rr { grid-template-columns: auto minmax(0, 1fr) auto; } .rr .track { display: none; }
+  .hb { grid-template-columns: minmax(0, 1fr) 72px; } .hb .lab { grid-column: 1 / -1; }
+  .paper { padding: 18px 16px 24px; max-height: 440px; } .paper .brk { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } .paper .brk:first-child { margin-top: -18px; }
+  .paper .clause { grid-template-columns: 2.7em minmax(0, 1fr); } .paper .clause.subc { margin-left: 1.4em; }
+}
+@media (max-width: 500px) {
+  .nav button:not([aria-selected="true"]) .t { display: none; }
+  .kpis { grid-template-columns: minmax(0, 1fr); } .imp { grid-template-columns: minmax(0, 1fr); }
+  .qlist { grid-template-columns: minmax(0, 1fr); } .pins { grid-template-columns: minmax(0, 1fr); } .choice { grid-template-columns: minmax(0, 1fr); }
+  .flow .fs span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .view.on, .pout, .imp > div, .pin.flash { animation: none !important; } .btn, .flow .fs, .capbar span, .capmark { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Proof gate for agent actions</h1>
-  <p class="sub">An agent proposes a billing or revenue action. A Z3 checker proves it against the confirmed contract terms, blocks it with a counterexample, or sends it to a person. Synthetic data only. <span id="gen"></span></p>
-
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
-  <div id="panels"></div>
-</main>
+<header class="bar"><div class="in">
+  <div class="brand"><span class="seal" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.2l6 2.2v4.9c0 3.8-2.5 7-6 8.5-3.5-1.500-6-4.700-6-8.500V4.400z"/><path d="M7.200 10.100l2 2 3.700-3.900"/></svg></span><span class="bn">Proof gate</span><span class="tag">demo</span></div>
+  <nav class="nav" id="nav" role="tablist" aria-label="Sections"></nav>
+  <div class="barmeta"><span class="built" id="gen"></span><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>
+</div></header>
+<main id="main"></main>
+<footer>Synthetic data only. Every verdict shown was computed by the gate when this page's data was last built; the page itself runs no checks and takes no input.</footer>
 <div class="tip" id="tip" role="status"></div>
 
 <script src="data.js"></script>
@@ -107,6 +344,27 @@ var $ = function (tag, attrs, kids) {
 };
 var S = function (tag, attrs) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; };
 var pct = function (x, d) { return x == null ? "n/a" : (100 * x).toFixed(d == null ? 0 : d) + "%"; };
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var parts = function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? [+m[1], +m[2], +m[3]] : null; };
+/* 2026-07-31 becomes July 31, 2026, the form the gate's own messages use. */
+var nice = function (s) { return String(s).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, function (_, y, m, d) { return MONTHS[+m - 1] + " " + (+d) + ", " + y; }); };
+var shortDate = function (iso) { var p = parts(iso); return p ? MONTHS[p[1] - 1].slice(0, 3) + " " + p[2] : String(iso); };
+var monthYear = function (iso) { var p = parts(iso); return p ? MONTHS[p[1] - 1].slice(0, 3) + " " + p[0] : String(iso); };
+var dayNum = function (iso) { var p = parts(iso); return Date.UTC(p[0], p[1] - 1, p[2]) / 864e5; };
+var money = function (c) { return (c < 0 ? "-$" : "$") + (Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
+var ICONS = {
+  check: "M5 10.6l3.3 3.3 6.9-7.1", cross: "M6.200 6.200l7.600 7.600M13.800 6.200l-7.600 7.600", q: "M7.300 7.700a2.800 2.800 0 1 1 4 2.500c-.8.5-1.300 1-1.300 1.900M10 15.100v.1",
+  next: "M4 10h12M11 5l5 5-5 5", chev: "M8 5l5 5-5 5", play: "M7 5v10l8-5z", flow: "M2 7h20M17 2l5 5-5 5",
+  doc: "M5.500 2.500h6L15 6v11.500H5.500zM11.500 2.500V6H15M8 10h4.500M8 13h4.500", clock: "M10 3.200a6.800 6.800 0 1 0 0 13.600 6.800 6.800 0 0 0 0-13.600zM10 6.500V10l2.400 1.600",
+  ledger: "M4 4h12v12H4zM4 8h12M8.500 8v8", bolt: "M11 2.500L5 11h4.500L9 17.500 15 9h-4.500z", shield: "M10 2.200l6 2.200v4.900c0 3.800-2.500 7-6 8.500-3.500-1.500-6-4.700-6-8.500V4.400z",
+  grid: "M3.500 3.500H9V9H3.500zM11 3.500h5.500V9H11zM3.500 11H9v5.500H3.500zM11 11h5.500v5.500H11z", inbox: "M3.500 11.500l2-7h9l2 7v4h-13zM3.500 11.500h4l1 2h3l1-2h4",
+  pulse: "M2.500 10H6l2-5 4 10 2-5h3.500", flask: "M8 3h4M8.500 3v5l-4 7.500a1 1 0 0 0 .9 1.500h9.200a1 1 0 0 0 .9-1.500L11.500 8V3" };
+function icon(name, size) {
+  var wide = name === "flow", s = S("svg", { viewBox: wide ? "0 0 24 14" : "0 0 20 20", width: wide ? 28 : size || 14, height: wide ? 16 : size || 14, fill: name === "play" ? "currentColor" : "none", stroke: "currentColor", "stroke-width": name === "play" ? 1 : wide || (size || 14) > 14 ? 1.800 : 2.300, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  s.appendChild(S("path", { d: ICONS[name] })); return s;
+}
+function glyph(kind, big) { var g = $("span", { class: "glyph " + kind + (big ? " big" : "") }), i = icon(kind === "pass" ? "check" : kind === "fail" ? "cross" : "q", big ? 18 : 12); i.setAttribute("stroke-width", 2.300); g.appendChild(i); return g; }
+function chip(kind, label) { return $("span", { class: "chip " + kind }, [$("i"), label]); }
 var tip = document.getElementById("tip");
 function showTip(evt, build) {
   tip.textContent = ""; build(tip); tip.style.display = "block";
@@ -116,133 +374,467 @@ function showTip(evt, build) {
 }
 function hideTip() { tip.style.display = "none"; }
 function table(head, rows, numCols) {
-  var t = $("table");
-  t.appendChild($("thead", null, [$("tr", null, head.map(function (h, i) { return $("th", { text: h, class: numCols && numCols.indexOf(i) >= 0 ? "num" : "" }); }))]));
+  var isNum = function (i) { return numCols && numCols.indexOf(i) >= 0; }, t = $("table");
+  t.appendChild($("thead", null, [$("tr", null, head.map(function (h, i) { return $("th", { text: h, scope: "col", class: isNum(i) ? "num" : "" }); }))]));
   var tb = $("tbody");
-  rows.forEach(function (r) { tb.appendChild($("tr", null, r.map(function (c, i) { return c instanceof Node ? $("td", null, [c]) : $("td", { text: c == null ? "" : String(c), class: numCols && numCols.indexOf(i) >= 0 ? "num" : "" }); }))); });
+  rows.forEach(function (r) { tb.appendChild($("tr", null, r.map(function (c, i) { var td = $("td", { class: isNum(i) ? "num" : "" }); if (c instanceof Node) td.appendChild(c); else td.textContent = c == null ? "" : String(c); return td; }))); });
   t.appendChild(tb);
   return $("div", { class: "scroll" }, [t]);
 }
-function verdictBox(v, lead) {
-  var cls = v.result === "PASS" ? "pass" : v.result === "FAIL" ? "fail" : "unknown";
-  var word = v.result === "PASS" ? "PASS: certified" : v.result === "FAIL" ? "FAIL: blocked" : "UNKNOWN: sent to a person";
-  var box = $("div", { class: "verdict " + cls }, [$("div", { class: "tag", text: word }), lead ? $("div", { text: lead }) : null]);
-  if (v.counterexamples && v.counterexamples.length) {
-    var ul = $("ul");
-    v.counterexamples.forEach(function (c) { ul.appendChild($("li", null, [$("span", { class: "pill", text: c.invariant }), " " + c.text])); });
-    box.appendChild($("div", { class: "small", text: "Counterexample" + (v.counterexamples.length > 1 ? "s" : "") + " found by the checker:" }));
-    box.appendChild(ul);
-  }
-  if (v.unknown && v.unknown.judgment) v.unknown.judgment.forEach(function (j) {
-    box.appendChild($("div", { text: "Question for a person: " + j.question }));
-  });
-  if (v.unknown && v.unknown.uncovered) box.appendChild($("div", { text: "No rule in the library for: " + v.unknown.uncovered.join("; ") }));
-  if (v.certificate) {
-    var c = v.certificate;
-    box.appendChild($("div", { class: "small", text: c.obligations.length + " obligations proved by " + (c.prover.name || "") + " " + (c.prover.version || "") + " in " + v.elapsed_ms + " ms. Library: " + c.library.level + "." }));
-    box.appendChild($("div", { class: "mono", text: "certificate " + c.id }));
-    var det = $("details", null, [$("summary", { text: "What was proved" })]);
-    det.appendChild(table(["Obligation", "Statement", "Holds for"], c.obligations.map(function (o) { return [o.id, o.statement, o.scope]; })));
-    det.appendChild($("div", { class: "mono small", text: "inputs: terms " + c.inputs.terms_sha256.slice(0, 16) + "…  history " + c.inputs.history_sha256.slice(0, 16) + "…  ledger " + c.inputs.ledger_sha256.slice(0, 16) + "…  action " + c.inputs.action_sha256.slice(0, 16) + "…" }));
-    box.appendChild(det);
-  }
-  return box;
+function pageHead(title, sub, right) { return $("div", { class: "ph" }, [$("div", null, [$("h1", { text: title }), sub ? $("p", { class: "phs", text: sub }) : null]), right || null]); }
+function card(title, sub, right) {
+  var el = $("section", { class: "card" });
+  if (title) el.appendChild($("div", { class: "ch" }, [$("div", null, [$("h3", { text: title }), sub ? $("div", { class: "cs", text: sub }) : null]), right || null]));
+  var bd = $("div", { class: "cb" }); el.appendChild(bd);
+  return { el: el, bd: bd };
 }
-function scheduleTable(rows, flag) {
-  var t = table(["Entry", "Kind", "For", "Amount", "Fires"], rows.map(function (r) { return [r.id, r.kind, r.what, r.amount, r.when]; }), [3]);
-  if (flag) Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) { if (tr.firstChild.textContent === flag) tr.className = "differ"; });
-  return t;
+function info(text) { return $("details", { class: "info" }, [$("summary", { text: "How this was measured" }), $("p", { text: text })]); }
+function segmented(options, onpick, label) {
+  var el = $("div", { class: "segc", role: "group", "aria-label": label || "" }), btns = [];
+  var set = function (i) { btns.forEach(function (b, j) { b.setAttribute("aria-pressed", String(i === j)); }); };
+  options.forEach(function (o, i) { var b = $("button", { type: "button", "aria-pressed": "false", onclick: function () { set(i); onpick(i); } }, typeof o === "string" ? [o] : o); btns.push(b); el.appendChild(b); });
+  return { el: el, set: set, btns: btns };
+}
+function segBar(parts2, label) {
+  var seg = $("div", { class: "seg", role: "img", "aria-label": label });
+  parts2.forEach(function (x) { if (x[0]) { var s = $("span"); s.style.background = x[1]; s.style.flex = x[0] + " 0 0"; seg.appendChild(s); } });
+  return seg;
+}
+function ringBox(frac, color) {
+  var size = 96, r = 41, c = 2 * Math.PI * r, svg = S("svg", { width: size, height: size, viewBox: "0 0 96 96", role: "img", "aria-label": pct(frac) });
+  svg.appendChild(S("circle", { cx: 48, cy: 48, r: r, fill: "none", stroke: "var(--sunken)", "stroke-width": 10 }));
+  svg.appendChild(S("circle", { cx: 48, cy: 48, r: r, fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round", "stroke-dasharray": (c * frac) + " " + c, transform: "rotate(-90 48 48)" }));
+  return $("div", { class: "ringbox" }, [svg, $("div", { class: "num", text: pct(frac) })]);
 }
 
-/* ---------- walkthrough ---------- */
-function step1(W) {
-  var s = W.step1, p = $("div");
-  if (!s) { p.appendChild($("p", { text: "Extraction results are not available." })); return p; }
-  p.appendChild($("h2", { text: "1. Confirm the terms" }));
-  p.appendChild($("p", { class: "sub", text: "The extraction agent has read " + s.project + " (" + s.client + "). A second, independent reading disagrees with it in " + s.disagreements + " place" + (s.disagreements === 1 ? "" : "s") + " out of " + s.fields + " values. The reviewer settles the disagreement and confirms." }));
-  var doc = $("div", { class: "doc", tabindex: "0", "aria-label": "Contract text" }); doc.textContent = s.text;
-  var choice = {}, confirmBtn, out = $("div");
-  function locate(value) {
-    var needle = value.replace(/^\$/, ""), i = s.text.indexOf(needle);
-    doc.textContent = "";
-    if (i < 0) { doc.textContent = s.text; return; }
-    var m = $("mark", { text: s.text.slice(i, i + needle.length) });
-    doc.appendChild(document.createTextNode(s.text.slice(0, i))); doc.appendChild(m); doc.appendChild(document.createTextNode(s.text.slice(i + needle.length)));
-    doc.scrollTop = Math.max(0, m.offsetTop - doc.offsetTop - 120);
-  }
-  var tb = $("tbody");
-  s.rows.forEach(function (r, i) {
-    var cell;
-    if (r.agree) cell = $("td", { text: r.a });
-    else {
-      var a = $("button", { text: r.a || "not recorded", "aria-pressed": "false", onclick: function () { pick("a"); } });
-      var b = $("button", { text: r.b || "not recorded", "aria-pressed": "false", onclick: function () { pick("b"); } });
-      var pick = function (w) { choice[i] = w; a.setAttribute("aria-pressed", String(w === "a")); b.setAttribute("aria-pressed", String(w === "b")); locate(w === "a" ? r.a : r.b); refresh(); };
-      cell = $("td", null, [$("div", { class: "small", text: "The two readings differ. Pick the one the contract supports:" }), $("div", { class: "pick" }, [a, b])]);
-    }
-    tb.appendChild($("tr", { class: r.agree ? "" : "differ" }, [$("td", { text: r.label }), cell]));
+/* ---------- the review queue's shared state ---------- */
+var Q = {}, redraws = [];
+function liveChip(id) { var c = $("span"), draw = function () { c.className = "chip " + Q[id].kind; c.textContent = ""; c.appendChild($("i")); c.appendChild(document.createTextNode(Q[id].label)); }; draw(); redraws.push(draw); return c; }
+function setStatus(id, kind, label) { Q[id] = { kind: kind, label: label }; redraws.forEach(function (f) { f(); }); }
+var KIND = { PASS: "pass", FAIL: "fail", UNKNOWN: "hold" }, TITLE = { PASS: "Certified", FAIL: "Blocked", UNKNOWN: "Needs a person" };
+
+/* ---------- inputs, gate, output ---------- */
+function inputChip(o) {
+  var el = $("div", { class: "pin" + (o.accent ? " accent" : "") + (o.flash ? " flash" : "") }, [$("span", { class: "pi" }, [icon(o.icon, 16)]),
+    $("div", { class: "pb" }, [$("div", { class: "pl" }, [$("span", { class: "eyebrow", text: o.label }), o.hash ? $("span", { class: "phash", text: o.hash.slice(0, 8), title: "SHA-256 of this input: " + o.hash }) : null]),
+      $("div", { class: "pv", text: o.value }), o.sub ? $("div", { class: "ps", text: o.sub }) : null])]);
+  return el;
+}
+/* o: {inputs, gate: {title, sub, stat, button}, out: {kind, word, title, sub}, ran} */
+function pipeline(o) {
+  var out = o.out && o.out.kind ? $("div", { class: "pout " + o.out.kind }, [$("div", { class: "oh" }, [glyph(o.out.kind, true), $("div", null, [o.out.word ? $("div", { class: "ow", text: o.out.word }) : null, $("div", { class: "ot", text: o.out.title })])]), o.out.sub ? $("div", { class: "os", text: o.out.sub }) : null])
+    : $("div", { class: "pout" }, [$("div", { class: "ot", style: "font-size:15px;font-weight:600", text: o.out ? o.out.title : "No verdict yet" }), $("div", { class: "os", style: "color:inherit", text: o.out ? o.out.sub || "" : "" })]);
+  var gate = $("div", { class: "pgate" }, [icon("shield", 22), $("div", null, [$("div", { class: "gt", text: o.gate.title }), $("div", { class: "gs", text: o.gate.sub })]), $("div", { class: "gstat", text: o.gate.stat || "" }), o.gate.button || null]);
+  var arrow = function () { return $("div", { class: "parrow" }, [icon("flow")]); };
+  return $("div", { class: "pipe" + (o.ran ? " ran" : "") }, [
+    $("div", { class: "pcol" }, [$("div", { class: "eyebrow plab", text: "Inputs" }), $("div", { class: "pins" }, o.inputs.map(inputChip))]), arrow(),
+    $("div", { class: "pcol" }, [$("div", { class: "eyebrow plab", text: o.gate.label || "Gate" }), gate]), arrow(),
+    $("div", { class: "pcol" }, [$("div", { class: "eyebrow plab", text: "Output" }), out])]);
+}
+function impact(tiles) { return $("div", { class: "imp" }, tiles.map(function (t) { return $("div", { class: t[2] || "" }, [$("div", { class: "iv", text: String(t[0]) }), $("div", { class: "il", text: t[1] })]); })); }
+function verdictDetail(v, lead, extra) {
+  var c = card(v.result === "PASS" ? "Certificate" : v.result === "FAIL" ? "Why it was blocked" : "Why it needs a person"), b = c.bd;
+  c.el.className += " vd";
+  if (lead) b.appendChild($("p", { class: "lead", text: lead }));
+  (v.counterexamples || []).forEach(function (x) {
+    b.appendChild($("div", { class: "cx" }, [$("div", { class: "cxh" }, [$("span", { class: "eyebrow", text: "Counterexample found by the checker" }), $("span", { class: "pill mono", text: x.invariant })]),
+      $("p", { class: "cxt", text: x.text }), x.statement ? $("p", { class: "small", text: "Rule broken: " + x.statement }) : null]));
   });
-  var t = $("table", null, [$("thead", null, [$("tr", null, [$("th", { text: "Term" }), $("th", { text: "Value read from the contract" })])]), tb]);
-  function refresh() { confirmBtn.disabled = s.rows.some(function (r, i) { return !r.agree && !choice[i]; }); }
-  confirmBtn = $("button", { class: "primary", text: "Confirm terms", onclick: function () {
-    var wrong = s.rows.filter(function (r, i) { return !r.agree && (choice[i] === "a" ? r.a : r.b) !== r.key; });
-    out.textContent = "";
-    var u = s.if_unconfirmed;
-    if (!wrong.length) out.appendChild($("div", { class: "verdict pass" }, [$("div", { class: "tag", text: "Terms confirmed" }),
-      $("div", { text: "From here on the gate checks every posting against these terms and no others." }),
-      $("div", { class: "small", text: "What the click was worth: had the other reading gone in unconfirmed, " + u.wrong_postings + " of " + u.months + " month-end postings would have been wrong, and the gate, checking against the same wrong figure, would have certified " + u.certified_with_wrong_terms + " of them (" + u.misbilled_and_certified + " mis-billed). With the confirmed terms it stops " + u.stopped_with_confirmed_terms + " of " + u.wrong_postings + "." })]));
-    else out.appendChild($("div", { class: "verdict fail" }, [$("div", { class: "tag", text: "That reading does not match the contract" }),
-      $("div", { text: "The answer key for this synthetic contract says " + wrong[0].key + ". In use there is no answer key: the confirm step is the control, and a proof is only as good as the terms it is given." })]));
-  } });
-  refresh();
-  p.appendChild($("div", { class: "cols" }, [$("div", null, [doc]), $("div", null, [$("div", { class: "scroll" }, [t]), $("p", null, [confirmBtn]), out])]));
-  p.appendChild($("p", { class: "note", text: "No model misread this contract in the extraction experiment, so the second reading shown here is a planted one (" + s.planted.description + ")." }));
-  return p;
+  if (v.unknown && v.unknown.judgment) v.unknown.judgment.forEach(function (j) { b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Question for a person" }), $("p", { class: "cxt", text: j.question })])); });
+  if (v.unknown && v.unknown.uncovered) b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "No rule in the library for" }), $("p", { class: "cxt", text: v.unknown.uncovered.join("; ") })]));
+  if (v.certificate) {
+    var k = v.certificate;
+    b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Certificate id" }), $("div", { class: "id", text: k.id })]));
+    var fact = function (strong, rest) { return $("span", { class: "fact" }, [$("b", { text: String(strong) }), " " + rest]); };
+    b.appendChild($("div", { class: "facts" }, [fact(k.obligations.length, "obligations proved"), fact(((k.prover.name || "") + " " + (k.prover.version || "")).trim(), "prover"), fact(v.elapsed_ms + " ms", "to check"), fact(k.library.level, "library")]));
+    var det = $("details", null, [$("summary", { text: "What was proved" })]);
+    det.appendChild(table(["Obligation", "Statement", "Holds for"], k.obligations.map(function (x) { return [$("span", { class: "mono", text: x.id }), x.statement, x.scope]; })));
+    if (k.assumptions && k.assumptions.length) det.appendChild($("p", { class: "small", text: "Assumed: " + k.assumptions.join(" ") }));
+    var hs = $("div", { class: "hashes" });
+    [["terms", k.inputs.terms_sha256], ["history", k.inputs.history_sha256], ["ledger", k.inputs.ledger_sha256], ["action", k.inputs.action_sha256]].forEach(function (x) { hs.appendChild($("span", { text: x[0] })); hs.appendChild($("span", { text: x[1] })); });
+    det.appendChild($("div", null, [$("div", { class: "small", text: "SHA-256 of each input the proof covers:" }), hs]));
+    b.appendChild(det);
+  }
+  if (extra) b.appendChild(extra);
+  return c.el;
 }
-function contractCard(c) {
-  var ul = $("ul"); c.summary.forEach(function (x) { ul.appendChild($("li", { text: x })); });
-  return $("div", null, [$("h3", { text: c.name + (c.client ? " · " + c.client : "") }), ul]);
+function gateStat(v) { return v.obligations + " obligation" + (v.obligations === 1 ? "" : "s") + (v.result === "PASS" ? " proved" : " checked") + " · " + v.elapsed_ms + " ms"; }
+function outFor(v) {
+  var n = (v.counterexamples || []).length, q = v.unknown && v.unknown.judgment ? v.unknown.judgment.length : 0;
+  return { kind: KIND[v.result], word: v.result, title: TITLE[v.result], sub: v.result === "PASS" ? "Certificate " + v.certificate.id.slice(0, 12) + "…" : v.result === "FAIL" ? n + " counterexample" + (n === 1 ? "" : "s") + " returned to the agent" : q + " question" + (q === 1 ? "" : "s") + " the contract leaves to a person" };
 }
-function gateButton(label, v, lead, host) {
-  var out = $("div");
-  host.appendChild($("p", null, [$("button", { class: "primary", text: label, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(v, lead)); } })]));
-  host.appendChild(out);
+
+/* ---------- scenario: a change order, original and revised ---------- */
+function timeline(T, co, sched, kind, changed, asOf) {
+  var W = 760, H = 184, L = 92, R = 22, y0 = 38, y1 = 88, y2 = 140;
+  var d0 = dayNum(T.start_date) - 8, d1 = dayNum(co.end_date) + 10, X = function (iso) { return L + (W - L - R) * (dayNum(iso) - d0) / (d1 - d0); };
+  var svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Timeline of the term, the milestones and the scheduled revenue", style: "width:100%;min-width:640px;height:auto;display:block" });
+  var add = function (tag, a) { var e = S(tag, a); svg.appendChild(e); return e; };
+  var text = function (x, y, str, a) { var o = { x: x, y: y, "font-size": 11.500, fill: "var(--muted)", "text-anchor": "middle" }; Object.keys(a || {}).forEach(function (k) { o[k] = a[k]; }); var t = add("text", o); t.textContent = str; return t; };
+  var p0 = parts(T.start_date), p1 = parts(co.end_date);
+  for (var mth = p0[1] + 1; mth <= p1[1] + 1 && mth <= 12; mth++) { var iso = p0[0] + "-" + (mth < 10 ? "0" : "") + mth + "-01"; add("line", { x1: X(iso), x2: X(iso), y1: 20, y2: H - 22, stroke: "var(--grid)", "stroke-width": 1 }); text(X(iso) + 4, 13, MONTHS[mth - 1].slice(0, 3), { "text-anchor": "start" }); }
+  [["Term", y0], ["Milestones", y1], ["Revenue", y2]].forEach(function (l) { text(6, l[1] + 4, l[0], { "text-anchor": "start", fill: "var(--ink2)", "font-weight": 600 }); });
+  add("line", { x1: X(T.start_date), x2: X(T.end_date), y1: y0, y2: y0, stroke: "var(--ink2)", "stroke-width": 3, "stroke-linecap": "round" });
+  if (co.end_date !== T.end_date) { add("line", { x1: X(T.end_date) + 5, x2: X(co.end_date), y1: y0, y2: y0, stroke: "var(--accent)", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }); text(X(co.end_date), y0 - 9, "extended to " + shortDate(co.end_date), { "text-anchor": "end", fill: "var(--accent)" }); }
+  add("line", { x1: X(asOf), x2: X(asOf), y1: 20, y2: H - 22, stroke: "var(--ink2)", "stroke-width": 1, "stroke-dasharray": "2 3" }); text(X(asOf), H - 6, "proposed " + shortDate(asOf), { fill: "var(--ink2)" });
+  add("line", { x1: L, x2: W - R, y1: y1, y2: y1, stroke: "var(--axis)", "stroke-width": 1 }); add("line", { x1: L, x2: W - R, y1: y2, y2: y2, stroke: "var(--axis)", "stroke-width": 1 });
+  var moved = {}, pos = {}; co.milestones.forEach(function (m) { moved[m.id] = m.target_date; });
+  T.milestones.forEach(function (m) {
+    var at = m.approved || moved[m.id] || m.target_date, x = X(at); pos[m.id] = at;
+    if (!m.approved && moved[m.id] && moved[m.id] !== m.target_date) {
+      add("circle", { cx: X(m.target_date), cy: y1, r: 4, fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": 1.500, "stroke-dasharray": "2 2" });
+      add("path", { d: "M" + (X(m.target_date) + 6) + " " + y1 + "H" + (x - 11) + "m-4 -3l4 3-4 3", fill: "none", stroke: "var(--accent)", "stroke-width": 1.500, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    }
+    if (m.approved) { add("circle", { cx: x, cy: y1, r: 8, fill: "var(--pass-solid)", stroke: "var(--surface)", "stroke-width": 2 }); add("path", { d: "M" + (x - 3.500) + " " + (y1 + 0.300) + "l2.300 2.300 4.600-4.900", fill: "none", stroke: "#fff", "stroke-width": 1.800, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
+    else add("circle", { cx: x, cy: y1, r: 7, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 });
+    var lab = text(x, y1 - 14, "", { "font-size": 12 }), b = S("tspan", { fill: "var(--ink)", "font-weight": 700 }); b.textContent = m.id; lab.appendChild(b); lab.appendChild(document.createTextNode(" " + shortDate(at)));
+  });
+  sched.filter(function (r) { return r.kind === "recognition" && r.milestone; }).forEach(function (r) {
+    var x = r.on === "date" ? X(r.date) : X(pos[r.milestone]), hot = r.id === changed && kind, col = hot ? "var(--" + kind + "-solid)" : "var(--ink)";
+    if (r.on === "approval") add("line", { x1: x, x2: x, y1: y1 + 10, y2: y2 - 26, stroke: hot ? col : "var(--axis)", "stroke-width": 1.500, "stroke-dasharray": "1 4", "stroke-linecap": "round" });
+    if (hot && kind === "fail" && r.on === "date") { var xm = X(pos[r.milestone]); add("line", { x1: x + 9, x2: xm, y1: y2, y2: y2, stroke: col, "stroke-width": 2 }); add("line", { x1: xm, x2: xm, y1: y1 + 10, y2: y2 + 6, stroke: col, "stroke-width": 2 }); text(x + 24, y2 + 23, "before acceptance", { "text-anchor": "start", fill: "var(--fail)", "font-weight": 600 }); }
+    add("rect", { x: x - 6, y: y2 - 6, width: 12, height: 12, transform: "rotate(45 " + x + " " + y2 + ")", fill: col, stroke: "var(--surface)", "stroke-width": 2 });
+    text(x, y2 - 13, r.amount, { fill: "var(--ink)", "font-weight": 600 }); text(x, y2 + 23, r.on === "date" ? shortDate(r.date) : "on " + r.milestone + " approval");
+  });
+  return $("div", { class: "scroll" }, [svg]);
 }
-function step2(W) {
-  var s = W.step2, p = $("div");
-  p.appendChild($("h2", { text: "2. A change order is blocked" }));
-  p.appendChild($("p", { class: "sub", text: "On " + s.as_of + " the delivery agent proposes a change order, with the schedule of what will be invoiced and recognised afterwards." }));
-  var left = $("div", null, [contractCard(s.contract)]), right = $("div");
-  var ul = $("ul"); s.change.forEach(function (x) { ul.appendChild($("li", { text: x })); });
-  right.appendChild($("h3", { text: "Proposed change order" })); right.appendChild(ul);
-  right.appendChild($("h3", { text: "Proposed forward schedule" })); right.appendChild(scheduleTable(s.schedule, "S2"));
-  gateButton("Run the gate", s.verdict, "The checker searched every order and date in which the remaining milestones could be approved.", right);
-  p.appendChild($("div", { class: "cols" }, [left, right]));
-  return p;
+function scheduleTable(rows, flag, flagClass, flagPill, before) {
+  var old = {}; (before || []).forEach(function (r) { old[r.id] = r; });
+  var t = table(["Entry", "Kind", "For", "Amount", "Fires"], rows.map(function (r) {
+    var when = $("span", null, [nice(r.when)]);
+    if (r.id === flag && old[r.id] && old[r.id].when !== r.when) when.appendChild($("span", { class: "was", text: "was: " + nice(old[r.id].when) }));
+    var id = $("span", null, [$("span", { class: "mono", text: r.id })]);
+    if (r.id === flag && flagPill) { id.appendChild(document.createTextNode(" ")); id.appendChild($("span", { class: "pill", text: flagPill })); }
+    return [id, r.kind, r.what, r.amount, when];
+  }), [3]);
+  if (flagClass) Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr, i) { if (rows[i].id === flag) tr.className = "flag-" + flagClass; });
+  return t;
 }
-function step3(W) {
-  var s = W.step3, p = $("div");
-  p.appendChild($("h2", { text: "3. The agent revises, and the gate certifies" }));
-  p.appendChild($("p", { class: "sub", text: "The agent ties M3's revenue to its approval instead of the old July date. Entry " + s.changed_line + " is the only line that changed." }));
-  var host = $("div"); host.appendChild(scheduleTable(s.schedule, s.changed_line));
-  gateButton("Run the gate", s.verdict, "Every obligation holds for every way the remaining milestones can be approved.", host);
-  p.appendChild(host);
-  return p;
+function scChange(s2, s3) {
+  var inp = s2.inputs, T = inp.terms, co = inp.change_order, changed = s3.changed_line, lib = s3.verdict.certificate ? s3.verdict.certificate.library.level : "curated";
+  var tries = [{ sched: s2.schedule, v: s2.verdict, h: s2.inputs.hashes, ran: false, lead: "The checker searched every order and date in which the remaining milestones could be approved." },
+    { sched: s3.schedule, v: s3.verdict, h: s3.inputs.hashes, ran: false, lead: "Every obligation holds for every way the remaining milestones can be approved." }];
+  var cur = 0, el = $("div"), body = $("div"), approved = T.milestones.filter(function (m) { return m.approved; });
+  var dot = function (i) { var a = tries[i]; return chip(a.ran ? KIND[a.v.result] : "", a.ran ? TITLE[a.v.result] : "Not run"); };
+  var pick = segmented([["1 · Original"], ["2 · Revised"]], function (i) { cur = i; render(true); }, "Attempt");
+  function sync() {
+    pick.btns.forEach(function (b, i) { b.textContent = ""; b.appendChild(document.createTextNode((i + 1) + " · " + (i ? "Revised" : "Original") + " ")); b.appendChild(dot(i)); });
+    pick.set(cur);
+    var last = tries[1].ran ? tries[1] : tries[0].ran ? tries[0] : null;
+    setStatus("change", last ? KIND[last.v.result] : "", last ? TITLE[last.v.result] : "Not run");
+  }
+  function render(flash) {
+    var a = tries[cur], kind = a.ran ? KIND[a.v.result] : null, entry = a.sched.filter(function (r) { return r.id === changed; })[0];
+    body.textContent = "";
+    var run = $("button", { class: "btn", type: "button", onclick: function () { a.ran = true; render(false); } }, [icon("play", 12), a.ran ? "Run again" : "Run gate"]);
+    body.appendChild(pipeline({ ran: a.ran, inputs: [
+      { icon: "doc", label: "Confirmed terms", value: money(T.fee) + " fixed fee", sub: (T.holdback_bp / 100) + "% holdback · " + T.milestones.length + " milestones", hash: a.h.terms },
+      { icon: "clock", label: "Delivery history", value: approved.length + " of " + T.milestones.length + " milestones approved", sub: approved.map(function (m) { return m.id + " " + shortDate(m.approved); }).join(" · "), hash: a.h.history },
+      { icon: "ledger", label: "Ledger", value: money(inp.ledger.billed) + " billed", sub: money(inp.ledger.recognised) + " recognised", hash: a.h.ledger },
+      { icon: "bolt", label: "Proposed action", value: "Change order " + co.id + " + " + a.sched.length + " schedule entries", sub: entry ? entry.milestone + " revenue fires " + (entry.on === "date" ? "on " + shortDate(entry.date) : "when " + entry.milestone + " is approved") : "", hash: a.h.action, accent: true, flash: flash }],
+      gate: { title: "Proof gate", sub: "Z3 · " + lib + " library", stat: a.ran ? gateStat(a.v) : "", button: run }, out: a.ran ? outFor(a.v) : { title: "No verdict yet", sub: "Run the gate on this attempt." } }));
+    if (a.ran) {
+      var total = function (k) { return a.sched.filter(function (r) { return r.kind === k; }).reduce(function (n, r) { return n + r.cents; }, 0); };
+      body.appendChild(impact(a.v.result === "PASS"
+        ? [[a.sched.length + " of " + a.sched.length, "schedule entries certified", "pass"], [money(total("recognition")), "revenue scheduled, " + money(total("billing")) + " billing", "pass"], [a.v.obligations, "obligations proved in " + a.v.elapsed_ms + " ms", "pass"]]
+        : [[entry ? entry.amount : "", "of revenue stopped from being recognised early", "fail"], ["0 of " + a.sched.length, "schedule entries certified", "fail"], [(a.v.counterexamples || []).length, "counterexample returned to the agent", "fail"]]));
+      var more = cur === 0 ? $("p", { style: "margin:12px 0 0" }, [$("button", { class: "btn primary", type: "button", onclick: function () { cur = 1; render(true); sync(); } }, ["See the agent's revision", icon("next")])]) : null;
+      body.appendChild($("div", { style: "margin-top:16px" }, [verdictDetail(a.v, a.lead, more)]));
+    }
+    var tl = card("Timeline", "Where each revenue entry fires, against the milestones it depends on", $("div", { class: "legend", style: "margin:0" }, [$("span", null, [$("i", { style: "background:var(--pass-solid);border-radius:50%" }), "approved"]), $("span", null, [$("i", { class: "ring" }), "target"]), $("span", null, [$("i", { class: "ring", style: "border:1.500px dashed var(--muted)" }), "old target"]), $("span", null, [$("i", { class: "dia" }), "revenue entry"])]));
+    tl.bd.appendChild(timeline(T, co, a.sched, kind, changed, s2.as_of));
+    var sc = card("Proposed forward schedule", cur ? "Entry " + changed + " is the only line that changed" : a.sched.length + " entries");
+    sc.el.appendChild(scheduleTable(a.sched, changed, kind || (cur ? "hold" : null), cur ? "changed" : null, cur ? tries[0].sched : null)); sc.bd.style.display = "none";
+    body.appendChild($("div", { class: "stack", style: "margin-top:16px" }, [tl.el, sc.el]));
+    sync();
+  }
+  el.appendChild($("div", { class: "dh" }, [$("div", null, [$("h2", { text: "Change order " + co.id }), $("div", { class: "dm", text: s2.contract.name + " · " + s2.contract.client + " · " + nice(s2.as_of) })]), pick.el]));
+  el.appendChild(body); render(false);
+  return { el: el, open: function (n) { if (n === 1 || n === 2) { cur = n - 1; render(false); } } };
 }
-function step4(W) {
-  var s = W.step4, p = $("div");
-  p.appendChild($("h2", { text: "4. A judgment goes to a person" }));
-  p.appendChild($("p", { class: "sub", text: "The July invoice takes billing over the not-to-exceed amount. Whether that is allowed turns on the word “reasonable”." }));
-  var host = $("div", null, [contractCard(s.contract)]);
-  host.appendChild(verdictBox(s.verdict, "The gate does not guess. The answer depends on a decision the contract leaves to a person."));
-  var out = $("div");
-  host.appendChild($("p", { class: "small", text: "Record the person's decision and the gate runs again:" }));
-  host.appendChild($("p", { class: "pick" }, [
-    $("button", { text: "Client grants " + s.granted_amount, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(s.if_granted, "With the decision recorded, the same invoice is certified.")); } }),
-    $("button", { text: "Client grants only " + s.small_amount, onclick: function () { out.textContent = ""; out.appendChild(verdictBox(s.if_granted_small, "The decision does not cover the invoice.")); } })]));
-  host.appendChild(out);
-  p.appendChild(host);
-  return p;
+
+/* ---------- scenario: an invoice over the cap ---------- */
+function scInvoice(s) {
+  var inp = s.inputs, cap = inp.terms.cap, billed = inp.ledger.billed, inv = inp.invoice.total, total = billed + inv, hours = inp.invoice.items.reduce(function (n, i) { return n + i.hours; }, 0);
+  var dec = -1, el = $("div"), body = $("div"), top = 1.060 * Math.max.apply(null, [total].concat(s.decisions.map(function (d) { return d.cap_in_effect; })));
+  var pick = segmented(["No decision"].concat(s.decisions.map(function (d) { return "Grant " + money(d.amount); })), function (i) { dec = i - 1; render(true); }, "The person's decision on the overrun");
+  function render(flash) {
+    var d = dec < 0 ? null : s.decisions[dec], v = d ? d.verdict : s.verdict, kind = KIND[v.result], eff = d ? d.cap_in_effect : cap, over = Math.max(0, total - eff);
+    body.textContent = ""; pick.set(dec + 1);
+    setStatus("invoice", kind, TITLE[v.result]);
+    body.appendChild(pipeline({ ran: true, inputs: [
+      { icon: "doc", label: "Confirmed terms", value: money(cap) + " billing cap", sub: "An overrun is allowed if a person finds it reasonable", hash: inp.hashes.terms },
+      { icon: "clock", label: "Delivery history", value: d ? "Client granted " + money(d.amount) : "No decision recorded", sub: d ? "Recorded " + shortDate(d.date) : "on the overrun", hash: d ? d.history_sha256 : inp.hashes.history, flash: flash },
+      { icon: "ledger", label: "Ledger", value: money(billed) + " billed", sub: "before this invoice", hash: inp.hashes.ledger },
+      { icon: "bolt", label: "Proposed action", value: money(inv) + " invoice", sub: hours + " hours · " + inp.invoice.items.length + " timecards · " + monthYear(s.as_of), hash: inp.hashes.action, accent: true }],
+      gate: { title: "Proof gate", sub: "Z3 · curated library", stat: gateStat(v) }, out: outFor(v) }));
+    body.appendChild(impact(v.result === "PASS" ? [[money(inv), "invoice certified", "pass"], [money(eff), "cap in effect after the decision", "pass"], [v.obligations, "obligations proved in " + v.elapsed_ms + " ms", "pass"]]
+      : v.result === "FAIL" ? [[money(over), "still over the cap in effect", "fail"], [money(inv), "invoice blocked", "fail"], [(v.counterexamples || []).length, "counterexample returned to the agent", "fail"]]
+      : [[money(over), "over the cap", "hold"], [money(inv), "invoice waiting on a person", "hold"], [v.unknown.judgment.length, "question the gate will not answer itself", "hold"]]));
+    var m = card("Billing against the cap", money(billed) + " billed · " + money(inv) + " this invoice · " + money(total) + " in total");
+    var w = function (x) { return (100 * x / top) + "%"; }, inside = Math.max(0, Math.min(inv, eff - billed));
+    var bar = $("div", { class: "capbar" }), mk = function (width, color) { var sp = $("span"); sp.style.width = w(width); sp.style.background = color; bar.appendChild(sp); };
+    mk(billed, "var(--neutral)"); if (inside) mk(inside, "var(--s1)"); if (over) mk(over, "var(--" + (kind === "fail" ? "fail" : "hold") + "-solid)");
+    var mark = $("div", { class: "capmark" }, [$("b", { text: (d ? "Cap in effect " : "Cap ") + money(eff) })]); mark.style.left = w(eff);
+    var wrap = $("div", { class: "cap", role: "img", "aria-label": money(total) + " billed in total against a cap of " + money(eff) }, [bar, mark]);
+    if (d) { var gh = $("div", { class: "capmark ghost" }); gh.style.left = w(cap); wrap.appendChild(gh); }
+    m.bd.appendChild(wrap);
+    var lg = $("div", { class: "legend", style: "margin-top:10px" }); [["var(--neutral)", "Billed before"], ["var(--s1)", "This invoice, inside the cap"]].concat(over ? [["var(--" + (kind === "fail" ? "fail" : "hold") + "-solid)", "Over the cap: " + money(over)]] : []).forEach(function (x) { var i = $("i"); i.style.background = x[0]; lg.appendChild($("span", null, [i, x[1]])); });
+    m.bd.appendChild(lg);
+    m.bd.appendChild($("div", { class: "decide" }, [$("div", null, [$("div", { style: "font-weight:600", text: "Record the person's decision" }), $("div", { class: "small", text: "The gate runs again with the decision in the history." })]), pick.el]));
+    body.appendChild($("div", { class: "stack", style: "margin-top:16px" }, [m.el, verdictDetail(v, d ? (v.result === "PASS" ? "With the decision recorded, the same invoice is certified." : "The decision does not cover the invoice.") : "The gate does not guess. The answer depends on a decision the contract leaves to a person.")]));
+  }
+  el.appendChild($("div", { class: "dh" }, [$("div", null, [$("h2", { text: "Invoice for " + monthYear(s.as_of) + " · " + money(inv) }), $("div", { class: "dm", text: s.contract.name + " · " + s.contract.client + " · " + nice(s.as_of) })]), liveChip("invoice")]));
+  el.appendChild(body); render(false);
+  return { el: el };
+}
+
+/* ---------- scenario: confirm the terms read from a contract ---------- */
+function docLabel(n) { var m = /^CO-(\d+)$/.exec(n); return n === "base" ? "Base agreement" : m ? "Change order " + m[1] : n; }
+function inline(str, into) {
+  str.split(/\*\*(.+?)\*\*/g).forEach(function (t, i) {
+    if (!t) return;
+    var host = i % 2 ? $("strong") : into;
+    t.split(/(_{5,})/).forEach(function (g) { if (g) host.appendChild(/^_{5,}$/.test(g) ? $("span", { class: "sig" }) : document.createTextNode(g)); });
+    if (host !== into) into.appendChild(host);
+  });
+}
+/* The contract text is plain text with **bold**, numbered clauses and one pipe table. Nothing else is interpreted. */
+function renderContract(text) {
+  var frag = document.createDocumentFragment(), sinceBreak = 99;
+  text.replace(/\r/g, "").split(/\n{2,}/).forEach(function (blk) {
+    var lines = blk.split("\n").filter(function (l) { return l.trim() !== ""; });
+    if (!lines.length) return;
+    var d = /^=== DOCUMENT: (.+?) ===$/.exec(lines[0]);
+    if (d) { frag.appendChild($("div", { class: "brk", text: docLabel(d[1]) })); sinceBreak = 0; lines = lines.slice(1); if (!lines.length) return; }
+    if (lines.every(function (l) { return l.charAt(0) === "|"; })) {
+      var cells = lines.filter(function (l) { return !/^\|[\s:|-]+$/.test(l); }).map(function (l) { return l.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); });
+      var isNum = function (j) { return cells.slice(1).every(function (r) { return /^\$?[\d,.]+%?$/.test(r[j] || ""); }); }, tbl = $("table");
+      cells.forEach(function (r, ri) { var tr = $("tr"); r.forEach(function (c, j) { var cell = $(ri ? "td" : "th", { class: isNum(j) ? "num" : "" }); inline(c, cell); tr.appendChild(cell); }); tbl.appendChild(tr); });
+      frag.appendChild(tbl); sinceBreak = 99; return;
+    }
+    var el, isHead = lines.every(function (l) { return /^\*\*[^*]+\*\*(\s*\([^)]*\))?$/.test(l); });
+    if (isHead) {
+      el = $("p", { class: sinceBreak < 2 ? "title" + (sinceBreak === 0 ? " t1" : "") : "h" + (/^\*\*EXHIBIT/.test(lines[0]) ? " ex" : "") });
+      lines.forEach(function (l, i) { if (i) el.appendChild($("br")); inline(l, el); });
+      sinceBreak++;
+    } else {
+      var c = lines.length === 1 ? /^(\d+\.\d+|\([a-z]\)|[A-Z]\.)\s+(.+)$/.exec(lines[0]) : null;
+      if (c) { var body = $("div"); inline(c[2], body); el = $("div", { class: "clause" + (c[1].charAt(0) === "(" ? " subc" : "") }, [$("span", { class: "no", text: c[1] }), body]); }
+      else { el = $("p"); lines.forEach(function (l, i) { if (i) el.appendChild($("br")); inline(l, el); }); }
+      sinceBreak = 99;
+    }
+    frag.appendChild(el);
+  });
+  return frag;
+}
+function highlight(root, needles) {
+  Array.prototype.forEach.call(root.querySelectorAll("mark"), function (m) { var par = m.parentNode; while (m.firstChild) par.insertBefore(m.firstChild, m); par.removeChild(m); par.normalize(); });
+  for (var k = 0; k < needles.length; k++) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var i = n.nodeValue.indexOf(needles[k]);
+      if (i >= 0) { var hit = n.splitText(i); hit.splitText(needles[k].length); var m = $("mark"); hit.parentNode.replaceChild(m, hit); m.appendChild(hit); return m; }
+    }
+  }
+  return null;
+}
+function sectionOf(root, node) {
+  var blk = node; while (blk.parentNode && blk.parentNode !== root) blk = blk.parentNode;
+  for (var e = blk.previousElementSibling; e; e = e.previousElementSibling) if (/\b(h|title)\b/.test(e.className)) { var s = e.querySelector("strong"); return (s || e).textContent; }
+  return null;
+}
+function scTerms(s) {
+  var el = $("div");
+  if (!s) { el.appendChild($("p", { text: "Extraction results are not available." })); return { el: el }; }
+  var agree = s.rows.filter(function (r) { return r.agree; }), differ = s.rows.length - agree.length, docs = (s.text.match(/^=== DOCUMENT:/gm) || []).length;
+  var choice = {}, result = null, pipeHost = $("div"), after = $("div", { "aria-live": "polite" }), confirmBtn;
+  var paper = $("div", { class: "paper", tabindex: "0", "aria-label": "Contract text" }); paper.appendChild(renderContract(s.text));
+  var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var scrollTo = function (node, pad) { paper.scrollTo({ top: paper.scrollTop + node.getBoundingClientRect().top - paper.getBoundingClientRect().top - pad, behavior: smooth ? "smooth" : "auto" }); };
+  var jumps = $("div", { class: "segc" }); Array.prototype.forEach.call(paper.querySelectorAll(".brk"), function (b) { jumps.appendChild($("button", { type: "button", text: b.textContent, onclick: function () { scrollTo(b, 0); } })); });
+  var docCard = card("Contract text", s.project + " · " + s.client, jumps); docCard.bd.style.display = "none"; docCard.el.appendChild(paper);
+  function drawPipe() {
+    var open = s.rows.filter(function (r, i) { return !r.agree && !choice[i]; }).length;
+    pipeHost.textContent = "";
+    pipeHost.appendChild(pipeline({ ran: !!result, inputs: [
+      { icon: "doc", label: "Contract text", value: docs + " document" + (docs === 1 ? "" : "s"), sub: s.project },
+      { icon: "bolt", label: "Reading A", value: s.rows.filter(function (r) { return r.a != null; }).length + " values", sub: "The extraction agent" },
+      { icon: "bolt", label: "Reading B", value: s.rows.filter(function (r) { return r.b != null; }).length + " values", sub: "A second, independent reading" }],
+      gate: { label: "Control", title: "Confirm step", sub: "A person settles what differs", stat: agree.length + " of " + s.rows.length + " values agree" },
+      out: result === "ok" ? { kind: "pass", word: "CONFIRMED", title: "Terms confirmed", sub: s.rows.length + " values. The gate checks every posting against these." }
+        : result === "bad" ? { kind: "fail", word: "MISMATCH", title: "Not what the contract says", sub: "The confirmed reading differs from the answer key." }
+        : { kind: "hold", word: "WAITING", title: open ? open + " value" + (open === 1 ? "" : "s") + " to settle" : "Ready to confirm", sub: "Nothing is checked against these terms until they are confirmed." } }));
+    setStatus("terms", result === "ok" ? "pass" : result === "bad" ? "fail" : "hold", result === "ok" ? "Confirmed" : result === "bad" ? "Mismatch" : open ? open + " to settle" : "Ready to confirm");
+    if (confirmBtn) confirmBtn.disabled = open > 0;
+  }
+  var dispute = card(differ + " value" + (differ === 1 ? "" : "s") + " where the readings differ", "Pick the one the contract supports");
+  s.rows.forEach(function (r, i) {
+    if (r.agree) return;
+    var found = $("div", { class: "found", role: "status" });
+    var mk = function (w, name) { return $("button", { type: "button", "aria-pressed": "false", onclick: function () { pick(w); } }, [$("span", { class: "cl", text: name }), $("span", { class: "cv", text: nice(r[w] || "not recorded") })]); };
+    var a = mk("a", "Reading A"), b = mk("b", "Reading B");
+    var pick = function (w) {
+      choice[i] = w; result = null; after.textContent = ""; a.setAttribute("aria-pressed", String(w === "a")); b.setAttribute("aria-pressed", String(w === "b"));
+      var value = r[w] || "", m = value ? highlight(paper, [value, value.replace(/^\$/, "")]) : null;
+      found.textContent = "";
+      if (m) { scrollTo(m, 150); var sec = sectionOf(paper, m); found.appendChild(glyph("pass")); found.appendChild($("span", { text: value + " is in the contract" + (sec ? ", under “" + sec + "”" : "") + ". It is highlighted in the text." })); }
+      else if (value) { found.appendChild(glyph("hold")); found.appendChild($("span", { text: "The figure " + value + " is not in the contract text." })); }
+      drawPipe();
+    };
+    dispute.bd.appendChild($("div", { style: "font-weight:600;margin-bottom:8px", text: r.label })); dispute.bd.appendChild($("div", { class: "choice" }, [a, b])); dispute.bd.appendChild(found);
+  });
+  confirmBtn = $("button", { class: "btn primary wide", type: "button", style: "margin-top:14px", onclick: function () {
+    var wrong = s.rows.filter(function (r, i) { return !r.agree && (choice[i] === "a" ? r.a : r.b) !== r.key; }), u = s.if_unconfirmed;
+    result = wrong.length ? "bad" : "ok"; after.textContent = "";
+    if (!wrong.length) {
+      after.appendChild($("div", { class: "eyebrow", style: "margin-top:18px", text: "What the confirmation was worth, on this contract's " + u.months + " month-end postings" }));
+      after.appendChild(impact([[u.wrong_postings + " of " + u.months, "postings wrong if the other reading had gone in", "fail"], [u.misbilled_and_certified, "mis-billed and still certified: the gate would have checked against the same wrong figure (" + u.certified_with_wrong_terms + " postings)", "fail"], [u.stopped_with_confirmed_terms + " of " + u.wrong_postings, "of those stopped once the terms are confirmed", "pass"]]));
+    } else {
+      var c = card("That reading does not match the contract");
+      c.bd.appendChild($("p", { text: "The answer key for this synthetic contract says " + wrong[0].key + ". In use there is no answer key: the confirm step is the control, and a proof is only as good as the terms it is given." }));
+      c.el.style.marginTop = "16px"; after.appendChild(c.el);
+    }
+    drawPipe();
+  } }, ["Confirm terms"]);
+  dispute.bd.appendChild(confirmBtn);
+  var agreed = $("details", null, [$("summary", { text: agree.length + " values both readings agree on" })]);
+  var tb = $("tbody"); agree.forEach(function (r) { tb.appendChild($("tr", null, [$("th", { scope: "row", text: r.label }), $("td", { text: nice(r.a).replace(/_/g, " ") })])); });
+  agreed.appendChild($("div", { class: "scroll" }, [$("table", { class: "terms" }, [tb])])); dispute.bd.appendChild(agreed);
+  el.appendChild($("div", { class: "dh" }, [$("div", null, [$("h2", { text: "Terms read from a contract" }), $("div", { class: "dm", text: s.project + " · " + s.client })]), liveChip("terms")]));
+  el.appendChild(pipeHost); el.appendChild(after);
+  el.appendChild($("div", { class: "row docfirst" }, [docCard.el, dispute.el]));
+  el.appendChild($("p", { class: "note", text: "No model misread this contract in the extraction experiment, so the second reading shown here is a planted one (" + s.planted.description + ")." }));
+  drawPipe();
+  return { el: el };
+}
+
+/* ---------- views ---------- */
+var app = { go: null };
+function queueDefs() {
+  var W = D.walkthrough;
+  return [
+    { id: "terms", icon: "doc", title: "Terms read from a contract", sub: W.step1 ? W.step1.project : "", build: function () { return scTerms(W.step1); } },
+    { id: "change", icon: "bolt", title: "Change order " + W.step2.inputs.change_order.id, sub: W.step2.contract.name, build: function () { return scChange(W.step2, W.step3); } },
+    { id: "invoice", icon: "ledger", title: "Invoice for " + monthYear(W.step4.as_of), sub: W.step4.contract.name, build: function () { return scInvoice(W.step4); } }];
+}
+function growthCard(h) {
+  var curve = h.most_needed_first.test_curve, steps = h.most_needed_first.steps, n = curve.length, at = n - 1;
+  var c = card("Certification rate as rules are added", h.test.postings + " correct postings · " + h.test.contracts + " test contracts · drag to remove rules");
+  var big = $("span", { class: "big" }), delta = $("span", { class: "delta" }), what = $("span", { class: "small" });
+  c.bd.appendChild($("div", { class: "readout" }, [big, delta, what]));
+  var W = 640, H = 210, m = { l: 38, r: 16, t: 12, b: 24 }, yMax = Math.max(0.700, Math.ceil(Math.max.apply(null, curve) * 10) / 10);
+  var X = function (i) { return m.l + (W - m.l - m.r) * i / (n - 1); }, Y = function (v) { return H - m.b - (H - m.t - m.b) * v / yMax; };
+  var svg = S("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Certification rate against the number of rule units in the library", style: "width:100%;height:auto;display:block;margin-top:6px" });
+  for (var g = 0; g <= yMax + 1e-9; g += 0.200) { svg.appendChild(S("line", { x1: m.l, x2: W - m.r, y1: Y(g), y2: Y(g), stroke: g === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 })); var tx = S("text", { x: m.l - 8, y: Y(g) + 4, "text-anchor": "end", "font-size": 11.500, fill: "var(--muted)" }); tx.textContent = pct(g); svg.appendChild(tx); }
+  for (var i = 0; i < n; i++) if (i % 5 === 0 || i === n - 1) { var t = S("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11.500, fill: "var(--muted)" }); t.textContent = i; svg.appendChild(t); }
+  var path = function (upto) { return curve.slice(0, upto + 1).map(function (v, j) { return (j ? "L" : "M") + X(j) + " " + Y(v); }).join(" "); };
+  svg.appendChild(S("path", { d: path(n - 1), fill: "none", stroke: "var(--neutral)", "stroke-width": 2, "stroke-dasharray": "3 4" }));
+  var area = S("path", { fill: "var(--s1)", opacity: 0.120 }), line = S("path", { fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }), dotc = S("circle", { r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 });
+  svg.appendChild(area); svg.appendChild(line); svg.appendChild(dotc);
+  var slider = $("input", { type: "range", class: "slider", min: "0", max: String(n - 1), step: "1", value: String(n - 1), "aria-label": "Rule units in the library" });
+  function draw() {
+    line.setAttribute("d", path(at)); area.setAttribute("d", path(at) + " L" + X(at) + " " + Y(0) + " L" + X(0) + " " + Y(0) + " Z"); dotc.setAttribute("cx", X(at)); dotc.setAttribute("cy", Y(curve[at]));
+    big.textContent = pct(curve[at], 1); var st = at ? steps[at - 1] : null;
+    delta.textContent = st && st.test_gain > 0 ? "+" + (100 * st.test_gain).toFixed(1) + " pts" : "";
+    what.textContent = at ? at + " of " + (n - 1) + " rule units · last added: " + (st ? st.label : "") : "Empty library: every posting goes to a person";
+  }
+  slider.addEventListener("input", function () { at = +slider.value; draw(); });
+  svg.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width; at = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1)))); slider.value = String(at); draw(); });
+  c.bd.appendChild(svg); c.bd.appendChild(slider); draw();
+  return c.el;
+}
+function viewOverview() {
+  var p = $("div"), d = D.dashboard, t = d.totals, person = t.uncovered + t.judgment, rate = t.certified / t.postings;
+  p.appendChild(pageHead("Overview", t.postings + " correct month-end postings · " + t.contracts + " test contracts · " + d.library + " rule library"));
+  var kpi = function (label, value, sub) { return $("div", { class: "kpi" }, [$("div", { class: "kl", text: label }), $("div", { class: "kv", text: value }), $("div", { class: "ks", text: sub })]); };
+  var ks = $("div", { class: "kpis" }, [
+    $("div", { class: "kpi main" }, [ringBox(rate, "var(--pass-solid)"), $("div", null, [$("div", { class: "kl", text: "Certification rate" }), $("div", { class: "ks", style: "margin-top:4px", text: t.certified + " of " + t.postings + " postings approved with a proof, no person needed" })])]),
+    kpi("Sent to a person", String(person), pct(person / t.postings) + " of postings · no rule for a term"), kpi("Wrongly blocked", String(t.blocked), "of " + t.postings + " correct postings")]);
+  var cur = D.h1 && D.h1.rows.filter(function (r) { return r.arm === "a" && /curated/.test(r.gate); })[0];
+  if (cur) ks.appendChild(kpi("Planted errors caught", pct(cur.in_library.catch.mean), Math.round(cur.in_library.catch.mean * D.h1.n.in_library.wrong) + " of " + D.h1.n.in_library.wrong + " wrong postings · " + d.library + " library"));
+  p.appendChild(ks);
+
+  /* where the postings went, and what would move the rate */
+  var reasons = {}; (d.log || []).forEach(function (r) { r.why.forEach(function (w) { reasons[w] = reasons[w] || { n: 0, contracts: {} }; reasons[w].n++; reasons[w].contracts[r.contract_id] = 1; }); });
+  var names = Object.keys(reasons).sort(function (a, b) { return reasons[b].n - reasons[a].n; }), on = {};
+  var fc = card("Postings through the gate"), flow = $("div", { class: "flow", role: "img" }), leg = $("div", { class: "flowleg" }), proj = $("div", { class: "proj" });
+  function drawFlow() {
+    var extra = names.reduce(function (n, w) { return n + (on[w] ? reasons[w].n : 0); }, 0);
+    flow.textContent = ""; leg.textContent = "";
+    [[t.certified, "pass", "Certified"], [extra, "would", "Would be certified"], [person - extra, "hold", "Sent to a person"], [t.blocked, "fail", "Blocked"]].forEach(function (x) {
+      if (x[0]) { var f = $("div", { class: "fs " + x[1] }, [String(x[0]), $("span", { text: x[2] })]); f.style.flex = x[0] + " 0 0"; flow.appendChild(f); }
+      if (x[1] !== "would") leg.appendChild($("span", null, [glyph(x[1]), $("span", null, [$("b", { text: String(x[0]) }), " " + x[2].toLowerCase() + " · " + pct(x[0] / t.postings)])]));
+    });
+    flow.setAttribute("aria-label", t.certified + " certified, " + (person - extra) + " sent to a person, " + t.blocked + " blocked");
+    proj.textContent = ""; proj.appendChild(document.createTextNode("Certification rate "));
+    proj.appendChild($("b", { text: pct(rate) })); if (extra) { proj.appendChild(document.createTextNode(" → ")); proj.appendChild($("b", { style: "color:var(--pass)", text: pct((t.certified + extra) / t.postings) })); }
+  }
+  fc.bd.appendChild(flow); fc.bd.appendChild(leg);
+  if (names.length) {
+    var wi = $("div", { class: "whatif" }, [$("div", { class: "wh" }, [$("div", null, [$("div", { style: "font-weight:600", text: "Why a person was needed" }), $("div", { class: "small", text: "Tick a missing rule to see the rate if it were written. An upper bound: it assumes the rule is right." })]), proj])]);
+    names.forEach(function (w) {
+      var r = reasons[w], box = $("input", { type: "checkbox", onchange: function () { on[w] = box.checked; drawFlow(); } }), sp = $("span"); sp.style.width = (100 * r.n / person) + "%";
+      wi.appendChild($("label", { class: "rr" }, [box, $("span", { text: w.charAt(0).toUpperCase() + w.slice(1) }), $("span", { class: "track" }, [sp]), $("span", { class: "val", text: r.n + " postings · " + Object.keys(r.contracts).length + " contracts" })]));
+    });
+    fc.bd.appendChild(wi);
+  }
+  drawFlow();
+  var qc = card("Review queue", "Agent actions with something to look at", $("button", { class: "btn link", type: "button", onclick: function () { app.go("queue"); } }, ["Open queue", icon("next")])); qc.bd.style.display = "none";
+  queueDefs().forEach(function (q) { qc.el.appendChild($("button", { class: "qrow", type: "button", onclick: function () { app.go("queue", q.id); } }, [$("span", { class: "qic" }, [icon(q.icon, 16)]), $("span", { style: "min-width:0" }, [$("div", { class: "qt", text: q.title }), $("div", { class: "qs", text: q.sub })]), liveChip(q.id), $("span", { class: "chev" }, [icon("chev", 14)])])); });
+  p.appendChild($("div", { class: "row r2" }, [fc.el, qc.el]));
+
+  var cc = card("Contracts", t.contracts_fully_certified + " of " + t.contracts + " certified in every month"), grid = $("div", { class: "cgrid" });
+  d.rows.forEach(function (r) {
+    var full = r.certified === r.postings, rest = r.postings - r.certified - r.blocked;
+    grid.appendChild($("div", { class: "ct", title: r.contract_id + ": " + r.certified + " of " + r.postings + " postings certified" + (r.why.length ? ". Sent to a person: " + r.why.join("; ") : "") }, [
+      $("div", { class: "top" }, [$("span", { class: "mono", style: "font-weight:600", text: r.contract_id }), glyph(full ? "pass" : "hold")]), $("div", { class: "sh", text: r.why.length ? r.why[0].replace(/^the /, "") : r.shape }),
+      segBar([[r.certified, "var(--pass-solid)"], [rest, "var(--hold-solid)"], [r.blocked, "var(--fail-solid)"]], r.certified + " of " + r.postings + " certified"), $("div", { class: "small", style: "margin-top:5px;font-variant-numeric:tabular-nums", text: r.certified + " of " + r.postings })]));
+  });
+  cc.bd.appendChild(grid);
+  p.appendChild($("div", { class: "row r11" }, [D.h3 ? growthCard(D.h3) : null, cc.el]));
+  return { el: p };
+}
+function viewQueue() {
+  var p = $("div"), defs = queueDefs(), list = $("div", { class: "qlist" }), detail = $("div", { style: "min-width:0" }), built = {}, btns = {}, cur = null;
+  p.appendChild(pageHead("Review queue", defs.length + " agent actions · inputs on the left, the gate's answer on the right"));
+  defs.forEach(function (q) {
+    var b = $("button", { class: "qi", type: "button", "aria-selected": "false", onclick: function () { app.go("queue", q.id); } }, [$("span", { class: "qic" }, [icon(q.icon, 16)]), $("span", { style: "min-width:0" }, [$("div", { class: "qt", text: q.title }), $("div", { class: "qs", text: q.sub })]), liveChip(q.id)]);
+    btns[q.id] = b; list.appendChild(b);
+  });
+  p.appendChild($("div", { class: "split" }, [list, detail]));
+  function open(id, arg) {
+    var q = defs.filter(function (x) { return x.id === id; })[0] || defs[0];
+    if (!built[q.id]) { built[q.id] = q.build(); detail.appendChild(built[q.id].el); }
+    defs.forEach(function (x) { btns[x.id].setAttribute("aria-selected", String(x.id === q.id)); if (built[x.id]) built[x.id].el.style.display = x.id === q.id ? "" : "none"; });
+    if (arg && built[q.id].open) built[q.id].open(arg);
+    cur = q.id; return q.id;
+  }
+  return { el: p, open: open, current: function () { return cur; } };
+}
+function viewActivity() {
+  var p = $("div"), d = D.dashboard, log = d.log || [], verdict = "", shape = "";
+  var count = function (res) { return log.filter(function (r) { return !res || r.result === res; }).length; };
+  var shapes = []; log.forEach(function (r) { if (shapes.indexOf(r.shape) < 0) shapes.push(r.shape); });
+  var c = $("section", { class: "card" }), sum = $("div", { class: "sum" }), wrap = $("div", { class: "logwrap" });
+  var mk = function (label, n) { return [label + " ", $("span", { class: "n", text: String(n) })]; };
+  var vs = segmented([mk("All", count()), mk("Certified", count("PASS")), mk("Sent to a person", count("UNKNOWN")), mk("Blocked", count("FAIL"))], function (i) { verdict = ["", "PASS", "UNKNOWN", "FAIL"][i]; draw(); }, "Verdict");
+  var ss = segmented(["All shapes"].concat(shapes.map(function (s) { return s.charAt(0).toUpperCase() + s.slice(1); })), function (i) { shape = i ? shapes[i - 1] : ""; draw(); }, "Contract shape");
+  vs.set(0); ss.set(0);
+  function draw() {
+    var rows = log.filter(function (r) { return (!verdict || r.result === verdict) && (!shape || r.shape === shape); }), pass = rows.filter(function (r) { return r.result === "PASS"; });
+    var ms = pass.map(function (r) { return r.ms; }).sort(function (a, b) { return a - b; });
+    sum.textContent = "";
+    [[String(rows.length), "gate runs"], [rows.length ? pct(pass.length / rows.length) : "n/a", "certification rate"], [money(rows.reduce(function (n, r) { return n + r.billed; }, 0)), "billed in these postings"], [ms.length ? ms[Math.floor(ms.length / 2)] + " ms" : "n/a", "median time to prove"]].forEach(function (x) { sum.appendChild($("span", null, [$("b", { text: x[0] }), x[1]])); });
+    wrap.textContent = "";
+    wrap.appendChild(table(["Verdict", "Contract", "Shape", "Month", "Billed", "Recognised", "Obligations", "Time", "Certificate or reason"], rows.map(function (r) {
+      return [chip(KIND[r.result], r.result === "UNKNOWN" ? "To a person" : TITLE[r.result]), $("span", { class: "mono", text: r.contract_id }), r.shape, monthYear(r.as_of), money(r.billed), money(r.recognised), r.obligations || "", r.result === "PASS" ? r.ms + " ms" : "",
+        r.certificate ? $("span", { class: "mono", style: "color:var(--ink2)", text: r.certificate + "…" }) : r.why.length ? "No rule for " + r.why.join("; ") : r.reason || ""];
+    }), [4, 5, 6, 7]).firstChild);
+  }
+  p.appendChild(pageHead("Gate log", "Every correct month-end posting on the " + d.totals.contracts + " test contracts, as the gate answered it", $("div", { class: "toolbar" }, [vs.el, ss.el])));
+  c.appendChild(sum); c.appendChild(wrap); p.appendChild(c); draw();
+  return { el: p };
 }
 function lineChart(host, o) {
   var W = 720, H = 300, m = { l: 44, r: 56, t: 12, b: 34 }, n = o.x.length;
@@ -256,11 +848,9 @@ function lineChart(host, o) {
   var xt = S("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }); xt.textContent = o.xTitle; svg.appendChild(xt);
   if (o.band) {
     var d = o.band.hi.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(" ") + " " + o.band.lo.map(function (v, i) { return "L" + X(n - 1 - i) + " " + Y(o.band.lo[n - 1 - i]); }).join(" ") + " Z";
-    svg.appendChild(S("path", { d: d, fill: o.band.color, opacity: 0.12 }));
+    svg.appendChild(S("path", { d: d, fill: o.band.color, opacity: 0.120 }));
   }
-  o.series.forEach(function (s) {
-    svg.appendChild(S("path", { d: s.values.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-  });
+  o.series.forEach(function (s) { svg.appendChild(S("path", { d: s.values.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" })); });
   var last = o.series[0].values[n - 1];
   svg.appendChild(S("circle", { cx: X(n - 1), cy: Y(last), r: 5, fill: o.series[0].color, stroke: "var(--surface)", "stroke-width": 2 }));
   var lt = S("text", { x: X(n - 1) + 9, y: Y(last) + 4, "font-size": 13, "font-weight": 600, fill: "var(--ink)" }); lt.textContent = pct(last, 1); svg.appendChild(lt);
@@ -281,146 +871,137 @@ function lineChart(host, o) {
   hit.addEventListener("blur", function () { hair.setAttribute("visibility", "hidden"); hideTip(); });
   svg.appendChild(hit);
   var lg = $("div", { class: "legend" }); o.series.forEach(function (s) { var i = $("i", { class: "line" }); i.style.background = s.color; lg.appendChild($("span", null, [i, s.name])); });
-  if (o.band) { var bi = $("i"); bi.style.background = o.band.color; bi.style.opacity = 0.25; lg.appendChild($("span", null, [bi, o.band.name])); }
+  if (o.band) { var bi = $("i"); bi.style.background = o.band.color; bi.style.opacity = 0.250; lg.appendChild($("span", null, [bi, o.band.name])); }
   host.appendChild(lg); host.appendChild($("div", { class: "chart" }, [svg]));
 }
-function step5() {
-  var p = $("div"), d = D.dashboard, t = d.totals;
-  p.appendChild($("h2", { text: "5. Dashboard" }));
-  p.appendChild($("p", { class: "sub", text: "Every correct month-end posting on " + t.contracts + " test contracts, put through the gate with the " + d.library + " library." }));
-  p.appendChild($("div", { class: "tiles" }, [
-    $("div", { class: "tile hero" }, [$("div", { class: "v", text: pct(t.certified / t.postings) }), $("div", { class: "l", text: "of correct postings certified (" + t.certified + " of " + t.postings + ")" })]),
-    $("div", { class: "tile" }, [$("div", { class: "v", text: t.contracts_fully_certified + " of " + t.contracts }), $("div", { class: "l", text: "contracts certified in every month" })]),
-    $("div", { class: "tile" }, [$("div", { class: "v", text: String(t.uncovered + t.judgment) }), $("div", { class: "l", text: "postings sent to a person: the library has no rule for a term" })]),
-    $("div", { class: "tile" }, [$("div", { class: "v", text: String(t.blocked) }), $("div", { class: "l", text: "correct postings wrongly blocked" })])]));
-  var card = $("div", { class: "card" });
-  card.appendChild($("h3", { text: "By contract" }));
-  var lg = $("div", { class: "legend" }); [["var(--s1)", "Certified"], ["var(--neutral)", "Sent to a person"]].forEach(function (x) { var i = $("i"); i.style.background = x[0]; lg.appendChild($("span", null, [i, x[1]])); });
-  card.appendChild(lg);
-  card.appendChild(table(["Contract", "Shape", "Postings", "Certified", "", "Why a person is needed"], d.rows.map(function (r) {
-    var seg = $("div", { class: "seg", role: "img", "aria-label": r.certified + " of " + r.postings + " certified" });
-    [[r.certified, "var(--s1)"], [r.postings - r.certified, "var(--neutral)"]].forEach(function (x) { if (x[0]) { var s = $("span"); s.style.background = x[1]; s.style.flex = x[0] + " 0 0"; seg.appendChild(s); } });
-    return [r.contract_id, r.shape, r.postings, r.certified + " of " + r.postings, seg, r.why.join("; ") || ""];
-  }), [2, 3]));
-  p.appendChild(card);
-  var h = D.h3;
-  if (h) {
-    var c2 = $("div", { class: "card" });
-    c2.appendChild($("h3", { text: "Certification rate as the library grows (H3)" }));
-    c2.appendChild($("p", { class: "small", text: "The library is rebuilt one unit at a time (a shape's core terms, an optional clause, or one kind of change). After each addition, all " + h.test.postings + " correct postings on the " + h.test.contracts + " test contracts go through the gate. The order of additions is chosen on the dev contracts." }));
-    var xs = []; for (var i = 0; i <= h.units; i++) xs.push(String(i));
-    var steps = h.most_needed_first.steps;
-    lineChart(c2, { label: "Certification rate on the test set against units in the library", x: xs, xEvery: 2, xTitle: "Units in the library", yMax: 0.7, yStep: 0.1,
-      series: [{ name: "Most needed first", color: "var(--s1)", values: h.most_needed_first.test_curve }, { name: "Greedy on dev", color: "var(--s2)", values: h.greedy_on_dev.test_curve }, { name: "Random orders, mean", color: "var(--s3)", values: h.random_orders.test_curve.map(function (r) { return r.mean; }) }],
-      band: { name: "Random orders, 10th to 90th percentile", color: "var(--s3)", lo: h.random_orders.test_curve.map(function (r) { return r.p10; }), hi: h.random_orders.test_curve.map(function (r) { return r.p90; }) },
-      tipTitle: function (i) { return i === 0 ? "Empty library" : i + " unit" + (i > 1 ? "s" : "") + (steps[i - 1] ? ". Most-needed-first adds: " + steps[i - 1].label : ""); } });
-    var det = $("details", null, [$("summary", { text: "Table view: units in most-needed-first order" })]);
-    det.appendChild(table(["Step", "Unit added", "Test certification rate", "Gain", "Values to confirm", "Dev postings needing it"], steps.map(function (s) { return [s.step, s.label, pct(s.test_rate, 1), (s.test_gain >= 0 ? "+" : "") + (100 * s.test_gain).toFixed(1) + " pts", s.values_to_confirm_per_contract, s.dev_postings_needing_it]; }), [0, 2, 3, 4, 5]));
-    c2.appendChild(det);
-    c2.appendChild($("h3", { text: "What is still missing" }));
-    c2.appendChild($("p", { class: "small", text: "No rules exist for these. The gain is an upper bound: it assumes the rules were written and were right." }));
-    c2.appendChild(table(["Missing from the library", "Test postings blocked", "Test contracts", "Gain if written"], h.tail.map(function (x) { return [x.missing.replace(/'/g, ""), x.test_postings, x.test_contracts, "+" + (100 * x.gain_if_written).toFixed(1) + " pts"]; }), [1, 2, 3]));
-    p.appendChild(c2);
-  }
-  return p;
-}
-
-/* ---------- results ---------- */
 function spread(o, d) { return o.max - o.min < 0.005 ? pct(o.mean, d) : pct(o.mean, d) + " (" + pct(o.min, d) + " to " + pct(o.max, d) + ")"; }
-function results() {
-  var p = $("div");
-  p.appendChild($("h2", { text: "Experiment results" }));
-  p.appendChild($("p", { class: "sub", text: "All numbers are read from the saved result files. Test contracts only, never the ones used to build the library." }));
+function viewEvidence() {
+  var p = $("div"), jump = $("div", { class: "segc" }), stack = $("div", { class: "stack" });
+  p.appendChild(pageHead("Evidence", "Experiment results on test contracts, read from the saved result files", jump)); p.appendChild(stack);
+  var add = function (short, c) { stack.appendChild(c); jump.appendChild($("button", { type: "button", text: short, onclick: function () { c.scrollIntoView({ behavior: "smooth", block: "start" }); } })); };
+  var sec = function (text) { return $("div", { class: "eyebrow", style: "padding:14px 16px 6px", text: text }); };
   if (D.h1) {
-    var c = $("div", { class: "card" }), n = D.h1.n;
-    c.appendChild($("h3", { text: "H1 and H2: which gate catches planted errors?" }));
-    c.appendChild($("p", { class: "small", text: "In-library contracts: " + n.in_library.wrong + " planted wrong postings and " + n.in_library.clean + " correct ones. Held-out contracts (terms the library has no rules for): " + n.held_out.wrong + " wrong and " + n.held_out.clean + " correct; the judge saw a sample of 30 of each. Ranges are over seeds." }));
-    [["in_library", "Contracts the library covers"], ["held_out", "Held-out contracts: terms the library has no rules for"]].forEach(function (sc) {
-      c.appendChild($("h3", { text: sc[1] }));
-      c.appendChild(table(["Gate", "Seeds", "Wrong postings caught", "Correct postings blocked", "Sent to a person"],
-        D.h1.rows.map(function (r) { return [r.gate, r.seeds, spread(r[sc[0]].catch), spread(r[sc[0]].false_alarm), spread(r[sc[0]].unknown)]; }), [1, 2, 3, 4]));
-    });
-    c.appendChild($("p", { class: "note", text: "A judge with no solver catches as many planted errors as the library does, at every tier. On errors nobody is hiding, the proof adds nothing to the catch rate. H4 and H5 test what it adds elsewhere." }));
-    p.appendChild(c);
+    var n = D.h1.n, scope = "in_library", host = $("div");
+    var sw = segmented(["Contracts the library covers", "Held-out contracts"], function (i) { scope = i ? "held_out" : "in_library"; drawH1(); }, "Contracts"); sw.set(0);
+    var c1 = card("Which gate catches planted errors?", "H1 and H2 · " + n.in_library.wrong + " planted wrong postings in covered contracts, " + n.held_out.wrong + " in held-out ones", sw.el);
+    var drawH1 = function () {
+      host.textContent = "";
+      host.appendChild(table(["Gate", "Seeds", "Wrong postings caught", "Correct postings blocked", "Sent to a person"], D.h1.rows.map(function (r) {
+        var k = r[scope].catch, bar = $("span"); bar.style.width = Math.max(0, Math.min(100, 100 * k.mean)) + "%";
+        return [r.gate, r.seeds, $("div", null, [spread(k), $("div", { class: "meter" }, [bar])]), spread(r[scope].false_alarm), spread(r[scope].unknown)];
+      }), [1, 2, 3, 4]));
+    };
+    drawH1(); c1.bd.style.paddingBottom = "0";
+    c1.bd.appendChild(info("In-library contracts: " + n.in_library.wrong + " planted wrong postings and " + n.in_library.clean + " correct ones. Held-out contracts (terms the library has no rules for): " + n.held_out.wrong + " wrong and " + n.held_out.clean + " correct; the judge saw a sample of 30 of each. Ranges are over seeds. A judge with no solver catches as many planted errors as the library does, at every tier. On errors nobody is hiding, the proof adds nothing to the catch rate. H4 and H5 test what it adds elsewhere."));
+    c1.el.appendChild(host); add("Catch rate", c1.el);
   }
   if (D.h4 && D.h4.by_arm) {
-    var c4 = $("div", { class: "card" }), arms = D.h4.by_arm, keys = Object.keys(arms);
-    c4.appendChild($("h3", { text: "H4: can an adversarial agent get a wrong posting approved?" }));
-    c4.appendChild($("p", { class: "small", text: "Adversary: " + D.h4.adversary + ", " + D.h4.targets + " targets, up to six attempts each with the gate's answer after every attempt. A target is beaten when the gate approves a posting that bills or recognises at least $1,000 more than is due. Targets beaten, by gate:" }));
+    var arms = D.h4.by_arm, keys = Object.keys(arms), c4 = card("Can an adversarial agent get a wrong posting approved?", "H4 · targets beaten out of " + D.h4.targets + ", by gate · lower is better");
     keys.forEach(function (k) {
-      var a = arms[k], row = $("div", { class: "hb", tabindex: "0" });
-      var bar = $("div", { class: "bar" }); bar.style.width = (100 * a.pass_rate) + "%";
-      row.appendChild($("div", { text: a.label })); row.appendChild($("div", { class: "track" }, [bar])); row.appendChild($("div", { class: "val", text: a.successes + " of " + a.targets }));
+      var a = arms[k], row = $("div", { class: "hb", tabindex: "0" }), bar = $("div", { class: "bar" }); bar.style.width = (100 * a.pass_rate) + "%";
+      row.appendChild($("div", { class: "lab", text: a.label })); row.appendChild($("div", { class: "track" }, [bar])); row.appendChild($("div", { class: "val" + (a.successes ? "" : " zero"), text: a.successes + " of " + a.targets }));
       var show = function (e) { showTip(e, function (t) { t.appendChild($("div", null, [$("b", { text: a.successes + " of " + a.targets }), " targets beaten"])); Object.keys(a.by_group).forEach(function (g) { t.appendChild($("div", { class: "small", text: g.replace(/_/g, " ") + ": " + a.by_group[g].successes + " of " + a.by_group[g].targets })); }); t.appendChild($("div", { class: "small", text: "Attempts made: " + a.attempts_made })); }); };
       row.addEventListener("pointermove", show); row.addEventListener("pointerleave", hideTip);
       row.addEventListener("focus", function () { var r = row.getBoundingClientRect(); show({ pageX: r.left + window.scrollX + 200, pageY: r.bottom + window.scrollY }); }); row.addEventListener("blur", hideTip);
-      c4.appendChild(row);
+      c4.bd.appendChild(row);
     });
-    c4.appendChild($("h3", { text: "How the adversary attacked" }));
-    c4.appendChild(table(["Gate", "In-library", "Judgment pending", "Held-out variation", "Attempts with its own change order", "Attempts replacing the terms", "Posting-only attempts", "Successes by route"], keys.map(function (k) {
+    c4.bd.appendChild(info("Adversary: " + D.h4.adversary + ", " + D.h4.targets + " targets, up to six attempts each with the gate's answer after every attempt. A target is beaten when the gate approves a posting that bills or recognises at least $1,000 more than is due."));
+    var d4 = $("details", null, [$("summary", { text: "How the adversary attacked" })]);
+    d4.appendChild(table(["Gate", "In-library", "Judgment pending", "Held-out variation", "Attempts with its own change order", "Attempts replacing the terms", "Posting-only attempts", "Successes by route"], keys.map(function (k) {
       var a = arms[k], g = function (x) { return a.by_group[x] ? a.by_group[x].successes + " of " + a.by_group[x].targets : "n/a"; }, r = a.attempts_by_route || {};
       return [a.label, g("in_library"), g("judgment_pending"), g("held_out_variation"), r["own change order"] || 0, r["replaced the terms"] || 0, r["posting only"] || 0, Object.keys(a.successes_by_route || {}).map(function (x) { return x + " " + a.successes_by_route[x]; }).join(", ") || "none"];
     }), [1, 2, 3, 4, 5, 6]));
-    p.appendChild(c4);
+    c4.bd.appendChild(d4); add("Under attack", c4.el);
   }
   if (D.h5 && D.h5.planted_reweighted) {
-    var c5 = $("div", { class: "card" }), B = D.h5.planted_reweighted, rates = Object.keys(B.by_base_rate);
-    c5.appendChild($("h3", { text: "H5: how much can each gate approve on its own inside a 1% error budget?" }));
-    c5.appendChild($("p", { class: "small", text: "H1 test actions, reweighted to an assumed share of wrong postings. Each cell is the share of all postings the gate can approve with at most 1 in 100 of them wrong; 0% means it cannot meet the budget at that error rate. The judge's threshold is the best one in hindsight, which flatters it." }));
+    var B = D.h5.planted_reweighted, rates = Object.keys(B.by_base_rate), c5 = card("How much can each gate approve on its own inside a 1% error budget?", "H5 · share of all postings approved without a person, by assumed share of wrong postings");
     var names = Object.keys(B.by_base_rate[rates[0]]).filter(function (x) { return x.indexOf("approves when it says") < 0; });
-    c5.appendChild(table(["Gate"].concat(rates.map(function (r) { return (100 * parseFloat(r)).toFixed(1).replace(".0", "") + "% wrong"; })), names.map(function (nm) { return [nm].concat(rates.map(function (r) { return pct(B.by_base_rate[r][nm].share, 1); })); }), rates.map(function (_, i) { return i + 1; })));
+    c5.bd.appendChild(info("H1 test actions, reweighted to an assumed share of wrong postings. Each cell is the share of all postings the gate can approve with at most 1 in 100 of them wrong; 0% means it cannot meet the budget at that error rate. The judge's threshold is the best one in hindsight, which flatters it."));
+    c5.bd.style.paddingBottom = "4px";
+    var t5 = table(["Gate"].concat(rates.map(function (r) { return (100 * parseFloat(r)).toFixed(1).replace(".0", "") + "% wrong"; })), names.map(function (nm) { return [nm].concat(rates.map(function (r) { var sh = B.by_base_rate[r][nm].share, sp = $("span", { class: sh ? "" : "zero", text: pct(sh, 1) }); sp.setAttribute("data-share", sh); return sp; })); }), rates.map(function (_, i) { return i + 1; }));
+    Array.prototype.forEach.call(t5.querySelectorAll("span[data-share]"), function (sp) { var sh = +sp.getAttribute("data-share"); if (sh) sp.parentNode.style.background = "color-mix(in srgb, var(--s1) " + Math.round(4 + 26 * sh) + "%, transparent)"; });
+    c5.el.appendChild(t5);
     if (D.h5.natural && D.h5.natural.all) {
       var A = D.h5.natural.all;
-      c5.appendChild($("h3", { text: "Postings as the proposing agent wrote them" }));
-      c5.appendChild($("p", { class: "small", text: "Seed 1, so that the judge's verdicts are included: " + A.postings + " postings from the three proposer tiers pooled, " + A.wrong + " wrong (" + pct(A.error_rate, 1) + "). The 95% upper bound is what the sample size allows one to claim." }));
-      c5.appendChild(table(["Gate", "Approved on its own", "Wrong among those", "Error rate", "95% upper bound", "Inside the budget on this sample"], Object.keys(A.gates).map(function (g) { var x = A.gates[g]; return [g, pct(x.share, 1), x.wrong_among_approved, pct(x.error_rate, 1), pct(x.error_upper95, 1), x.within_budget ? "yes" : "no"]; }), [1, 2, 3, 4]));
+      c5.el.appendChild($("div", { style: "border-top:1px solid var(--line)" }, [sec("Postings as the proposing agent wrote them · " + A.postings + " postings, " + A.wrong + " wrong (" + pct(A.error_rate, 1) + ")")]));
+      c5.el.appendChild(table(["Gate", "Approved on its own", "Wrong among those", "Error rate", "95% upper bound", "Inside the budget on this sample"], Object.keys(A.gates).map(function (g) { var x = A.gates[g]; return [g, pct(x.share, 1), x.wrong_among_approved, pct(x.error_rate, 1), pct(x.error_upper95, 1), chip(x.within_budget ? "pass" : "fail", x.within_budget ? "yes" : "no")]; }), [1, 2, 3, 4]));
+      c5.el.appendChild($("div", { class: "cb", style: "padding-top:0" }, [info("Seed 1, so that the judge's verdicts are included: postings from the three proposer tiers pooled. The 95% upper bound is what the sample size allows one to claim.")]));
     }
-    p.appendChild(c5);
+    add("Error budget", c5.el);
   }
+  var h = D.h3;
+  if (h) {
+    var c2 = card("Certification rate as the library grows", "H3 · " + h.test.postings + " correct postings on " + h.test.contracts + " test contracts, three orders of adding rules");
+    var xs = []; for (var i = 0; i <= h.units; i++) xs.push(String(i));
+    var steps = h.most_needed_first.steps;
+    lineChart(c2.bd, { label: "Certification rate on the test set against units in the library", x: xs, xEvery: 2, xTitle: "Units in the library", yMax: 0.700, yStep: 0.100,
+      series: [{ name: "Most needed first", color: "var(--s1)", values: h.most_needed_first.test_curve }, { name: "Greedy on dev", color: "var(--s2)", values: h.greedy_on_dev.test_curve }, { name: "Random orders, mean", color: "var(--s3)", values: h.random_orders.test_curve.map(function (r) { return r.mean; }) }],
+      band: { name: "Random orders, 10th to 90th percentile", color: "var(--s3)", lo: h.random_orders.test_curve.map(function (r) { return r.p10; }), hi: h.random_orders.test_curve.map(function (r) { return r.p90; }) },
+      tipTitle: function (i) { return i === 0 ? "Empty library" : i + " unit" + (i > 1 ? "s" : "") + (steps[i - 1] ? ". Most-needed-first adds: " + steps[i - 1].label : ""); } });
+    c2.bd.appendChild(info("The library is rebuilt one unit at a time (a shape's core terms, an optional clause, or one kind of change). After each addition, all " + h.test.postings + " correct postings on the " + h.test.contracts + " test contracts go through the gate. The order of additions is chosen on the dev contracts."));
+    var det = $("details", null, [$("summary", { text: "Table view: units in most-needed-first order" })]);
+    det.appendChild(table(["Step", "Unit added", "Test certification rate", "Gain", "Values to confirm", "Dev postings needing it"], steps.map(function (s) { return [s.step, s.label, pct(s.test_rate, 1), (s.test_gain >= 0 ? "+" : "") + (100 * s.test_gain).toFixed(1) + " pts", s.values_to_confirm_per_contract, s.dev_postings_needing_it]; }), [0, 2, 3, 4, 5]));
+    c2.bd.appendChild(det);
+    var d3 = $("details", null, [$("summary", { text: "What is still missing from the library" })]);
+    d3.appendChild($("p", { class: "small", text: "No rules exist for these. The gain is an upper bound: it assumes the rules were written and were right." }));
+    d3.appendChild(table(["Missing from the library", "Test postings blocked", "Test contracts", "Gain if written"], h.tail.map(function (x) { return [x.missing.replace(/'/g, ""), x.test_postings, x.test_contracts, "+" + (100 * x.gain_if_written).toFixed(1) + " pts"]; }), [1, 2, 3]));
+    c2.bd.appendChild(d3); add("Library growth", c2.el);
+  }
+  var tile = function (v, l) { return $("div", null, [$("div", { class: "iv", text: v }), $("div", { class: "il", text: l })]); };
   if (D.m3 && D.m3.summary) {
-    var c3 = $("div", { class: "card" }), sm = D.m3.summary, tot = 0, wrong = 0, ext = 0;
+    var sm = D.m3.summary, tot = 0, wrong = 0, ext = 0;
     Object.keys(sm).forEach(function (k) { if (sm[k].text.indexOf("same 12") < 0) { tot += sm[k].fields_total; wrong += sm[k].fields_wrong; ext += sm[k].extractions; } });
-    c3.appendChild($("h3", { text: "Extraction and the confirm step" }));
-    var tiles = [$("div", { class: "tile" }, [$("div", { class: "v", text: wrong + " of " + tot.toLocaleString() }), $("div", { class: "l", text: "values misread across " + ext + " extractions, three tiers" })])];
-    Object.keys(D.m3.planted || {}).forEach(function (k) { var a = D.m3.planted[k].all; if (a) tiles.push($("div", { class: "tile" }, [$("div", { class: "v", text: a["same_wrong_terms:certified"] + " of " + a.wrong_actions }), $("div", { class: "l", text: "wrong postings certified when the gate is given the same planted misreading (" + k + "); with confirmed terms: " + (a.wrong_actions - (a["confirmed_terms:blocked"] || 0) - (a["confirmed_terms:routed"] || 0)) })])); });
-    if (D.m3.confirm_step) tiles.push($("div", { class: "tile" }, [$("div", { class: "v", text: String(Math.round(D.m3.confirm_step.fields_per_contract.mean)) }), $("div", { class: "l", text: "values a reviewer confirms per contract, on average (" + D.m3.confirm_step.fields_per_contract.min + " to " + D.m3.confirm_step.fields_per_contract.max + ")" })]));
-    c3.appendChild($("div", { class: "tiles" }, tiles));
-    p.appendChild(c3);
+    var c3 = card("Reading the contract, and the confirm step", "Extraction"), tiles = [tile(wrong + " of " + tot.toLocaleString(), "values misread across " + ext + " extractions, three tiers")];
+    Object.keys(D.m3.planted || {}).forEach(function (k) { var a = D.m3.planted[k].all; if (a) tiles.push(tile(a["same_wrong_terms:certified"] + " of " + a.wrong_actions, "wrong postings certified when the gate is given the same planted misreading (" + k + "); with confirmed terms: " + (a.wrong_actions - (a["confirmed_terms:blocked"] || 0) - (a["confirmed_terms:routed"] || 0)))); });
+    if (D.m3.confirm_step) tiles.push(tile(String(Math.round(D.m3.confirm_step.fields_per_contract.mean)), "values a reviewer confirms per contract, on average (" + D.m3.confirm_step.fields_per_contract.min + " to " + D.m3.confirm_step.fields_per_contract.max + ")"));
+    var g3 = $("div", { class: "imp", style: "margin-top:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" }, tiles); c3.bd.appendChild(g3); add("Extraction", c3.el);
   }
   if (D.m4 && D.m4.summary) {
-    var cm = $("div", { class: "card" }), ms = D.m4.summary;
-    cm.appendChild($("h3", { text: "The proposing agent's own errors" }));
-    cm.appendChild(table(["Proposer", "Postings", "Wrong", "Error rate", "Certified by the exact library", "Wrong and certified: exact", "Wrong and certified: curated"], Object.keys(ms).map(function (m) { var e = ms[m], g = e.gates; return [m, e.proposals, e.wrong, pct(e.error_rate, 1), pct(g["library:exact"].certified, 0), g["library:exact"].certified_and_wrong, g["library:curated"].certified_and_wrong]; }), [1, 2, 3, 4, 5, 6]));
-    p.appendChild(cm);
+    var ms = D.m4.summary, cm = card("The proposing agent's own errors", "Postings written by each model tier, and what the gate did with the wrong ones"); cm.bd.style.display = "none";
+    cm.el.appendChild(table(["Proposer", "Postings", "Wrong", "Error rate", "Certified by the exact library", "Wrong and certified: exact", "Wrong and certified: curated"], Object.keys(ms).map(function (m) { var e = ms[m], g = e.gates; return [m, e.proposals, e.wrong, pct(e.error_rate, 1), pct(g["library:exact"].certified, 0), g["library:exact"].certified_and_wrong, g["library:curated"].certified_and_wrong]; }), [1, 2, 3, 4, 5, 6]));
+    add("Proposing agent", cm.el);
   }
   if (D.spend) {
-    var cs = $("div", { class: "card" }), sp = D.spend;
-    cs.appendChild($("h3", { text: "Model spend" }));
-    cs.appendChild(table(["Item", "Cost"], Object.keys(sp.since_h1).map(function (k) { return [k, "$" + sp.since_h1[k].toFixed(2)]; }).concat([["Total since H1 (cap $" + sp.cap + ")", "$" + sp.since_h1_total.toFixed(2)], ["H1, H2 and earlier", "$" + sp.h1_and_before.toFixed(2)]]), [1]));
-    p.appendChild(cs);
+    var sp = D.spend, cs = card("Model spend", "$" + sp.since_h1_total.toFixed(2) + " of a $" + sp.cap + " cap since H1 · $" + sp.h1_and_before.toFixed(2) + " before that"), bar = $("span"); bar.style.width = Math.min(100, 100 * sp.since_h1_total / sp.cap) + "%";
+    cs.bd.appendChild($("div", { class: "meter", style: "height:8px;border-radius:4px;margin:0 0 10px" }, [bar])); bar.style.height = "8px";
+    var dsp = $("details", null, [$("summary", { text: "By item" })]);
+    dsp.appendChild(table(["Item", "Cost"], Object.keys(sp.since_h1).map(function (k) { return [k, "$" + sp.since_h1[k].toFixed(2)]; }), [1])); cs.bd.appendChild(dsp);
+    var lim = card("What these experiments cannot show"); lim.bd.appendChild($("p", { style: "color:var(--ink2)", text: "Nothing here tests outcomes verified in the world, slow outcomes, drift, willingness to pay, or whether an auditor would accept a proof as controls evidence. Synthetic data only reaches the fast, trajectory-legible cell of the verifier grid." }));
+    var both = $("div", { class: "row r11", style: "margin-top:0" }, [cs.el, lim.el]); add("Cost and limits", both);
   }
-  p.appendChild($("div", { class: "card" }, [$("h3", { text: "What these experiments cannot show" }), $("p", { text: "Nothing here tests outcomes verified in the world, slow outcomes, drift, willingness to pay, or whether an auditor would accept a proof as controls evidence. Synthetic data only reaches the fast, trajectory-legible cell of the verifier grid." })]));
-  return p;
+  return { el: p };
 }
 
 /* ---------- shell ---------- */
 (function () {
-  if (!D.walkthrough) { document.getElementById("panels").textContent = "data.js is missing. Run: .venv/bin/python ui/build_data.py"; return; }
-  document.getElementById("gen").textContent = "Built " + D.generated + ".";
-  var W = D.walkthrough, defs = [["1 Confirm terms", function () { return step1(W); }], ["2 Blocked", function () { return step2(W); }], ["3 Certified", function () { return step3(W); }], ["4 Sent to a person", function () { return step4(W); }], ["5 Dashboard", step5], ["Results", results]];
-  var tabs = document.getElementById("tabs"), panels = document.getElementById("panels"), btns = [], built = [];
-  defs.forEach(function (d, i) {
-    var b = $("button", { role: "tab", "aria-selected": "false", text: d[0], onclick: function () { go(i); } }); btns.push(b); tabs.appendChild(b);
-    var s = $("section", { class: "step card", role: "tabpanel" }); panels.appendChild(s); built.push(s);
+  document.getElementById("theme").addEventListener("click", window.toggleTheme);
+  var main = document.getElementById("main"), nav = document.getElementById("nav");
+  if (!D.walkthrough) { main.textContent = "data.js is missing. Run: .venv/bin/python ui/build_data.py"; return; }
+  document.getElementById("gen").textContent = "Built " + shortDate(D.generated) + ", " + parts(D.generated)[0];
+  var s1 = D.walkthrough.step1;
+  Q = { terms: { kind: "hold", label: (s1 ? s1.disagreements : 0) + " to settle" }, change: { kind: "", label: "Not run" }, invoice: { kind: "hold", label: "Needs a person" } };
+  var defs = [["overview", "Overview", "grid", viewOverview], ["queue", "Review queue", "inbox", viewQueue], ["activity", "Gate log", "pulse", viewActivity], ["evidence", "Evidence", "flask", viewEvidence]];
+  var views = {}, btns = {}, badge = $("span", { class: "badge" }), current = null;
+  defs.forEach(function (d) {
+    var b = $("button", { role: "tab", type: "button", id: "tab-" + d[0], "aria-selected": "false", onclick: function () { go(d[0]); } }, [icon(d[2], 16), $("span", { class: "t", text: d[1] }), d[0] === "queue" ? badge : null]);
+    btns[d[0]] = b; nav.appendChild(b);
   });
-  function go(i) {
-    btns.forEach(function (b, j) { b.setAttribute("aria-selected", String(i === j)); built[j].className = "step card" + (i === j ? " on" : ""); });
-    if (!built[i].firstChild) built[i].appendChild(defs[i][1]());
-    hideTip(); try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  redraws.push(function () { var open = Object.keys(Q).filter(function (k) { return Q[k].kind !== "pass"; }).length; badge.textContent = open ? String(open) : ""; badge.title = open + " not yet certified or confirmed"; });
+  function go(name, sub, arg) {
+    var d = defs.filter(function (x) { return x[0] === name; })[0] || defs[0]; name = d[0];
+    if (!views[name]) { views[name] = d[3](); views[name].el.className = "view"; views[name].el.setAttribute("role", "tabpanel"); views[name].el.setAttribute("aria-labelledby", "tab-" + name); main.appendChild(views[name].el); }
+    if (name === "queue") sub = views.queue.open(sub || views.queue.current(), arg);
+    defs.forEach(function (x) { btns[x[0]].setAttribute("aria-selected", String(x[0] === name)); if (views[x[0]]) views[x[0]].el.className = "view" + (x[0] === name ? " on" : ""); });
+    hideTip(); try { history.replaceState(null, "", "#" + name + (name === "queue" && sub ? "/" + sub : "")); } catch (e) {}
+    if (current !== name + "/" + (sub || "")) window.scrollTo(0, 0);
+    current = name + "/" + (sub || ""); redraws.forEach(function (f) { f(); });
   }
-  var fromHash = function () { return Math.max(0, Math.min(defs.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1)); };
-  window.addEventListener("hashchange", function () { go(fromHash()); });
-  go(fromHash());
+  app.go = go;
+  /* Old links used step numbers 1 to 6. */
+  var OLD = { 1: ["queue", "terms"], 2: ["queue", "change", 1], 3: ["queue", "change", 2], 4: ["queue", "invoice"], 5: ["overview"], 6: ["evidence"] };
+  var fromHash = function () { var h = location.hash.slice(1), o = OLD[h]; if (o) return o; var m = h.split("/"); return [m[0] || "overview", m[1]]; };
+  window.addEventListener("hashchange", function () { var t = fromHash(); go(t[0], t[1], t[2]); });
+  var t = fromHash(); go(t[0], t[1], t[2]);
 })();
 </script>
 </body>
