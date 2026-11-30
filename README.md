@@ -6,7 +6,25 @@ The build brief is `certinia-proof-gate-brief.md`. All seven milestones are buil
 
 Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
 
+## Quick start
+
+You need git, make and Python 3.9 or later. Nothing in this section calls a model, needs an API key or costs anything.
+
+```bash
+git clone https://github.com/timwein/formal_verification_harness.git
+cd formal_verification_harness
+make setup     # creates .venv and installs the packages in requirements.txt (under a minute)
+make test      # simulator tests, gate cases and differential tests (about three minutes)
+make ui        # builds the demo page and serves it at http://localhost:8765 (Ctrl-C to stop)
+```
+
+The clone opens on the `m3-h5` branch, which holds all the work. `milestones-1-2` and `h1-h2` are the two earlier stages it was built on.
+
+The demo page is two static files (`ui/index.html` and `ui/data.js`), so it can also be opened straight from disk or served by any static host. It shows results the real gate computed when `make ui` or `make results` last ran; it does not take a contract or a posting typed into the page.
+
 ## Run it
+
+After `make setup`:
 
 ```bash
 make all
@@ -16,15 +34,16 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 
 | Command | What it does |
 |---|---|
-| `make setup` | creates `.venv` and installs `z3-solver` |
+| `make setup` | creates `.venv` and installs the packages in `requirements.txt` (`z3-solver`, `anthropic`, `pypdf`) |
 | `make data` | regenerates `data/v1`: 120 contracts, byte-identical for the same seed |
 | `make test` | simulator tests, hand-built gate cases, ledger and forward differential tests |
 | `make redteam` | re-plants errors with the isolated planter's script and scores each library level |
+| `make tasks` | rebuilds the per-contract task files the later steps read (a few seconds). They are not stored in git; `make h1` and `make results` run this first |
 | `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
 | `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
 | `make ui` | rebuilds the demo page's data and serves the page at `http://localhost:8765` |
 
-The runs that call models cost money and are not part of any `make` target. They run under the system `python3` (which has the `anthropic` package), stop at a spending limit, log every call, and skip anything already done, so a rerun resumes:
+The runs that call models cost money and are not part of any `make` target. They need the `anthropic` package and an `ANTHROPIC_API_KEY` in the environment, and they read the task files, so run `make tasks` first. `make setup` installs the package into `.venv`; the runs recorded here were made under the system `python3`. Each run stops at a spending limit, logs every call, and skips anything already done, so a rerun resumes. With the saved outputs in this repository the commands below find nothing left to run; add `--dry-run` to see what a command would start before it spends anything.
 
 | Command | What it runs |
 |---|---|
