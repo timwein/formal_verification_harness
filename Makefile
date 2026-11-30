@@ -1,7 +1,7 @@
 # One command per job. `make all` regenerates the data and reruns every check.
 PY := .venv/bin/python
 
-.PHONY: all setup data test redteam tasks h1 results ui
+.PHONY: all setup data test redteam tasks h1 results f1 ui
 
 all: data test
 
@@ -38,7 +38,11 @@ results: tasks    ## re-score everything after H1 from the saved model outputs (
 	python3 experiments/h4_score.py
 	python3 experiments/h5_downside.py
 	python3 experiments/cost_log.py
+	$(PY) experiments/f1_checks.py --show 0
 	$(PY) ui/build_data.py
+
+f1:               ## score the four no-model checks on correct readings and planted misreadings (no cost, about two minutes)
+	$(PY) experiments/f1_checks.py
 
 ui:               ## rebuild the demo page's data and serve it at http://localhost:8765
 	$(PY) ui/build_data.py

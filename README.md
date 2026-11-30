@@ -2,7 +2,7 @@
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is `certinia-proof-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope) and `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5). The full record of what was done is `docs/BUILD_LOG.md`.
+The build brief is `certinia-proof-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
 
 Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
 
@@ -41,6 +41,7 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make tasks` | rebuilds the per-contract task files the later steps read (a few seconds). They are not stored in git; `make h1` and `make results` run this first |
 | `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
 | `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
+| `make f1` | scores four checks on a reading of a contract that need no model and no answer key (self-consistent, stated in the text, text fully used, consistent with past postings); no model calls. Also part of `make results` |
 | `make ui` | rebuilds the demo page's data and serves the page at `http://localhost:8765` |
 
 The runs that call models cost money and are not part of any `make` target. They need the `anthropic` package and an `ANTHROPIC_API_KEY` in the environment, and they read the task files, so run `make tasks` first. `make setup` installs the package into `.venv`; the runs recorded here were made under the system `python3`. Each run stops at a spending limit, logs every call, and skips anything already done, so a rerun resumes. With the saved outputs in this repository the commands below find nothing left to run; add `--dry-run` to see what a command would start before it spends anything.
@@ -83,7 +84,7 @@ The library has three nested levels, so results can be reported side by side:
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
 | `gate/` | `gate.py`: verdicts, counterexamples, certificates |
 | `tests/` | hand-built cases, differential tests, planted-error scorer |
-| `extract/` | the terms format given to the extraction agent (`schema.md`) and the field-by-field comparison behind the confirm step (`diff.py`) |
+| `extract/` | the terms format given to the extraction agent (`schema.md`), the field-by-field comparison behind the confirm step (`diff.py`), and the checks on a reading that need no model (`checks.py`) |
 | `agent/` | the proposing agent's prompt and parser |
 | `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`); extraction (`m3_*.py`), proposing agent (`m4_*.py`), judge (`judge.py`), H3 (`h3_growth.py`), H4 (`h4_*.py`, `gate_worker.py`), H5 (`h5_downside.py`), spending cap and cost log (`budget.py`, `cost_log.py`), real-contract download (`real_*.py`), and `results/` |
 | `ui/` | the demo page (`index.html`, works offline) and the script that builds its data from the real gate and the saved results (`build_data.py`) |

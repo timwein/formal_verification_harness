@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21, 28 and 29 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Everything after that (milestones 3, 4, 6 and 7, described under "After the stop rule" below) is in the working tree and not committed. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certinia proof gate, sessions of 21, 28 and 29 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -163,6 +163,32 @@ Detail is in `docs/M1_M2_RESULTS.md` and `docs/H1_H2_RESULTS.md`.
 
 Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` and one `calls.jsonl` under each of `experiments/results/m3`, `runs`, `judge` and `h4`, summarised in `experiments/results/COST_LOG.md`. Costs are computed from the usage each response reported; a reply lost in transit is billed but not logged, so the account's figure can be slightly higher. Agents run inside this Claude session (the simulator author, the planter, the research agents) are not API calls from the harness and are not in these logs.
 
+## 29 Nov, later: published, and checks on a reading of a contract (F1)
+
+**Published, at your instruction.**
+
+- The three stage branches were pushed to `github.com/timwein/formal_verification_harness`, which is public, with your email kept in the commit history. You chose both after being told what each exposes. `m3-h5` is the default branch.
+- The demo page is live at `https://proof-gate-demo.vercel.app` (Vercel project `proof-gate-demo`, root folder `ui`, production branch `m3-h5`).
+- A fresh clone of the public repository was tested end to end. `make results` crashed on it: it reads task files that are rebuilt locally and not stored in git. `make tasks` now rebuilds them and `make results` and `make h1` run it first. The README has a quick start.
+
+**F1: four checks on a reading that need no model and no answer key** (`extract/checks.py`, `experiments/f1_checks.py`, results in `experiments/results/f1/`). No model calls, no cost. They came from a memo you pasted on where formalization fails.
+
+| Check | What it asks |
+|---|---|
+| Consistency | Do the terms agree with themselves (dates in order, milestones and holdback add up to the fee, references resolve)? |
+| Grounding | Is every figure in the terms stated in the contract text? |
+| Coverage | Is every amount, percentage and date in the text used by some term? |
+| Replay | Do past correct postings still pass the gate under these terms? |
+
+- **False alarms:** none on 660 correct readings (132 answer keys against their texts, 528 model extractions).
+- **Catches:** 397 of the 517 planted misreadings by any of the four; 322 by the three that need no posting history.
+- **Harm prevented:** of the 595 wrong postings the gate certifies under a misreading, the three without replay prevent 473 (79%); with replay, all 595. Replay is scored with hindsight: it rejects an earlier correct posting before the first wrong one for only 30 of the 256 misreadings that cause a wrong posting.
+- **What the three miss that matters:** 66 misreadings behind 122 certified wrong postings. They are values swapped between two fields (both still appear in the text) and terms with no number in them (an option, a rule variant).
+- **What nothing catches:** 120 misreadings, 117 of which change no posting in the recorded history: lost precedence flags and missed judgment clauses. These are for a person to confirm.
+- **Limits:** both kinds of contract text state only figures the terms use, so coverage's zero false alarms will not hold on real contracts; each misreading is a single fault; I knew the kinds of misreading planted before writing the checks, which were adjusted only on correct readings and then run once.
+
+Two corrections made while settling the checks on correct readings: an hours figure can follow the word "hours" ("the included hours are 120 per month"), and a change order may set a rate for a role the base rate card does not list (eight answer keys do), so that is not treated as an inconsistency.
+
 ## Not done
 
 - **Real contracts.** Not downloaded (the command is in `docs/REAL_CONTRACTS.md` and has to be run by you), no answer keys confirmed, nothing run. The time-and-materials rules still assume a cap, which one of the shortlisted contracts lacks.
@@ -171,7 +197,8 @@ Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` an
 - **A stronger adversary.** One model (Sonnet), six attempts. No Opus adversary.
 - **The gate still certifies a change request with postings attached.** The policy that stopped the adversary (send the agent's own change orders to a person) exists as an experiment arm, not as a change to `gate/gate.py`. It needs your decision because it changes what the demo's certificate in step 3 means.
 - Model-written text exists for 12 of 120 contracts. No contract with ambiguous, missing or inconsistent terms has been tested.
-- Nothing after `ea546b2` is committed.
+- **From the brief's definition of done:** H1 and H2 are reported as tables, with no charts; their summary heads a long write-up and is not one page; nobody has timed the demo walkthrough.
+- **F1 follow-ups:** fresh misreadings planted after the checks were fixed; the same checks on real contract text; the checks are not yet wired into the confirm step or the demo page.
 
 ## How to rerun
 
