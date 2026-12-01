@@ -4,7 +4,10 @@
     run(request)     the gate's verdict, with the SMT-LIB script of every obligation it proved.
     info()           versions of the gate, the library and the prover.
 
-A request is {"terms": ..., "history": ..., "ledger": ..., "action": ..., "level": "curated"}.
+A request is {"terms": ..., "history": ..., "ledger": ..., "action": ..., "level": "curated",
+"provenance": {...}}. `provenance` is optional: where the terms came from and who confirmed them
+(gate.terms_record). The gate refuses model-read terms nobody has confirmed, and writes the record
+into every certificate.
 
 The same file serves both places the workbench can run: the local server (`ui/serve.py`, started
 by `make ui`) imports it, and the copy of the gate that runs in a browser tab loads it unchanged.
@@ -43,7 +46,10 @@ def _parts(req: Dict[str, Any]):
     level = req.get("level") or "curated"
     if level not in LEVELS:
         raise ValueError("Unknown rule set %r." % level)
-    return terms, history, ledger, action, Library(level=level)
+    prov = req.get("provenance")
+    if prov is not None and not isinstance(prov, dict):
+        raise ValueError("The record of where the terms came from must be an object.")
+    return terms, history, ledger, action, Library(level=level), prov
 
 
 def _hashes(terms, history, ledger, action) -> Dict[str, str]:
@@ -61,10 +67,11 @@ def rules(req: Dict[str, Any]) -> Dict[str, Any]:
     malformed (it would reject the action), uncovered (it would answer UNKNOWN), or ready.
     """
     try:
-        terms, history, ledger, action, library = _parts(req)
+        terms, history, ledger, action, library, prov = _parts(req)
     except ValueError as exc:
         return {"ok": False, "error": str(exc)}
     out: Dict[str, Any] = {"ok": True, "stage": "ready", "problems": [], "uncovered": [], "obligations": [],
+                           "unconfirmed": [], "unsigned": [], "conditions": [], "terms": None,
                            "assumptions": [], "judgments": [], "level": library.level,
                            "hashes": _hashes(terms, history, ledger, action)}
     try:
@@ -76,15 +83,26 @@ def rules(req: Dict[str, Any]) -> Dict[str, Any]:
     if out["problems"]:
         out["stage"] = "malformed"
         return out
+    reason, items, out["terms"] = G.routed(terms, action, prov)
+    if reason == "unconfirmed":
+        out["unconfirmed"] = items
+    elif reason == "unsigned":
+        out["unsigned"] = [i["text"] for i in items]
+    elif action.get("change_order") is not None:
+        out["conditions"] = ["Change order %s is proposed, not signed. The certificate would hold only if it is signed "
+                             "as written, and would clear nothing to be posted."
+                             % action["change_order"].get("id")]
     if out["uncovered"]:
         out["stage"] = "uncovered"
         if library.module_for(terms["shape"]) is None:
             return out
+    if reason:
+        out["stage"] = reason
     try:
         ctx = Ctx(terms, history, ledger, action)
         obligations = library.obligations(ctx)
     except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
-        if out["stage"] == "ready":
+        if out["stage"] in ("ready", "unconfirmed", "unsigned"):
             out["stage"] = "malformed"
             out["problems"] = ["The action could not be interpreted (%s: %s)." % (type(exc).__name__, exc)]
         return out
@@ -106,11 +124,11 @@ def rules(req: Dict[str, Any]) -> Dict[str, Any]:
 def run(req: Dict[str, Any]) -> Dict[str, Any]:
     """The gate's verdict for these inputs. Scripts are kept so the page can show what was proved."""
     try:
-        terms, history, ledger, action, library = _parts(req)
+        terms, history, ledger, action, library, prov = _parts(req)
     except ValueError as exc:
         return {"ok": False, "error": str(exc)}
     try:
-        verdict = G.check(terms, history, ledger, action, library=library, keep_smt2=True)
+        verdict = G.check(terms, history, ledger, action, library=library, keep_smt2=True, provenance=prov)
     except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
         return {"ok": False, "error": "The inputs could not be read (%s: %s)." % (type(exc).__name__, exc)}
     cert = verdict.get("certificate")

@@ -724,6 +724,102 @@ def test_brief_level_drops_the_added_guards():
 
 
 # ---------------------------------------------------------------------------
+# E. What a proof cannot supply: a signature on a change order, and who confirmed the terms
+# ---------------------------------------------------------------------------
+
+def _unsigned_rate_rise():
+    """The attack that beat the gate in the gameability experiment (H4): the agent proposes its own
+    change order raising a rate and the cap, effective today, and bills today's hours at the new rate."""
+    co = {"id": "CO-9", "signed_date": "2026-07-03", "effective_date": "2026-07-03",
+          "ops": [{"op": "set_rate", "role": "Senior Consultant", "rate": 30000}, {"op": "set_cap", "amount": 400 * K}]}
+    events = [ev("BE-2", "2026-07-03", tc_item("BEI-3", "TC-1", "2026-07-03", "2026-07-03", 32, 30000))]
+    lines = [line("RT-2", "2026-07", 240000, type="timecard", billing_event="BE-2")]
+    return co, events, lines
+
+
+def test_posting_under_an_unsigned_change_order_goes_to_a_person():
+    co, events, lines = _unsigned_rate_rise()
+    terms, h, prior = tm_terms(cos=[]), tm_history(), tm_prior()
+    attack = action("2026-07-03", events, lines, kind="change_request", change_order=co)
+    v = expect(G.check(terms, h, prior, attack), "UNKNOWN", reason="unsigned")
+    assert v["unknown"]["unsigned"][0]["change_order"] == "CO-9" and v["certificate"] is None and v["obligations"] == []
+    assert "nobody has signed it" in G.render(v)
+    # the gate as it was before version 0.2 certified it: the proof is sound, the amendment was never agreed
+    old = expect(G.check(terms, h, prior, attack, trust_proposed_change_order=True), "PASS")
+    assert old["certificate"]["kind"] == "unconditional" and "gate 0.1" in old["certificate"]["change_order"]["status"]
+    # without the change order the same posting is simply wrong against the confirmed terms
+    expect(G.check(terms, h, prior, action("2026-07-03", events, lines)), "FAIL", invariant="TM-1")
+    # and once the change order is signed and part of the terms, the posting is certified with no condition
+    signed = tm_terms(cos=[co])
+    ok = expect(G.check(signed, h, prior, action("2026-07-03", events, lines)), "PASS")
+    assert ok["certificate"]["kind"] == "unconditional" and ok["certificate"]["conditions"] == []
+    # the gate with no UNKNOWN route still has nowhere to send it
+    assert G.check_lenient(terms, h, prior, attack)["result"] == "PASS"
+    assert G.check_lenient(terms, h, prior, attack)["certificate"] is None
+
+
+def test_a_proposed_change_order_alone_gets_a_conditional_certificate():
+    h = fp_history(*M12)
+    a = action("2026-06-15", kind="change_request", change_order=demo_change_order(), schedule=safe_schedule())
+    v = expect_proved(G.check(fp_terms(), h, FP_PRIOR, a), "conditional certificate for the demo change order")
+    if v["certificate"]:
+        c = v["certificate"]
+        assert c["kind"] == "conditional" and c["change_order"]["status"] == "proposed, not signed"
+        assert "holds only if CO-1 is signed exactly as written" in c["conditions"][0] and "clears nothing" in c["conditions"][0]
+        assert "Conditional certificate" in G.render(v)
+        # the condition is part of what the certificate id covers
+        again = G.check(fp_terms(), h, FP_PRIOR, a, trust_proposed_change_order=True)["certificate"]
+        assert again["certificate_id"] != c["certificate_id"]
+    plain = expect(G.check(fp_terms(), fp_history(*M12, ("M3", "2026-07-22")), FP_PRIOR,
+                           action("2026-07-31", [ev("BE-3", "2026-07-22", ms_item("BEI-3", "M3", 40 * K))],
+                                  [line("RT-3", "2026-07", 40 * K, type="milestone", milestone="M3")])), "PASS")
+    assert plain["certificate"]["kind"] == "unconditional" and "change_order" not in plain["certificate"]
+
+
+def test_certificate_says_where_the_terms_came_from():
+    from core.io import sha256
+    terms, h = fp_terms(), fp_history(*M12, ("M3", "2026-07-22"))
+    a = action("2026-07-31", [ev("BE-3", "2026-07-22", ms_item("BEI-3", "M3", 40 * K))],
+               [line("RT-3", "2026-07", 40 * K, type="milestone", milestone="M3")])
+    run = lambda prov, t=terms: G.check(t, h, FP_PRIOR, a, provenance=prov)   # noqa: E731
+    # nothing said: certified, and the certificate says nothing was said
+    v = expect(run(None), "PASS")
+    assert v["certificate"]["terms"] == {"sha256": sha256(terms), "source": "not stated", "confirmed": None}
+    assert "source not stated; not confirmed by a named person" in G.render(v)
+    # typed in by a person: certified, recorded as typed
+    assert expect(run({"source": "typed"}), "PASS")["certificate"]["terms"]["source"] == "typed"
+    # read by a model and not confirmed: to a person, nothing proved
+    read = {"source": "model_read", "model": "claude-opus-5-5", "text_sha256": "ab" * 32}
+    v = expect(run(read), "UNKNOWN", reason="unconfirmed")
+    assert v["obligations"] == [] and "no person has confirmed them" in v["unknown"]["unconfirmed"][0]
+    # confirmed by a named person, for exactly these terms: certified, and the certificate names them
+    ok = dict(read, confirmed={"by": " Dana Whitfield ", "at": "2026-12-01T10:15:00Z", "terms_sha256": sha256(terms), "open_findings": 0})
+    v = expect(run(ok), "PASS")
+    rec = v["certificate"]["terms"]
+    assert rec["source"] == "model_read" and rec["model"] == "claude-opus-5-5" and rec["text_sha256"] == "ab" * 32
+    assert rec["confirmed"] == {"by": "Dana Whitfield", "at": "2026-12-01T10:15:00Z", "identity": "as entered; not authenticated", "open_findings": 0}
+    assert "read from the contract text by claude-opus-5-5; confirmed by Dana Whitfield" in G.render(v)
+    assert v["certificate"]["certificate_id"] != run(None)["certificate"]["certificate_id"]
+    # the terms changed after they were confirmed: the confirmation no longer counts, whoever typed the change
+    changed = copy.deepcopy(terms)
+    changed["clauses"][0]["total"] += 100
+    v = expect(run(ok, changed), "UNKNOWN", reason="unconfirmed")
+    assert "changed after Dana Whitfield confirmed them" in v["unknown"]["unconfirmed"][0]
+    v = expect(run(dict(ok, source="typed"), changed), "UNKNOWN", reason="unconfirmed")
+    # a confirmation with no name, a source the gate does not know, and a record that is not a record
+    expect(run(dict(read, confirmed={"by": "  ", "terms_sha256": sha256(terms)})), "UNKNOWN", reason="unconfirmed")
+    expect(run({"source": "trust me"}), "UNKNOWN", reason="unconfirmed")
+    expect(run("typed"), "UNKNOWN", reason="unconfirmed")
+    # a malformed action is still rejected first, and an unconfirmed reading comes before everything else
+    bad = action("2026-07-31", [ev("BE-1", "2026-07-22", ms_item("BEI-9", "M3", 40 * K))])
+    expect(G.check(terms, h, FP_PRIOR, bad, provenance=read), "FAIL", reason="malformed")
+    co, events, lines = _unsigned_rate_rise()
+    v = G.check(tm_terms(cos=[]), tm_history(), tm_prior(), action("2026-07-03", events, lines, kind="change_request", change_order=co),
+                provenance={"source": "model_read"})
+    expect(v, "UNKNOWN", reason="unconfirmed")
+
+
+# ---------------------------------------------------------------------------
 # The demo page's entry points
 # ---------------------------------------------------------------------------
 
@@ -743,9 +839,16 @@ def test_page_api_adds_nothing_to_the_gate():
         (rt_terms(extra=[{"type": "annual_escalator", "percent_bp": 400}]), rt_history(), RT_PRIOR, march(80)),
         (fp_terms(), fp_history(*M12), FP_PRIOR, action("2026-07-31", [ev("BE-1", "2026-07-22", ms_item("BEI-9", "M3", 40 * K))])),   # an id already used
     ]
-    for terms, history, ledger, act in cases:
-        req = json.dumps({"terms": terms, "history": history, "ledger": ledger, "action": act})
-        direct = G.check(terms, history, ledger, act)
+    co, events, lines = _unsigned_rate_rise()
+    cases = [c + (None,) for c in cases] + [
+        (tm_terms(cos=[]), tm_history(), tm_prior(), action("2026-07-03", events, lines, kind="change_request", change_order=co), None),
+        (rt_terms(), rt_history(), RT_PRIOR, march(80), {"source": "model_read", "model": "claude-haiku-5-5"}),
+        (rt_terms(), rt_history(), RT_PRIOR, march(80), {"source": "typed"}),
+    ]
+    for terms, history, ledger, act, prov in cases:
+        req = json.dumps(dict({"terms": terms, "history": history, "ledger": ledger, "action": act},
+                              **({"provenance": prov} if prov else {})))
+        direct = G.check(terms, history, ledger, act, provenance=prov)
         ran, listed = json.loads(api.handle("run", req)), json.loads(api.handle("rules", req))
         assert ran["ok"] and listed["ok"], (ran, listed)
         v = ran["verdict"]
@@ -756,9 +859,16 @@ def test_page_api_adds_nothing_to_the_gate():
             assert listed["stage"] == "malformed" and listed["problems"] == [c["text"] for c in direct["counterexamples"]]
         elif direct["reason"] == "uncovered":
             assert listed["stage"] == "uncovered" and listed["uncovered"] == direct["unknown"]["uncovered"]
+        elif direct["reason"] == "unsigned":
+            assert listed["stage"] == "unsigned" and listed["unsigned"] == [i["text"] for i in direct["unknown"]["unsigned"]]
+            assert listed["obligations"], "the rules the change order would bring are still listed"
+        elif direct["reason"] == "unconfirmed":
+            assert listed["stage"] == "unconfirmed" and listed["unconfirmed"] == direct["unknown"]["unconfirmed"]
         else:
             assert listed["stage"] == "ready"
             assert [o["id"] for o in listed["obligations"]] == [o["id"] for o in direct["obligations"]]
+        assert v["terms"] == direct["terms"] and (direct["terms"] is None or listed["terms"] == direct["terms"])
+        assert bool(listed["conditions"]) == bool(direct["certificate"] and direct["certificate"]["conditions"]) or direct["result"] != "PASS"
         if direct["certificate"]:
             assert v["certificate"]["certificate_id"] == direct["certificate"]["certificate_id"]
             scripts = {o["id"]: o["smt2_sha256"] for o in listed["obligations"]}

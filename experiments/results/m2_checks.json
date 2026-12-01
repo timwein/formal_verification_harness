@@ -1,5 +1,5 @@
 {
-  "python": "3.9.6",
+  "python": "3.13.18",
   "z3": "5.4.1",
   "libraries": {
     "brief": {
@@ -67,7 +67,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 6.7
+      "seconds": 8.9
     },
     "curated": {
       "contracts": 120,
@@ -86,7 +86,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 8.9
+      "seconds": 12.9
     },
     "exact": {
       "contracts": 120,
@@ -105,7 +105,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 10.5
+      "seconds": 15.0
     }
   },
   "forward_differential": {
@@ -118,7 +118,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 68.5
+      "seconds": 102.2
     },
     "exact": {
       "tally": {
@@ -129,7 +129,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 73.6
+      "seconds": 107.3
     }
   },
   "planted_errors": {

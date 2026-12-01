@@ -504,7 +504,18 @@ function viewWorkbench() {
   var src = blankSrc(), strip = $("div", { class: "srcs" }), provEl = $("span", { class: "prov" }), checkNo = 0, checkTimer = null, dlg = null;
   function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null }; }
   function slimSrc() { var keep = src.text.length <= 60000; return { text: keep ? src.text : "", sample: keep ? src.sample : null, linked: keep && src.linked, reading: src.reading, edited: src.edited, confirmed: src.confirmed }; }
-  function unconfirmed() { return !!(src.reading && !src.confirmed); }
+  /* A reading counts as confirmed only with a name, and only for the exact terms that were confirmed
+     (the gate checks the hash again). Editing a term afterwards clears the confirmation. */
+  function isConfirmed() { return !!(src.confirmed && src.confirmed.by && src.confirmed.terms_sha256); }
+  function unconfirmed() { return !!(src.reading && !isConfirmed()); }
+  /* Where the terms came from and who confirmed them: sent with every call, and written into the certificate. */
+  function provenance() {
+    var r = src.reading, c = src.confirmed;
+    if (!r) return { source: "typed" };
+    var out = { source: "model_read", model: r.model, model_served: r.model_served, read_at: r.at, text_sha256: r.text_sha256, prompt_sha256: r.system_sha256, edited_after_read: !!src.edited, saved_reading: !!r.saved };
+    if (isConfirmed()) out.confirmed = { by: c.by, at: new Date(c.at).toISOString(), terms_sha256: c.terms_sha256, open_findings: c.open };
+    return out;
+  }
   function hhmm(ms) { var t = new Date(ms); return ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2); }
   function checkLine(c) {
     if (!c) return "Checking the terms against the text";
@@ -525,7 +536,7 @@ function viewWorkbench() {
     var open = !!(c && (!c.ok || c.open));
     if (r) {
       title = "Read from the contract text by " + modelLabel(r.model) + (src.edited ? ", then edited" : "");
-      sub = (un ? "Not confirmed by a person. " : "Confirmed at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
+      sub = (un ? (src.edited && !src.confirmed ? "Edited since it was read: not confirmed by a person. " : "Not confirmed by a person. ") : "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
       label = un ? "Review and confirm" : "Open";
     } else if (has && src.linked) { title = "Contract text attached"; sub = "These terms were typed in. " + checkLine(c) + "."; label = "Open the text"; }
     else { title = has ? "Contract text not read yet" : "No contract text"; sub = "These terms were typed in."; label = "Read from contract text"; }
@@ -543,7 +554,8 @@ function viewWorkbench() {
     var el = $("dialog", { class: "rd", "aria-labelledby": "rd-title", "data-pane": "text" });
     var model = RD.default_model; try { model = localStorage.getItem("proof-gate-model") || model; } catch (e) {}
     if (!(RD.models || []).some(function (m) { return m.id === model; })) model = RD.default_model;
-    var busy = false, err = null, editing = !src.text.trim() || !src.linked, doc = null, hot = { spans: [], paths: [] };
+    var busy = false, err = null, editing = !src.text.trim() || !src.linked, doc = null, hot = { spans: [], paths: [] }, confirming = false;
+    var confirmer = ""; try { confirmer = localStorage.getItem("proof-gate-confirmer") || ""; } catch (e) {}
     var bar = $("div", { class: "rdbar" }), thead = $("div", { class: "colh" }), tpane = $("div", { class: "rdsc" }), rpane = $("div", { class: "rdsc" }), foot = $("div", { class: "rdfoot" });
     var tabs2 = segmented(["Contract text", "What was read"], function (i) { el.setAttribute("data-pane", i ? "read" : "text"); }, "Reader panes");
     function pane(i) { tabs2.set(i); el.setAttribute("data-pane", i ? "read" : "text"); }
@@ -580,7 +592,19 @@ function viewWorkbench() {
       buildCards(); changed("terms", "Terms read from the contract text"); src.edited = false; drawResult();
       draw(true); pane(1);
     }
-    function confirmTerms() { src.confirmed = { at: Date.now(), open: src.check && src.check.ok ? src.check.open : null }; close(); }
+    /* Confirming binds a name to these exact terms: the hash comes from the gate, which checks it again on every run. */
+    function confirmTerms() {
+      var name = confirmer.trim();
+      if (!name || confirming) return;
+      confirming = true; drawFoot();
+      Engine.call("rules", request()).then(function (res) {
+        confirming = false;
+        if (!res.ok || !res.hashes) { err = { error: "These terms could not be confirmed: " + (res.error || "the gate did not answer.") }; draw(true); return; }
+        try { localStorage.setItem("proof-gate-confirmer", name); } catch (e) {}
+        src.confirmed = { by: name, at: Date.now(), terms_sha256: res.hashes.terms, open: src.check && src.check.ok ? src.check.open : null };
+        close();
+      });
+    }
 
     function drawBar() {
       bar.textContent = "";
@@ -714,10 +738,17 @@ function viewWorkbench() {
     function drawFoot() {
       foot.textContent = "";
       var un = unconfirmed(), c = src.linked ? src.check : null, n = c && c.ok ? c.open : 0;
-      foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
-        : src.reading ? "Confirmed at " + hhmm(src.confirmed.at) + ". Changing a term afterwards is your own edit." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
+      foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them. Your name goes on every certificate made from them, as you type it: it is not verified." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
+        : src.reading ? "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". Changing a term afterwards means confirming again." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
       var btns = $("span", { class: "rdbtns" }, [$("button", { type: "button", class: "btn", text: un ? "Close without confirming" : "Close", onclick: close })]);
-      if (un) btns.appendChild($("button", { type: "button", class: "btn primary", onclick: confirmTerms }, [icon("check", 14), "Confirm terms"]));
+      if (un) {
+        var who = $("input", { type: "text", class: "rdwho", placeholder: "Your name", "aria-label": "Your name, recorded on the certificate", maxlength: "120", value: confirmer });
+        var ok = $("button", { type: "button", class: "btn primary", onclick: confirmTerms }, confirming ? [$("span", { class: "spin" }), "Confirming"] : [icon("check", 14), "Confirm terms"]);
+        ok.disabled = !confirmer.trim() || confirming;
+        who.addEventListener("input", function () { confirmer = who.value; ok.disabled = !confirmer.trim() || confirming; });
+        who.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); confirmTerms(); } });
+        btns.insertBefore(who, btns.firstChild); btns.appendChild(ok);
+      }
       foot.appendChild(btns);
     }
     function draw(all) { drawBar(); if (all || !editing) drawText(); drawRead(); drawFoot(); }
@@ -727,7 +758,7 @@ function viewWorkbench() {
     el.appendChild(bar); el.appendChild($("div", { class: "rdtabs" }, [tabs2.el]));
     el.appendChild($("div", { class: "rdbody" }, [$("section", { class: "rdp t" }, [thead, tpane]), $("section", { class: "rdp r" }, [$("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "What was read" })]), rpane])]));
     el.appendChild(foot);
-    el.addEventListener("close", function () { el.remove(); dlg = null; drawStrip(); refreshHeads(); drawResult(); });
+    el.addEventListener("close", function () { el.remove(); dlg = null; drawStrip(); refreshHeads(); drawResult(); preview(); });
     el.addEventListener("click", function (e) { if (e.target === el) close(); });
     document.body.appendChild(el);
     dlg = { el: el, draw: function () { draw(false); } };
@@ -831,10 +862,10 @@ function viewWorkbench() {
     var was = stale; edited = true; if (verdict && verdict.res) stale = true; flashNote = note || "";
     try { var id = I.terms.contract_id; I.history.contract_id = id; I.action.contract_id = id; I.action.action_id = id + "@" + I.action.as_of; } catch (e) {}
     refreshHeads(); if (stale !== was) { drawResult(); drawRules(false); }
-    if (key === "terms") { if (src.reading) src.edited = true; recheck(); }
+    if (key === "terms") { if (src.reading) { src.edited = true; if (src.confirmed) { src.confirmed = null; drawResult(); } } recheck(); }
     clearTimeout(timer); timer = setTimeout(preview, 180);
   }
-  function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level }; }
+  function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level, provenance: provenance() }; }
 
   /* rules */
   function preview() {
@@ -865,13 +896,16 @@ function viewWorkbench() {
     el.appendChild($("div", { class: "rsum" }, [$("span", { text: bits.join(" · ") }), delta.length ? $("span", { class: "delta", text: delta.join(" · ") + (flashNote ? " · " + flashNote.toLowerCase() : "") }) : null]));
     if (rules.stage === "malformed") el.appendChild($("div", { class: "banner fail" }, [$("b", { text: "The gate would reject this action before proving anything." }), $("ul", null, rules.problems.map(function (x) { return $("li", { text: nice(x) }); }))]));
     if (rules.stage === "uncovered") el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The library has no rule for part of this contract, so the gate would answer that it needs a person." }), $("ul", null, rules.uncovered.map(function (x) { return $("li", { text: x }); })), count ? $("div", { class: "small", text: "The rules below are the ones it has for the rest. It does not run them: a proof of part of a contract is not a proof." }) : null]));
+    if ((rules.unconfirmed || []).length) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The gate would send this to a person before proving anything: the terms are not confirmed." }), $("ul", null, rules.unconfirmed.map(function (x) { return $("li", { text: x }); }))]));
+    if ((rules.unsigned || []).length) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The gate would send this action to a person: it posts under a change order nobody has signed." }), $("ul", null, rules.unsigned.map(function (x) { return $("li", { text: x }); })), count ? $("div", { class: "small", text: "The rules below are what the contract as amended would have to satisfy. The gate does not run them for this action. Remove the entries to post, and it will prove the change order on its own." }) : null]));
+    (rules.conditions || []).forEach(function (x) { el.appendChild($("div", { class: "banner info" }, [$("b", { text: "A certificate here would be conditional. " }), x])); });
     (rules.judgments || []).forEach(function (j) { el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "Open question for a person: " }), j.question])); });
     (rules.assumptions || []).forEach(function (a) { el.appendChild($("div", { class: "banner info" }, [$("b", { text: "Assumed about the future: " }), a])); });
     if (!count && rules.stage === "ready") el.appendChild($("div", { class: "banner info", text: "No rules yet. Add contract terms and an action on the left." }));
     rules.obligations.forEach(function (o) {
       var isNew = known && !(o.id in known), isChg = known && !isNew && known[o.id] !== o.formula, s = status[o.id];
       var target = (/\[(.*)\]$/.exec(o.id) || [])[1];
-      var card = $("div", { class: "rule" + (isNew && fresh ? " new" : "") + (isChg && fresh ? " chg" : "") + (s ? " s-" + s : "") + (rules.stage === "uncovered" ? " dim" : "") });
+      var card = $("div", { class: "rule" + (isNew && fresh ? " new" : "") + (isChg && fresh ? " chg" : "") + (s ? " s-" + s : "") + (rules.stage === "uncovered" || rules.stage === "unsigned" || rules.stage === "unconfirmed" ? " dim" : "") });
       var mark = s === "proved" ? glyph("pass") : s === "violated" ? glyph("fail") : s ? glyph("hold") : null;
       card.appendChild($("div", { class: "rh" }, [$("span", { class: "rid", text: o.invariant }), $("span", { class: "rst", text: o.statement }), isNew ? $("span", { class: "tagn", text: "new" }) : isChg ? $("span", { class: "tagn chg", text: "changed" }) : null, mark]));
       var meta = [];
@@ -920,7 +954,10 @@ function viewWorkbench() {
   function headline(v) {
     var n = v.counterexamples.length;
     if (v.result === "PASS" && !v.obligations.length) return ["Nothing to prove", "These inputs gave the gate no rule to check, so its pass says nothing yet. Add terms and an action."];
+    if (conditional(v)) return ["Every rule proved, if the change order is signed", "A conditional certificate was issued. It clears nothing to be posted."];
     if (v.result === "PASS") return ["Every rule proved", "A certificate was issued."];
+    if (v.reason === "unsigned") return ["The change order is not signed", "Nothing can be posted under a change order the action itself proposes. Nothing was proved."];
+    if (v.reason === "unconfirmed") return ["The terms are not confirmed", "A person has to confirm the contract terms before anything is proved against them."];
     if (v.reason === "malformed") return ["The action cannot be read", "It was rejected before any rule was tried."];
     if (v.result === "FAIL") return [n + " rule" + (n === 1 ? "" : "s") + " broken", "The gate found a case where the action breaks the contract."];
     if (v.reason === "uncovered") return ["No rule for part of this contract", "The gate does not guess: it sends the action to a person."];
@@ -931,7 +968,7 @@ function viewWorkbench() {
     var el = cOut, st = Engine.state; el.textContent = "";
     el.appendChild($("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "Result" }), pill]));
     var un = unconfirmed(), can = st.state !== "off" && !running && !un;
-    if (un) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The contract terms are not confirmed. " }), "A model read them from the contract text. The gate proves an action against the terms it is given, so check them first.",
+    if (un) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The contract terms are not confirmed. " }), src.edited ? "A model read them from the contract text and they have been edited since. The gate proves an action against the terms it is given, so confirm them as they stand now." : "A model read them from the contract text. The gate proves an action against the terms it is given, so check them first.",
       $("div", { class: "addrow" }, [$("button", { type: "button", class: "btn sm primary", onclick: function () { openReader(); } }, ["Review and confirm"])])]));
     var btn = $("button", { type: "button", class: "btn primary wide runbtn", onclick: run }, running ? [$("span", { class: "spin" }), "Proving"] : [icon("play", 13), verdict && verdict.res && !stale ? "Run again" : "Run gate"]);
     btn.disabled = !can; runTop.disabled = !can; el.appendChild(btn);
@@ -940,23 +977,27 @@ function viewWorkbench() {
       el.appendChild($("div", { class: "pout" }, verdict && verdict.error ? [$("div", { class: "ot", text: "No answer" }), $("div", { class: "os", text: verdict.error })] : [$("div", { class: "ot", text: "Not run yet" }), $("div", { class: "os", text: "Add or change inputs, watch the rules, then run the gate." })]));
     } else {
       var v = verdict.res.verdict, kind = KIND[v.result], h = headline(v), proved = v.obligations.filter(function (o) { return o.status === "proved"; }).length;
-      tabV.appendChild(chip(stale ? "" : kind, stale ? "Out of date" : TITLE[v.result]));
-      var box = $("div", { class: "pout " + kind + (stale ? " stale" : "") }, [$("div", { class: "oh" }, [glyph(kind, true), $("div", null, [$("div", { class: "ow", text: WORD[v.result] }), $("div", { class: "ot", text: h[0] })])]), $("div", { class: "os", text: h[1] })]);
+      var cond = conditional(v), cleared = v.result === "PASS" && !cond ? "cleared" : cond ? "not cleared: needs a signature" : "held back";
+      tabV.appendChild(chip(stale ? "" : kind, stale ? "Out of date" : titleFor(v)));
+      var box = $("div", { class: "pout " + kind + (stale ? " stale" : "") }, [$("div", { class: "oh" }, [glyph(kind, true), $("div", null, [$("div", { class: "ow", text: cond ? "CERTIFIED IF SIGNED" : WORD[v.result] }), $("div", { class: "ot", text: h[0] })])]), $("div", { class: "os", text: h[1] })]);
       el.appendChild(box);
       if (stale) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The inputs have changed since this run. " }), "Run the gate again for an answer about what is on the left now."]));
       el.appendChild($("div", { class: "imp three" + (stale ? " stale" : "") }, [
         $("div", { class: kind }, [$("div", { class: "iv", text: v.obligations.length ? proved + " of " + v.obligations.length : "0" }), $("div", { class: "il", text: "rules proved" })]),
-        $("div", null, [$("div", { class: "iv", text: money(verdict.post.billed) }), $("div", { class: "il", text: (verdict.post.later ? "billing in this plan, " : "billing, ") + (v.result === "PASS" ? "cleared" : "held back") })]),
-        $("div", null, [$("div", { class: "iv", text: money(verdict.post.recognised) }), $("div", { class: "il", text: (verdict.post.later ? "revenue in this plan, " : "revenue, ") + (v.result === "PASS" ? "cleared" : "held back") })])]));
+        $("div", null, [$("div", { class: "iv", text: money(verdict.post.billed) }), $("div", { class: "il", text: (verdict.post.later ? "billing in this plan, " : "billing, ") + cleared })]),
+        $("div", null, [$("div", { class: "iv", text: money(verdict.post.recognised) }), $("div", { class: "il", text: (verdict.post.later ? "revenue in this plan, " : "revenue, ") + cleared })])]));
       var d = $("div", { class: "vd" + (stale ? " stale" : "") });
       v.counterexamples.forEach(function (c) { d.appendChild($("div", { class: "cx" }, [$("div", { class: "cxh" }, [$("span", { class: "eyebrow", text: c.invariant === "WF" ? "Problem" : "Counterexample" }), $("span", { class: "pill mono", text: c.obligation })]), $("p", { class: "cxt", text: c.text }), $("p", { class: "small", text: "Rule broken: " + c.statement })])); });
       var u = v.unknown || {};
+      (u.unconfirmed || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Terms not confirmed" }), $("p", { class: "cxt", text: x })])); });
+      (u.unsigned || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Change order not signed" }), $("p", { class: "cxt", text: x.text })])); });
       (u.uncovered || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "No rule in the library" }), $("p", { class: "cxt", text: x })])); });
       (u.judgment || []).forEach(function (j) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Question for a person" }), $("p", { class: "cxt", text: j.question }), $("p", { class: "small", text: "Record the decision under Facts so far, then run again. Rules waiting on it: " + j.obligations.join(", ") })])); });
       (u.solver || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Undecided" }), $("p", { class: "cxt", text: x.obligation + ": " + x.why })])); });
       var cert = v.certificate;
       if (cert) {
-        d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Certificate" }), $("div", { class: "id", text: cert.certificate_id }), $("p", { class: "small", text: "Prover: " + cert.prover.name + (cert.prover.version ? " " + cert.prover.version : "") + ". Rule library " + cert.library.version + " (" + cert.library.level + "), fingerprint " + cert.library.fingerprint.slice(0, 12) + "." })]));
+        (cert.conditions || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Condition" }), $("p", { class: "cxt", text: x })])); });
+        d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: cond ? "Conditional certificate" : "Certificate" }), $("div", { class: "id", text: cert.certificate_id }), cert.terms ? $("p", { class: "small", text: "Terms: " + termsLine(cert.terms) + "." }) : null, $("p", { class: "small", text: "Prover: " + cert.prover.name + (cert.prover.version ? " " + cert.prover.version : "") + ". Rule library " + cert.library.version + " (" + cert.library.level + "), fingerprint " + cert.library.fingerprint.slice(0, 12) + "." })]));
         if (cert.assumptions.length) d.appendChild($("details", null, [$("summary", { text: "What the proof assumes" })].concat(cert.assumptions.map(function (a) { return $("p", { class: "small", text: a }); }))));
       }
       var hs = verdict.res.hashes;
@@ -969,7 +1010,7 @@ function viewWorkbench() {
       runs.forEach(function (r) {
         var rv = r.res.verdict, t = new Date(r.at);
         list.appendChild($("button", { type: "button", class: "runrow" + (verdict && verdict.n === r.n && !stale ? " on" : ""), title: "Open this run: its inputs and its answer", onclick: function () { open(r); } },
-          [$("span", { class: "rn", text: String(r.n) }), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "rtt", text: r.title || "Run" }), $("span", { class: "rts", text: (r.inputs.action.change_order ? "change order" : words(r.inputs.action.type)) + " · as of " + shortDate(r.inputs.action.as_of) + " · " + ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2) })]), chip(KIND[rv.result], TITLE[rv.result])]));
+          [$("span", { class: "rn", text: String(r.n) }), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "rtt", text: r.title || "Run" }), $("span", { class: "rts", text: (r.inputs.action.change_order ? "change order" : words(r.inputs.action.type)) + " · as of " + shortDate(r.inputs.action.as_of) + " · " + ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2) })]), chip(KIND[rv.result], titleFor(rv))]));
       });
       el.appendChild($("div", { class: "colh runsh" }, [$("span", { class: "eyebrow", text: "Runs in this browser" }), $("button", { type: "button", class: "btn link", text: "Clear", onclick: function () { runs = []; try { localStorage.removeItem(RUNS_KEY); } catch (e) {} drawResult(); } })]));
       el.appendChild(list);
