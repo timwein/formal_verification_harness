@@ -5,8 +5,10 @@
    installs the Z3 solver's WebAssembly build, writes the gate's own source files (gate_src.json,
    generated from core/, gate/, invariants/ and extract/) into it and imports them unchanged.
    Calls go to gate/api.py (rules, run) and extract/api.py (check: the no-model checks on a
-   reading of a contract), the same entry points the local server uses. Reading a contract's
-   text needs a language model, which this tab does not have.
+   reading of a contract; request and parsed: the two halves of a read around a model call the
+   page makes itself), the same entry points the local server uses. Reading a contract's text
+   needs a language model, which this tab does not have: a visitor who enters their own API key
+   has their browser call the Anthropic API directly, from the page, not from this worker.
 
    It runs in a worker so a long proof never freezes the page, and so the page can stop one by
    ending the worker. Nothing typed into the page leaves the browser: the only network requests
@@ -59,7 +61,7 @@ onmessage = async (e) => {
   const { id, kind, body } = e.data || {};
   if (!(await ready)) { postMessage({ type: "result", id, out: JSON.stringify({ ok: false, error: "The gate could not be loaded in this browser." }) }); return; }
   let out;
-  try { out = (kind === "check" || kind === "read" ? readerHandle : handle)(kind, body || ""); }
+  try { out = (kind === "check" || kind === "read" || kind === "request" || kind === "parsed" ? readerHandle : handle)(kind, body || ""); }
   catch (err) { out = JSON.stringify({ ok: false, error: String((err && err.message) || err) }); }
   postMessage({ type: "result", id, out });
 };

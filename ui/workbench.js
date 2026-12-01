@@ -501,6 +501,7 @@ function viewWorkbench() {
   function sayWhere() { var k = Engine.state.kind; whereNote.textContent = "Use made-up figures. " + (k === "local" ? "What you type goes only to the gate running on this computer" + (Engine.reader().available ? ". A contract you read from its text is also sent to the Anthropic API." : ".") : k === "browser" ? "What you type stays in this browser tab." : "What you type is not sent anywhere."); }
 
   /* the contract's text and the reading of it */
+  var byoKey = "";      // a visitor's own API key, for a page with no server to read for it. Held in this variable only: never stored, never sent to this page's host
   var src = blankSrc(), strip = $("div", { class: "srcs" }), provEl = $("span", { class: "prov" }), checkNo = 0, checkTimer = null, dlg = null;
   function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null, replay: null }; }
   function slimSrc() { var keep = src.text.length <= 60000; return { text: keep ? src.text : "", sample: keep ? src.sample : null, linked: keep && src.linked, reading: src.reading, edited: src.edited, confirmed: src.confirmed }; }
@@ -575,8 +576,9 @@ function viewWorkbench() {
     }
     function read() {
       var text = src.text, live = Engine.reader().available, saved = savedFor();
-      if (busy || !text.trim() || !(live || saved)) return;
+      if (busy || !text.trim() || !(live || saved || byoKey)) return;
       err = null;
+      if (!live && byoKey) return readHere(text);
       if (!live) return adopt(clone(saved.terms), clone(saved.reading), null, text);
       busy = true; editing = false; draw(true);
       Engine.call("read", { text: text, model: model }).then(function (res) {
@@ -584,6 +586,28 @@ function viewWorkbench() {
         if (!res.ok) { err = res; draw(true); return; }
         adopt(res.terms, res.reading, res.check, text);
       });
+    }
+    /* No server holds a key here, so this browser makes the model call itself with the visitor's own key.
+       The request comes from extract/api.py (the same prompt and limits as the server's read) and the
+       reply goes back to it to be parsed and checked. Key and text go to the Anthropic API and nowhere else. */
+    function readHere(text) {
+      var t0 = Date.now(), key = byoKey, fail = function (res) { busy = false; err = res; draw(true); };
+      busy = true; editing = false; draw(true);
+      Engine.call("request", { text: text, model: model }).then(function (q) {
+        if (!q.ok) return fail(q);
+        fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify(q.body) })
+          .then(function (r) { return r.json(); })
+          .catch(function () { return { error: { message: "the Anthropic API could not be reached from this browser" } }; })
+          .then(function (resp) { return Engine.call("parsed", { text: text, model: model, response: resp, latency_s: Math.round((Date.now() - t0) / 100) / 10 }); })
+          .then(function (res) { if (!res.ok) return fail(res); busy = false; adopt(res.terms, res.reading, res.check, text); });
+      });
+    }
+    function keyBox() {
+      var inp = $("input", { type: "password", class: "rdwho rdkey", placeholder: "sk-ant-…", autocomplete: "off", spellcheck: "false", "aria-label": "Your Anthropic API key", value: byoKey });
+      inp.addEventListener("input", function () { byoKey = inp.value.trim(); drawBar(); });
+      return $("div", { class: "banner info rdbyo" }, [$("b", { text: "Read your own text with your own API key. " }),
+        "The key and the contract text go from this browser straight to the Anthropic API, and the call is billed to that key. This page's host sees neither. The key is kept only while this tab is open.",
+        $("div", { class: "addrow" }, [inp, byoKey ? $("button", { type: "button", class: "btn sm", text: "Forget the key", onclick: function () { byoKey = ""; draw(true); } }) : null])]);
     }
     /* Put a reading in as the contract. It stays unconfirmed until a person confirms it. */
     function adopt(terms, reading, check, text) {
@@ -629,8 +653,8 @@ function viewWorkbench() {
       (RD.models || []).forEach(function (m) { var o = $("option", { value: m.id, text: m.label }); if (m.id === model) o.selected = true; msel.appendChild(o); });
       msel.addEventListener("change", function () { model = msel.value; try { localStorage.setItem("proof-gate-model", model); } catch (e) {} drawBar(); drawRead(); });
       var again = src.reading && src.readText === src.text && src.reading.model === model;
-      var go = $("button", { type: "button", class: "btn primary", onclick: read }, busy ? [$("span", { class: "spin" }), "Reading"] : [icon("doc", 14), !live && saved ? "Show saved reading" : again ? "Read again" : "Read contract"]);
-      go.disabled = busy || !has || !(live || saved);
+      var go = $("button", { type: "button", class: "btn primary", onclick: read }, busy ? [$("span", { class: "spin" }), "Reading"] : [icon("doc", 14), !live && !byoKey && saved ? "Show saved reading" : again ? "Read again" : "Read contract"]);
+      go.disabled = busy || !has || !(live || saved || byoKey);
       bar.appendChild(pick); bar.appendChild($("span", { class: "sp" })); bar.appendChild($("span", { class: "small", text: "Read with" })); bar.appendChild(msel); bar.appendChild(go);
     }
     function drawText() {
@@ -677,7 +701,7 @@ function viewWorkbench() {
       var prompt = $("details", null, [$("summary", { text: "What the model is told" }), $("p", { class: "small", text: "This prompt and the contract text are all the model sees. It holds the terms format and nothing about how terms are billed or checked." }),
         $("pre", { class: "smt open rdprompt", text: RD.prompt || "" }), $("div", { class: "small mono", text: "sha256 " + (RD.prompt_sha256 || "") })]);
       if (busy) {
-        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: "One model call on this computer's API key. Then four checks that use no model." })]));
+        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: (Engine.reader().available ? "One model call on this computer's API key." : "One model call from this browser on your own API key.") + " Then four checks that use no model." })]));
         rpane.appendChild(prompt); return;
       }
       if (err) rpane.appendChild($("div", { class: "banner fail" }, [$("b", { text: "No reading. " }), err.error || "The reader did not answer.", err.raw ? $("details", null, [$("summary", { text: "What the model replied" }), $("pre", { class: "smt open", text: err.raw })]) : null]));
@@ -688,17 +712,19 @@ function viewWorkbench() {
             $("li", { text: "Three checks that use no model compare the terms with the text, and a fourth replays what is already posted against them. You confirm the terms before the gate runs on them." })])]));
         if (!live && Engine.state.kind === null && Engine.state.state !== "off") rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Looking for a reader"]));
         else if (!live) rpane.appendChild($("div", { class: "banner " + (has && !saved ? "hold" : "info") }, [$("b", { text: "This page has no language model. " }),
-          Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, run the page on your computer with make ui and an API key."]));
+          Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, use your own API key below, or run the page on your computer with make ui."]));
+        if (!live && Engine.state.state !== "off" && Engine.state.kind !== null) rpane.appendChild(keyBox());
         else rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "Reading sends the text to the Anthropic API. " }), "This demo is for made-up contracts: do not paste a confidential one. The server keeps no copy of the text."]));
         rpane.appendChild(prompt); return;
       }
       if (!live && !savedFor() && (!r || src.readText !== src.text)) rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "This page has no language model, so it cannot read this text. " }),
         Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") : "It shows saved readings of the samples as they are. The checks below still run on whatever you change."]));
+      if (!live && Engine.state.state !== "off" && (!r || src.readText !== src.text || byoKey)) rpane.appendChild(keyBox());
       /* how these terms got here */
       if (r) {
         var u = r.usage || {}, tin = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
         var how = r.saved ? "Saved reading by " + modelLabel(r.model) + ", " + r.saved + (r.at ? " on " + nice(String(r.at).slice(0, 10)) : "") + ". This page has no model, so it shows a reading made earlier of exactly this text."
-          : "Read by " + modelLabel(r.model) + (r.latency_s != null ? " in " + r.latency_s + " seconds" : "") + (tin ? " · " + tin.toLocaleString("en-US") + " tokens in, " + (u.output_tokens || 0).toLocaleString("en-US") + " out" : "") + (r.cost_usd != null ? " · $" + (+r.cost_usd).toFixed(4) : "") + ".";
+          : "Read by " + modelLabel(r.model) + (r.latency_s != null ? " in " + r.latency_s + " seconds" : "") + (tin ? " · " + tin.toLocaleString("en-US") + " tokens in, " + (u.output_tokens || 0).toLocaleString("en-US") + " out" : "") + (r.cost_usd != null ? " · $" + (+r.cost_usd).toFixed(4) : "") + (r.via === "browser" ? ", called from this browser with your own key" : "") + ".";
         rpane.appendChild($("p", { class: "rvmeta" }, [how, r.same && !src.edited ? " The reading gives the same terms that were here before." : "", src.edited ? " The terms have been edited by hand since." : "", src.readText !== null && src.readText !== src.text ? " The text has been edited since it was read." : ""]));
       } else rpane.appendChild($("p", { class: "rvmeta", text: "These terms were typed in, not read from this text. The checks below compare them with it." }));
       /* the checks */

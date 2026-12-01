@@ -70,7 +70,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         kind = self.path.split("?", 1)[0][len("/api/"):] if self.path.startswith("/api/") else ""
-        if not self._local() or kind not in ("rules", "run", "replay", "check", "read"):
+        if not self._local() or kind not in ("rules", "run", "replay", "check", "read", "request", "parsed"):
             return self._json(404, '{"ok": false, "error": "No such call."}')
         # a JSON content type means another site's page cannot send this without asking first
         if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
@@ -82,7 +82,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if size < 0 or size > MAX_BODY:
             return self._json(413, '{"ok": false, "error": "The request is too large."}')
         body = self.rfile.read(size).decode("utf-8", "replace")
-        if kind in ("check", "read"):       # no solver here, and a read can take a while: do not hold the lock
+        if kind in ("check", "read", "request", "parsed"):       # no solver here, and a read can take a while: do not hold the lock
             out = reader.handle(kind, body)
         else:
             with LOCK:

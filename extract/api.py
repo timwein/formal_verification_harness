@@ -5,6 +5,10 @@
                      percentage and date in the text used by a term. Also where in the text each
                      figure is stated, so the page can show it beside the term.
     read(request)    one model call (extract/agent.py): contract text in, terms out, then check().
+    request(request) the request read() would send, for a page that makes the model call itself:
+                     where there is no server holding a key, a visitor can supply their own and
+                     their browser sends this request straight to the Anthropic API.
+    parsed(request)  what read() does after the model call: the API's reply in, terms and checks out.
     info()           whether read() can run here, with which models and under what spending limit.
 
 A check request is {"terms": ..., "text": "..."}; a read request is {"text": "...", "model": "..."}.
@@ -169,6 +173,73 @@ def check(req: Dict[str, Any]) -> Dict[str, Any]:
 
 # ---- read ----------------------------------------------------------------------------------------
 
+EFFORT = "medium"        # as experiments/llm.py sends, so a reading here is the kind the experiment measured
+# USD per million tokens (input, output, cache read), for the cost shown beside a reading made in the
+# browser. The same figures as experiments/llm.py, which the copy of this file in a browser tab cannot import.
+_PRICES = {"claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-sonnet-5-5": (2.00, 10.00, 0.10), "claude-opus-5-5": (4.00, 20.00, 0.20)}
+
+
+def _validate(req: Dict[str, Any]):
+    text, model = req.get("text"), req.get("model") or DEFAULT_MODEL
+    if not isinstance(text, str) or not text.strip():
+        return None, None, "There is no contract text to read."
+    if len(text) > MAX_TEXT:
+        return None, None, "This text is %s characters; the reader takes up to %s." % (format(len(text), ","), format(MAX_TEXT, ","))
+    if model not in [m["id"] for m in MODELS]:
+        return None, None, "Unknown model %r." % model
+    return text, model, None
+
+
+def request(req: Dict[str, Any]) -> Dict[str, Any]:
+    """The Messages API request for reading this text: the same prompt, limits and effort as read()."""
+    text, model, why = _validate(req)
+    if why:
+        return {"ok": False, "error": why}
+    system = agent.system_prompt()
+    return {"ok": True, "system_sha256": sha256(system), "text_sha256": sha256(text),
+            "body": {"model": model, "max_tokens": MAX_OUTPUT_TOKENS,
+                     "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                     "messages": [{"role": "user", "content": text}], "output_config": {"effort": EFFORT}}}
+
+
+def parsed(req: Dict[str, Any]) -> Dict[str, Any]:
+    """Terms and checks from the API's reply to request(). `response` is the reply as JSON."""
+    text, model, why = _validate(req)
+    if why:
+        return {"ok": False, "error": why}
+    msg = req.get("response")
+    if not isinstance(msg, dict) or not isinstance(msg.get("content"), list):
+        err = (msg or {}).get("error") if isinstance(msg, dict) else None
+        detail = err.get("message") if isinstance(err, dict) else None
+        return {"ok": False, "error": "The model call failed%s" % (" (%s)." % str(detail)[:300] if detail else ".")}
+    u = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
+    usage = {k: int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")}
+    pin, pout, pread = _PRICES[model]
+    cost = (usage["input_tokens"] * pin + usage["cache_creation_input_tokens"] * pin * 1.25
+            + usage["cache_read_input_tokens"] * pread + usage["output_tokens"] * pout) / 1e6
+    output = "".join(b.get("text") or "" for b in msg["content"] if isinstance(b, dict) and b.get("type") == "text")
+    rec = {"ok": msg.get("stop_reason") == "end_turn", "output": output, "usage": usage, "cost_usd": round(cost, 6),
+           "latency_s": req.get("latency_s"), "stop_reason": msg.get("stop_reason"), "model_served": msg.get("model")}
+    return _finish(rec, text, model, sha256(text), via="browser")
+
+
+def _finish(rec: Dict[str, Any], text: str, model: str, text_sha: str, via: str) -> Dict[str, Any]:
+    """From a completed model call to terms and their checks. Shared by read() and parsed()."""
+    system = agent.system_prompt()
+    reading = {"model": model, "model_served": rec.get("model_served") or model, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "latency_s": rec.get("latency_s"), "cost_usd": rec.get("cost_usd", 0.0), "usage": rec.get("usage") or {},
+               "stop_reason": rec.get("stop_reason"), "system_sha256": sha256(system), "text_sha256": text_sha, "via": via}
+    if not rec.get("ok"):
+        why = {"refusal": "The model declined to read this text.", "max_tokens": "The model's reply was cut off before it finished."}.get(
+            rec.get("stop_reason"), "The model call failed (%s)." % (rec.get("error") or rec.get("stop_reason") or "no reply"))
+        return {"ok": False, "error": why, "reading": reading}
+    terms, why = agent.parse(rec.get("output") or "")
+    if terms is None:
+        return {"ok": False, "error": "The model's reply could not be read as terms (%s)." % why, "reading": reading,
+                "raw": (rec.get("output") or "")[:RAW_LIMIT]}
+    return {"ok": True, "terms": terms, "reading": reading, "check": check({"terms": terms, "text": text})}
+
+
 def _credentials() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
                 or os.path.isdir(os.path.expanduser("~/.config/anthropic")))
@@ -221,13 +292,9 @@ def read(req: Dict[str, Any], call: Optional[Callable[..., Dict[str, Any]]] = No
     """Read a contract: one model call with the extraction prompt, then the no-model checks.
 
     `call` and `guard` are for tests; by default the call goes to the model and the guard is this run's."""
-    text, model = req.get("text"), req.get("model") or DEFAULT_MODEL
-    if not isinstance(text, str) or not text.strip():
-        return {"ok": False, "error": "There is no contract text to read."}
-    if len(text) > MAX_TEXT:
-        return {"ok": False, "error": "This text is %s characters; the reader takes up to %s." % (format(len(text), ","), format(MAX_TEXT, ","))}
-    if model not in [m["id"] for m in MODELS]:
-        return {"ok": False, "error": "Unknown model %r." % model}
+    text, model, why = _validate(req)
+    if why:
+        return {"ok": False, "error": why}
     if call is None:
         st = status()
         if not st["available"]:
@@ -244,18 +311,7 @@ def read(req: Dict[str, Any], call: Optional[Callable[..., Dict[str, Any]]] = No
                                       % (guard.used - start, worst, guard.cap - start)}
     meta = {"experiment": "workbench", "arm": "read", "text_sha256": sha256(text), "text_chars": len(text)}
     rec = (call or _call_model)(model, text, meta, guard)
-    reading = {"model": model, "model_served": rec.get("model_served") or model, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-               "latency_s": rec.get("latency_s"), "cost_usd": rec.get("cost_usd", 0.0), "usage": rec.get("usage") or {},
-               "stop_reason": rec.get("stop_reason"), "system_sha256": sha256(system), "text_sha256": meta["text_sha256"]}
-    if not rec.get("ok"):
-        why = {"refusal": "The model declined to read this text.", "max_tokens": "The model's reply was cut off before it finished."}.get(
-            rec.get("stop_reason"), "The model call failed (%s)." % (rec.get("error") or rec.get("stop_reason") or "no reply"))
-        return {"ok": False, "error": why, "reading": reading}
-    terms, why = agent.parse(rec.get("output") or "")
-    if terms is None:
-        return {"ok": False, "error": "The model's reply could not be read as terms (%s)." % why, "reading": reading,
-                "raw": (rec.get("output") or "")[:RAW_LIMIT]}
-    return {"ok": True, "terms": terms, "reading": reading, "check": check({"terms": terms, "text": text})}
+    return _finish(rec, text, model, meta["text_sha256"], via="server")
 
 
 def info() -> Dict[str, Any]:
@@ -263,7 +319,7 @@ def info() -> Dict[str, Any]:
 
 
 def handle(kind: str, body: str) -> str:
-    """One call from the page: kind is "check", "read" or "reader"; body and the answer are JSON text."""
+    """One call from the page: kind is "check", "read", "request", "parsed" or "reader"; body and the answer are JSON text."""
     try:
         if kind == "reader":
             return json.dumps(info())
@@ -274,6 +330,10 @@ def handle(kind: str, body: str) -> str:
             return json.dumps(check(req))
         if kind == "read":
             return json.dumps(read(req))
+        if kind == "request":
+            return json.dumps(request(req))
+        if kind == "parsed":
+            return json.dumps(parsed(req))
         return json.dumps({"ok": False, "error": "Unknown call %r." % kind})
     except Exception as exc:  # never let a bad request take the server down
         return json.dumps({"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)})
