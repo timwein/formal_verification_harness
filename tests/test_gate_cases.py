@@ -723,6 +723,46 @@ def test_brief_level_drops_the_added_guards():
     assert {o["id"].split("[")[0] for o in v["certificate"]["obligations"]} >= {"EX-FP-1", "EX-FP-2", "FP-1"}
 
 
+def test_tm_contract_with_no_cap():
+    """A time-and-materials contract need not have a cap (the first real contract shortlisted has none).
+    The rate and timecard rules still apply; the cap rules have nothing to say."""
+    from generator import oracle as O
+    from generator import reference as R
+    nocap = tm_terms()
+    nocap["clauses"] = [c for c in nocap["clauses"] if c["type"] != "billing_cap"]
+    h = tm_history()
+    v = expect(G.check(nocap, h, tm_prior(), action("2026-07-31", *july_run())), "PASS")
+    assert not any(o["invariant"] == "TM-2" for o in v["obligations"])
+    # billing far beyond what a cap would have allowed is fine, and a wrong rate is still caught
+    expect(G.check(nocap, h, tm_prior(already=900 * K), action("2026-07-31", *july_run())), "PASS")
+    expect(G.check(nocap, h, tm_prior(), action("2026-07-31", *july_run(20000))), "FAIL", invariant="TM-1")
+    # the exactness rule loses its "unless the cap leaves no room"
+    events, lines = july_run()
+    events[0]["items"].pop()
+    lines[0]["amount"] = events[0]["items"][0]["amount"]
+    v = expect(G.check(nocap, h, tm_prior(), action("2026-07-31", events, lines), library=EXACT), "FAIL", invariant="EX-TM-1")
+    assert "no cap to hold it back" in " ".join(c["text"] for c in v["counterexamples"])
+    expect(G.check(nocap, h, tm_prior(), action("2026-07-31", *july_run()), library=EXACT), "PASS")
+    # a re-plan has no cap to stay under, so no forward cap obligation is raised
+    plan = action("2026-07-31", kind="replan", plan={"assignments": h["assignments"]})
+    v = expect(G.check(nocap, h, tm_prior(), plan), "PASS")
+    assert not any(o["id"].startswith("FW-TM-1") for o in v["obligations"])
+    capped = expect(G.check(tm_terms(), h, tm_prior(), plan), "FAIL", invariant="TM-2")
+    assert any(o["id"].startswith("FW-TM-1") for o in capped["obligations"])
+    # a change order that introduces a cap where there was none is not something the library has a rule for
+    co = {"id": "CO-7", "signed_date": "2026-07-31", "effective_date": "2026-08-01", "ops": [{"op": "set_cap", "amount": 50 * K}]}
+    v = expect(G.check(nocap, h, tm_prior(), action("2026-07-31", kind="change_request", change_order=co)), "UNKNOWN", reason="uncovered")
+    assert "a cap introduced by change order" in v["unknown"]["uncovered"][0]
+    # every month-end posting the simulator makes for the capless contract is certified, at every level
+    ledger = O.simulate(nocap, h)
+    points = R.month_points(ledger)
+    assert points, "the simulator posted nothing"
+    for lib in (BRIEF, None, EXACT):
+        for as_of in points:
+            a = R.billing_action("DEMO-TM", ledger, as_of)
+            expect(G.check(nocap, h, R.prior_ledger(ledger, as_of), a, library=lib), "PASS")
+
+
 # ---------------------------------------------------------------------------
 # E. What a proof cannot supply: a signature on a change order, and who confirmed the terms
 # ---------------------------------------------------------------------------
@@ -873,6 +913,20 @@ def test_page_api_adds_nothing_to_the_gate():
             assert v["certificate"]["certificate_id"] == direct["certificate"]["certificate_id"]
             scripts = {o["id"]: o["smt2_sha256"] for o in listed["obligations"]}
             assert all(scripts[r["id"]] == r["smt2_sha256"] for r in direct["certificate"]["obligations"])
+    # replay: the months already on the ledger, put to the gate again under the terms
+    full = {"schema": "ledger/1", "billing_events": FP_PRIOR["billing_events"] + [ev("BE-3", "2026-07-22", ms_item("BEI-3", "M3", 40 * K))],
+            "recognition": FP_PRIOR["recognition"] + [line("RT-3", "2026-07", 40 * K, type="milestone", milestone="M3")]}
+    h3 = fp_history(*M12, ("M3", "2026-07-22"))
+    good = json.loads(api.handle("replay", json.dumps({"terms": fp_terms(), "history": h3, "ledger": full})))
+    assert good["ok"] and good["has_postings"] and good["rejected"] == 0 and len(good["months"]) >= 3, good
+    assert all(m["result"] == "PASS" for m in good["months"]), good["months"]
+    misread = fp_terms()
+    misread["clauses"][1]["items"][2]["amount"] = 14 * K      # M3 read as $14,000, not $40,000
+    bad = json.loads(api.handle("replay", json.dumps({"terms": misread, "history": h3, "ledger": full})))
+    assert bad["ok"] and bad["rejected"] >= 1 and "July 2026" in bad["findings"][-1]["text"], bad
+    empty = json.loads(api.handle("replay", json.dumps({"terms": fp_terms(), "history": h3, "ledger": {}})))
+    assert empty["ok"] and not empty["has_postings"] and empty["months"] == []
+    assert json.loads(api.handle("replay", "{}"))["ok"] is False
     for bad in ("{}", "not json", "[]", json.dumps({"terms": {"shape": "fixed_price"}, "action": {}})):
         assert json.loads(api.handle("rules", bad))["ok"] is False and json.loads(api.handle("run", bad))["ok"] is False
     assert json.loads(api.handle("info", ""))["gate_version"] == G.GATE_VERSION

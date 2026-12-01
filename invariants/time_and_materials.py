@@ -1,4 +1,4 @@
-"""Time-and-materials contracts with a billing cap.
+"""Time-and-materials contracts, with or without a billing cap.
 
 From the brief:
   TM-1  Each billed line equals hours times the rate-card rate for that role on that date
@@ -144,7 +144,7 @@ def ledger(ctx: Ctx) -> List[Obligation]:
                               "more than once." % (tid, hrs(total), ", ".join(i["id"] for i in mine), hrs(billed_q)),
                               added=True))
 
-    for day in sorted({r["day"] for r in ctx.items if r["new"] and r["i"].get("category") == "Timecard"}):  # TM-2
+    for day in sorted({r["day"] for r in ctx.items if r["new"] and r["i"].get("category") == "Timecard"} if ctx.has_cap else ()):  # TM-2
         cum = Sum([IntVal(x["i"]["amount"]) for x in ctx.items_of("Timecard") if x["day"] <= day])
         cap = ctx.cap(day)
         within = cum <= cap
@@ -257,7 +257,7 @@ def forward(ctx: Ctx) -> List[Obligation]:
     ctx.notes.append("Each assigned person logs between zero and their scheduled hours in every period, and every "
                      "approved hour is billed at the rate in effect on the day it is worked.")
 
-    runs = sorted({hi for hi, _ in seg_terms})
+    runs = sorted({hi for hi, _ in seg_terms}) if ctx.has_cap else []    # no cap, nothing to stay under
     for run in runs:
         cum4 = Sum([IntVal(base4)] + [t for hi, t in seg_terms if hi <= run])
         cap = ctx.cap(run)

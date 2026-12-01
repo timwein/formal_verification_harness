@@ -502,7 +502,7 @@ function viewWorkbench() {
 
   /* the contract's text and the reading of it */
   var src = blankSrc(), strip = $("div", { class: "srcs" }), provEl = $("span", { class: "prov" }), checkNo = 0, checkTimer = null, dlg = null;
-  function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null }; }
+  function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null, replay: null }; }
   function slimSrc() { var keep = src.text.length <= 60000; return { text: keep ? src.text : "", sample: keep ? src.sample : null, linked: keep && src.linked, reading: src.reading, edited: src.edited, confirmed: src.confirmed }; }
   /* A reading counts as confirmed only with a name, and only for the exact terms that were confirmed
      (the gate checks the hash again). Editing a term afterwards clears the confirmation. */
@@ -520,20 +520,27 @@ function viewWorkbench() {
   function checkLine(c) {
     if (!c) return "Checking the terms against the text";
     if (!c.ok) return "The terms could not be checked against the text";
-    return c.open ? c.open + " finding" + (c.open === 1 ? "" : "s") + " when the terms are checked against the text" : "The terms agree with the text";
+    var back = src.replay && src.replay.ok && src.replay.rejected ? "; " + src.replay.rejected + " month" + (src.replay.rejected === 1 ? "" : "s") + " already posted would be rejected under them" : "";
+    return (c.open ? c.open + " finding" + (c.open === 1 ? "" : "s") + " when the terms are checked against the text" : "The terms agree with the text") + back;
   }
+  function openCount() { var c = src.linked ? src.check : null; return (c && c.ok ? c.open : 0) + (src.replay && src.replay.ok ? src.replay.rejected : 0); }
+  function posted() { return ((I.ledger.billing_events || []).length + (I.ledger.recognition || []).length) > 0; }
   /* The no-model checks on the terms as they stand against the text. Runs after every change to either. */
   function recheck() {
     clearTimeout(checkTimer);
-    if (!src.text.trim() || !src.linked) { checkNo++; src.check = null; drawStrip(); if (dlg) dlg.draw(); return; }
+    if (!src.text.trim() || !src.linked) { checkNo++; src.check = null; src.replay = null; drawStrip(); if (dlg) dlg.draw(); return; }
     checkTimer = setTimeout(function () {
       var mine = ++checkNo;
       Engine.call("check", { terms: I.terms, text: src.text }).then(function (res) { if (mine !== checkNo) return; src.check = res; drawStrip(); if (dlg) dlg.draw(); });
+      /* the fourth check needs the gate: every month already posted, put to it again under these terms */
+      if (!posted()) { src.replay = { ok: true, has_postings: false, months: [], rejected: 0, findings: [] }; return; }
+      src.replay = null;
+      Engine.call("replay", { terms: I.terms, history: I.history, ledger: I.ledger, level: level }).then(function (res) { if (mine !== checkNo) return; src.replay = res; drawStrip(); if (dlg) dlg.draw(); });
     }, 220);
   }
   function drawStrip() {
     var has = !!src.text.trim(), r = src.reading, c = src.linked ? src.check : null, un = unconfirmed(), title, sub, label;
-    var open = !!(c && (!c.ok || c.open));
+    var open = !!(c && (!c.ok || openCount()));
     if (r) {
       title = "Read from the contract text by " + modelLabel(r.model) + (src.edited ? ", then edited" : "");
       sub = (un ? (src.edited && !src.confirmed ? "Edited since it was read: not confirmed by a person. " : "Not confirmed by a person. ") : "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
@@ -601,7 +608,7 @@ function viewWorkbench() {
         confirming = false;
         if (!res.ok || !res.hashes) { err = { error: "These terms could not be confirmed: " + (res.error || "the gate did not answer.") }; draw(true); return; }
         try { localStorage.setItem("proof-gate-confirmer", name); } catch (e) {}
-        src.confirmed = { by: name, at: Date.now(), terms_sha256: res.hashes.terms, open: src.check && src.check.ok ? src.check.open : null };
+        src.confirmed = { by: name, at: Date.now(), terms_sha256: res.hashes.terms, open: src.check && src.check.ok ? openCount() : null };
         close();
       });
     }
@@ -670,7 +677,7 @@ function viewWorkbench() {
       var prompt = $("details", null, [$("summary", { text: "What the model is told" }), $("p", { class: "small", text: "This prompt and the contract text are all the model sees. It holds the terms format and nothing about how terms are billed or checked." }),
         $("pre", { class: "smt open rdprompt", text: RD.prompt || "" }), $("div", { class: "small mono", text: "sha256 " + (RD.prompt_sha256 || "") })]);
       if (busy) {
-        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: "One model call on this computer's API key. Then three checks that use no model." })]));
+        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: "One model call on this computer's API key. Then four checks that use no model." })]));
         rpane.appendChild(prompt); return;
       }
       if (err) rpane.appendChild($("div", { class: "banner fail" }, [$("b", { text: "No reading. " }), err.error || "The reader did not answer.", err.raw ? $("details", null, [$("summary", { text: "What the model replied" }), $("pre", { class: "smt open", text: err.raw })]) : null]));
@@ -678,7 +685,7 @@ function viewWorkbench() {
         var has = !!src.text.trim(), saved = savedFor();
         rpane.appendChild($("div", { class: "rdintro" }, [$("div", { class: "ot", text: has ? "Not read yet" : "No contract text yet" }),
           $("ol", null, [$("li", { text: "Paste a contract on the left, or load a sample." }), $("li", { text: "A model reads it into the terms the gate uses: amounts, dates, rates, milestones, change orders." }),
-            $("li", { text: "Three checks that use no model compare the terms with the text. You confirm the terms before the gate runs on them." })])]));
+            $("li", { text: "Three checks that use no model compare the terms with the text, and a fourth replays what is already posted against them. You confirm the terms before the gate runs on them." })])]));
         if (!live && Engine.state.kind === null && Engine.state.state !== "off") rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Looking for a reader"]));
         else if (!live) rpane.appendChild($("div", { class: "banner " + (has && !saved ? "hold" : "info") }, [$("b", { text: "This page has no language model. " }),
           Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, run the page on your computer with make ui and an API key."]));
@@ -711,6 +718,13 @@ function viewWorkbench() {
           })));
           rpane.appendChild(box);
         });
+        var rp = src.replay, rbox = $("div", { class: "rdchk" + (rp && rp.ok && rp.rejected ? " hold" : "") }), rn = rp && rp.ok ? rp.months.length : 0;
+        rbox.appendChild($("div", { class: "rdck" }, [!rp ? $("span", { class: "spin" }) : !rp.ok || !rp.has_postings ? glyph("hold") : glyph(rp.rejected ? "hold" : "pass"), $("span", { class: "rdct", text: "Entries already posted still pass the gate under these terms" }),
+          $("span", { class: "rdcn", text: !rp ? "checking" : !rp.ok ? "could not run" : !rp.has_postings ? "nothing posted" : rp.rejected ? rp.rejected + " of " + rn + " month" + (rn === 1 ? "" : "s") + " rejected" : rn + " month" + (rn === 1 ? "" : "s") + " hold" })]));
+        if (rp && rp.ok && rp.rejected) rbox.appendChild($("ul", null, rp.findings.map(function (f) { return $("li", null, [$("span", { text: f.text }), f.detail ? $("div", { class: "small", text: nice(f.detail) }) : null]); })));
+        if (rp && !rp.ok) rbox.appendChild($("div", { class: "small", style: "padding:0 12px 10px", text: rp.error || "" }));
+        rpane.appendChild(rbox);
+        rpane.appendChild($("p", { class: "small rdnote", text: "The fourth check uses the gate, not the text: it replays each month under Already posted against these terms (" + level + " rules). A month that would now be rejected means a term was misread or the posting was wrong. " }));
         rpane.appendChild($("p", { class: "small rdnote", text: "The checks use no model and no answer key. " + (T.misreadings ? "In this project's test they caught " + T.caught + " of " + T.misreadings + " planted misreadings and raised " + (T.false_alarms ? T.false_alarms : "no") + " false alarm on " + T.correct_readings + " correct readings, all of made-up contracts. " : "") + "They do not catch a wrong choice between two readings the text supports. A real contract also states figures that are not billing terms, and the third check will list those." }));
       }
       /* the terms, value by value */
@@ -737,7 +751,7 @@ function viewWorkbench() {
     }
     function drawFoot() {
       foot.textContent = "";
-      var un = unconfirmed(), c = src.linked ? src.check : null, n = c && c.ok ? c.open : 0;
+      var un = unconfirmed(), n = openCount();
       foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them. Your name goes on every certificate made from them, as you type it: it is not verified." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
         : src.reading ? "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". Changing a term afterwards means confirming again." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
       var btns = $("span", { class: "rdbtns" }, [$("button", { type: "button", class: "btn", text: un ? "Close without confirming" : "Close", onclick: close })]);
@@ -753,7 +767,7 @@ function viewWorkbench() {
     }
     function draw(all) { drawBar(); if (all || !editing) drawText(); drawRead(); drawFoot(); }
 
-    el.appendChild($("div", { class: "rdh" }, [$("div", null, [$("h2", { id: "rd-title", text: "Read a contract" }), $("p", { text: "Contract text in, terms out: one model call, three checks with no model, then your confirmation." })]),
+    el.appendChild($("div", { class: "rdh" }, [$("div", null, [$("h2", { id: "rd-title", text: "Read a contract" }), $("p", { text: "Contract text in, terms out: one model call, four checks with no model, then your confirmation." })]),
       $("button", { type: "button", class: "xbtn", title: "Close", "aria-label": "Close", onclick: close }, [icon("cross", 14)])]));
     el.appendChild(bar); el.appendChild($("div", { class: "rdtabs" }, [tabs2.el]));
     el.appendChild($("div", { class: "rdbody" }, [$("section", { class: "rdp t" }, [thead, tpane]), $("section", { class: "rdp r" }, [$("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "What was read" })]), rpane])]));
@@ -771,7 +785,7 @@ function viewWorkbench() {
   var CARDS = [
     ["terms", "Contract", "doc", function () { var t = I.terms, c = function (x) { return clauseOf(I, x); }, n;
       if (t.shape === "fixed_price") { n = ((c("milestones") || {}).items || []).length; return "Fixed price · " + money((c("fixed_fee") || {}).total || 0) + " · " + n + " milestone" + (n === 1 ? "" : "s"); }
-      if (t.shape === "time_and_materials") { n = ((c("rate_card") || {}).rates || []).length; return "Time and materials · cap " + money((c("billing_cap") || {}).amount || 0) + " · " + n + " role" + (n === 1 ? "" : "s"); }
+      if (t.shape === "time_and_materials") { n = ((c("rate_card") || {}).rates || []).length; return "Time and materials · " + (c("billing_cap") ? "cap " + money(c("billing_cap").amount || 0) : "no cap") + " · " + n + " role" + (n === 1 ? "" : "s"); }
       if (t.shape === "retainer") return "Retainer · " + money((c("retainer") || {}).monthly_fee || 0) + " a month";
       return words(t.shape); }],
     ["history", "Facts so far", "clock", function () { var h = I.history, out = []; [["approvals", "approval"], ["claims", "claim"], ["determinations", "decision"], ["assignments", "assignment"], ["timecards", "timecard"]].forEach(function (x) { var n = (h[x[0]] || []).length; if (n) out.push(n + " " + x[1] + (n === 1 ? "" : "s")); }); return out.join(" · ") || "Nothing recorded yet"; }],
@@ -863,6 +877,7 @@ function viewWorkbench() {
     try { var id = I.terms.contract_id; I.history.contract_id = id; I.action.contract_id = id; I.action.action_id = id + "@" + I.action.as_of; } catch (e) {}
     refreshHeads(); if (stale !== was) { drawResult(); drawRules(false); }
     if (key === "terms") { if (src.reading) { src.edited = true; if (src.confirmed) { src.confirmed = null; drawResult(); } } recheck(); }
+    else if (key !== "action") recheck();       // the replay check also depends on the facts and the ledger
     clearTimeout(timer); timer = setTimeout(preview, 180);
   }
   function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level, provenance: provenance() }; }
@@ -872,7 +887,7 @@ function viewWorkbench() {
     var mine = ++askNo;
     Engine.call("rules", request()).then(function (res) { if (mine !== askNo) return; rules = res; drawRules(true); refreshHeads(); });
   }
-  var levelPick = segmented(["Brief", "Curated", "Exact"], function (i) { level = ["brief", "curated", "exact"][i]; if (verdict && verdict.res) stale = true; drawResult(); preview(); }, "Rule set");
+  var levelPick = segmented(["Brief", "Curated", "Exact"], function (i) { level = ["brief", "curated", "exact"][i]; if (verdict && verdict.res) stale = true; drawResult(); preview(); recheck(); }, "Rule set");
   levelPick.set(1);
   levelPick.el.title = "Brief: only the rules in the build brief. Curated: plus guards such as no double billing. Exact: plus rules that what is due is posted in full when due.";
   function drawRules(fresh) {

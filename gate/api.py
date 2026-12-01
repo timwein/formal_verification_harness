@@ -2,6 +2,9 @@
 
     rules(request)   what the library would have to prove for these inputs. Nothing is solved.
     run(request)     the gate's verdict, with the SMT-LIB script of every obligation it proved.
+    replay(request)  a check on the terms themselves: would each month already on the ledger still
+                     pass the gate under them? A month that would now be rejected points at a
+                     misread term (or at a wrong posting). No model and no answer key.
     info()           versions of the gate, the library and the prover.
 
 A request is {"terms": ..., "history": ..., "ledger": ..., "action": ..., "level": "curated",
@@ -20,6 +23,7 @@ import json
 import sys
 from typing import Any, Dict, List
 
+from core import dates as D
 from core.io import sha256
 from gate import gate as G
 from invariants import smt
@@ -140,8 +144,58 @@ def run(req: Dict[str, Any]) -> Dict[str, Any]:
             "hashes": _hashes(terms, history, ledger, action)}
 
 
+REPLAY_MONTHS = 36      # the most recent months replayed in one call
+
+
+def replay(req: Dict[str, Any]) -> Dict[str, Any]:
+    """Each month already on the ledger, put to the gate again under these terms.
+
+    The ledger is cut at each month end: what was posted before that month is the prior ledger and
+    that month's entries are the action. FAIL (or terms the gate cannot read) counts as rejected;
+    UNKNOWN does not, because a term the library has no rule for is not evidence of a misreading.
+    """
+    terms = req.get("terms")
+    if not isinstance(terms, dict) or not isinstance(terms.get("clauses"), list) or not isinstance(terms.get("shape"), str):
+        return {"ok": False, "error": "The contract needs a shape and a list of clauses."}
+    history = req.get("history") if isinstance(req.get("history"), dict) else {}
+    ledger = req.get("ledger") if isinstance(req.get("ledger"), dict) else {}
+    level = req.get("level") or "curated"
+    if level not in LEVELS:
+        return {"ok": False, "error": "Unknown rule set %r." % level}
+    library = Library(level=level)
+    try:
+        events = [e for e in ledger.get("billing_events") or [] if isinstance(e.get("date"), str)]
+        lines = [ln for ln in ledger.get("recognition") or [] if isinstance(ln.get("period"), str)]
+        months = sorted({D.month_of(e["date"]) for e in events} | {ln["period"] for ln in lines})
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        return {"ok": False, "error": "The ledger could not be read (%s: %s)." % (type(exc).__name__, exc)}
+    out: Dict[str, Any] = {"ok": True, "level": level, "has_postings": bool(months), "months": [], "rejected": 0, "findings": [],
+                           "skipped_earlier_months": max(0, len(months) - REPLAY_MONTHS)}
+    for m in months[-REPLAY_MONTHS:]:
+        row: Dict[str, Any] = {"month": m, "label": m}
+        try:
+            first, last = D.month_start(m), D.month_end(m)
+            row["label"] = D.month_label(m)
+            prior = {"schema": "ledger/1", "billing_events": [e for e in events if e["date"] < first],
+                     "recognition": [ln for ln in lines if ln["period"] < m]}
+            action = {"schema": "action/1", "action_id": "replay@%s" % last, "contract_id": terms.get("contract_id"),
+                      "type": "billing_schedule", "as_of": last,
+                      "post": {"billing_events": [e for e in events if first <= e["date"] <= last],
+                               "recognition": [ln for ln in lines if ln["period"] == m]}}
+            v = G.check(terms, history, prior, action, library=library)
+            row.update(result=v["result"], reason=v["reason"], texts=[c["text"] for c in v["counterexamples"]][:3])
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+            row.update(result="ERROR", reason="unreadable", texts=["The gate could not read this month under these terms (%s)." % type(exc).__name__])
+        out["months"].append(row)
+        if row["result"] in ("FAIL", "ERROR"):
+            out["rejected"] += 1
+            out["findings"].append({"text": "The entries posted for %s would be rejected under these terms." % row["label"],
+                                    "detail": row["texts"][0] if row["texts"] else "", "month": m})
+    return out
+
+
 def handle(kind: str, body: str) -> str:
-    """One call from the page: kind is "info", "rules" or "run"; body and the answer are JSON text."""
+    """One call from the page: kind is "info", "rules", "run" or "replay"; body and the answer are JSON text."""
     try:
         if kind == "info":
             return json.dumps(info())
@@ -152,6 +206,8 @@ def handle(kind: str, body: str) -> str:
             return json.dumps(rules(req))
         if kind == "run":
             return json.dumps(run(req))
+        if kind == "replay":
+            return json.dumps(replay(req))
         return json.dumps({"ok": False, "error": "Unknown call %r." % kind})
     except Exception as exc:  # never let a bad request take the engine down
         return json.dumps({"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)})

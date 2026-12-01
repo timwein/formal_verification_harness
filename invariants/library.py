@@ -102,8 +102,11 @@ class Library:
         cos = [co for co in terms.get("change_orders", []) if co["signed_date"] <= action["as_of"]]
         if action.get("change_order"):
             cos = cos + [action["change_order"]]
+        capless = terms["shape"] == "time_and_materials" and not any(c["type"] == "billing_cap" for c in terms["clauses"])
         for co in cos:
             for op in co["ops"]:
+                if capless and op["op"] == "set_cap":
+                    out.append("a cap introduced by change order on a contract that has none (%s)" % co["id"])
                 if op["op"] not in mod.OPS:
                     out.append("change-order operation '%s' (%s)" % (op["op"], co["id"]))
                 elif op["op"] in ("set_retainer", "set_rollover_limit", "set_overage_rate") and not co["effective_date"].endswith("-01"):
