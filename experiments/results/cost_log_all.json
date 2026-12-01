@@ -271,8 +271,8 @@
       "since_h1": true
     }
   ],
-  "total_usd": 144.26993099999999,
-  "since_h1_usd": 90.97444999999999,
-  "cap_since_h1_usd": 120.0,
-  "note": "Two caps were approved for the work after H1: $120 in the main session and $75 in the forked session, which the user then stopped."
+  "total_usd": 144.269931,
+  "since_h1_usd": 90.97445,
+  "cap_since_h1_usd": 190.0,
+  "note": "Two caps were approved for the work after H1: $120 in the main session and $75 in the forked session, which the user then stopped. On 1 Dec 2026 the main cap was raised to $190 for more judge seeds, a stronger adversary and the real contracts."
 }

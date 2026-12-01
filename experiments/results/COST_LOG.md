@@ -17,7 +17,7 @@
 | H4: adversary against z3_unknown_open_terms | 74 | 18 | $2.23 |
 | H4: adversary against z3_unknown_terms_locked | 144 | 5 | $4.33 |
 | Contracts read in the demo page's workbench | 11 | 0 | $0.08 |
-| **Total since H1 (cap $120)** | | | **$90.97** |
+| **Total since H1 (cap $190)** | | | **$90.97** |
 | **Total, everything** | | | **$144.27** |
 
 ## By model

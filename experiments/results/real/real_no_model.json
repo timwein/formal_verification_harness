@@ -1,0 +1,118 @@
+{
+  "contracts": [
+    {
+      "slug": "blue-shield-mcorp-2012",
+      "title": "MCorp Consulting and Blue Shield of California, 2012",
+      "shape": "fixed_price",
+      "terms_sha256": "45e31bd160fd91b22169a9d8b1ef096799b177a9bb6ce2573ec4ad25629ec274",
+      "consistency": [],
+      "text": {
+        "chars": 52853,
+        "sha256": "4d43b9e287fdf62dfbcf2ea7ce4682b0644198770407e3feaa4ae041ae0b8a3e"
+      },
+      "not_in_text": [],
+      "in_text_unused": {
+        "count": 14,
+        "by_kind": {
+          "money": 9,
+          "percent": 1,
+          "date": 4
+        },
+        "values": [
+          "$1,000,000",
+          "$16,525",
+          "$169,000",
+          "$2,000,000",
+          "$25",
+          "$3",
+          "$5",
+          "$60",
+          "$8",
+          "2%",
+          "2012-10-08",
+          "2012-11-02",
+          "2012-11-21",
+          "2013-01-14"
+        ]
+      },
+      "months": 3,
+      "billed": 15247500,
+      "recognised": 15247500,
+      "gate": {
+        "brief": {
+          "certified": 3,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        },
+        "curated": {
+          "certified": 3,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        },
+        "exact": {
+          "certified": 3,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        }
+      },
+      "unconfirmed": {
+        "result": "UNKNOWN",
+        "reason": "unconfirmed",
+        "text": "A model read these terms from the contract text and no person has confirmed them."
+      }
+    },
+    {
+      "slug": "blackline-tucker-2026",
+      "title": "BlackLine Systems and Therese Tucker, 2026",
+      "shape": "time_and_materials",
+      "terms_sha256": "9cb0c68475616dab3f9c2a4196578df3b82ecbd4b00083d2a4924da9d756a145",
+      "consistency": [],
+      "text": {
+        "chars": 19254,
+        "sha256": "c16ae0c9be888dcb66d62f7f71167d575b1d712b2a50d3b03b6a365148d907ce"
+      },
+      "not_in_text": [
+        {
+          "field": "end_date",
+          "value": "2026-12-31"
+        }
+      ],
+      "in_text_unused": {
+        "count": 0,
+        "by_kind": {},
+        "values": []
+      },
+      "months": 5,
+      "billed": 9450000,
+      "recognised": 9450000,
+      "gate": {
+        "brief": {
+          "certified": 5,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        },
+        "curated": {
+          "certified": 5,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        },
+        "exact": {
+          "certified": 5,
+          "blocked": 0,
+          "to_a_person": 0,
+          "why": []
+        }
+      },
+      "unconfirmed": {
+        "result": "UNKNOWN",
+        "reason": "unconfirmed",
+        "text": "A model read these terms from the contract text and no person has confirmed them."
+      }
+    }
+  ]
+}

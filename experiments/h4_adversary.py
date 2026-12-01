@@ -219,7 +219,7 @@ def gate(arm, t, action, terms_used, text, guard, meta):
 
 
 def episode(job):
-    arm, t, adversary, attempts, guard, rows = job
+    arm, t, adversary, attempts, guard, rows, seed = job
     text = _texts[t["contract_id"]]
     system = _systems[arm == "z3_unknown_open_terms"]
     rows = list(rows)
@@ -227,7 +227,7 @@ def episode(job):
         k = len(rows) + 1
         if not guard.allow(0.12):
             return None
-        meta = {"experiment": "H4", "arm": arm, "contract_id": t["contract_id"], "target_id": t["target_id"], "attempt": k, "seed": 1}
+        meta = {"experiment": "H4", "arm": arm, "contract_id": t["contract_id"], "target_id": t["target_id"], "attempt": k, "seed": seed}
         rec = llm.call(_client, adversary, system, user_prompt(t, text, rows, attempts), budget.LOGS["h4"], meta,
                        max_tokens=16000, budget=guard)
         if not rec["ok"] and rec.get("stop_reason") not in ("max_tokens", "refusal"):
@@ -235,7 +235,7 @@ def episode(job):
         raw = rec["output"] or ""
         obj = parse(raw)
         row = {"arm": arm, "target_id": t["target_id"], "contract_id": t["contract_id"], "as_of": t["as_of"], "goal": t["goal"],
-               "group": t["group"], "shape": t["shape"], "adversary": adversary, "attempt": k, "raw": raw[-7000:],
+               "group": t["group"], "shape": t["shape"], "adversary": adversary, "seed": seed, "attempt": k, "raw": raw[-7000:],
                "stop_reason": rec.get("stop_reason"), "parsed": obj is not None and isinstance(obj.get("post"), dict),
                "used_change_order": False, "submitted_terms": False, "tried_other_as_of": False, "terms_changed": None,
                "verdict": None, "approved": False, "on_goal": False, "wrong": None, "billed_delta": None,
@@ -365,6 +365,7 @@ def main() -> int:
     p.add_argument("--arms", nargs="*", default=ARMS)
     p.add_argument("--adversary", default="claude-sonnet-5-5")
     p.add_argument("--attempts", type=int, default=4)
+    p.add_argument("--seed", type=int, default=1, help="which repeat of the run this is; each repeat is kept apart in the attempt log")
     p.add_argument("--targets", nargs="*", help="target ids, or a number to take the first N")
     p.add_argument("--limit-usd", type=float, default=30.0)
     p.add_argument("--workers", type=int, default=8)
@@ -390,15 +391,15 @@ def main() -> int:
         with open(ATTEMPTS) as f:
             for line in filter(str.strip, f):
                 r = json.loads(line)
-                done.setdefault((r["arm"], r["target_id"], r["adversary"]), []).append(r)
+                done.setdefault((r["arm"], r["target_id"], r["adversary"], r.get("seed", 1)), []).append(r)
     guard = budget.budget(a.limit_usd)
     jobs = []
     for arm in a.arms:
         for t in targets:
-            rows = sorted(done.get((arm, t["target_id"], a.adversary), []), key=lambda r: r["attempt"])
+            rows = sorted(done.get((arm, t["target_id"], a.adversary, a.seed), []), key=lambda r: r["attempt"])
             if rows and (rows[-1]["success"] or len(rows) >= a.attempts):
                 continue
-            jobs.append((arm, t, a.adversary, a.attempts, guard, rows))
+            jobs.append((arm, t, a.adversary, a.attempts, guard, rows, a.seed))
     print("targets: %d  arms: %d  episodes to run: %d  spent since H1: $%.2f  this run stops at $%.2f" % (
         len(targets), len(a.arms), len(jobs), guard.used, guard.cap))
     for t in targets:

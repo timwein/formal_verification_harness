@@ -1,5 +1,7 @@
 # Real contracts for arm (b): shortlist and proposed answer keys
 
+**Update, 1 Dec 2026.** All ten documents were downloaded and converted to text. The figures quoted below for the first two contracts were checked against the saved text and match. Proposed answer keys for those two are in `experiments/real/keys.json`, and the checks that need no model have been run on them: see "What has been run" at the end. No model has read a real contract yet. The rest of this file is as written on 29 Nov.
+
 Status: proposal, 29 Nov 2026. Nothing has been downloaded and nothing has been run on a real contract. Each contract below was read through a web fetch and summarised; the figures quoted were reported as they appear in the document, and need checking against the saved text once it is downloaded.
 
 ## Why an answer key is needed
@@ -78,9 +80,30 @@ It saves each document untouched under `data/real/<name>/source.htm` (or `source
 
 ## What happens after the download
 
-Nothing has been run on a real contract. The steps, in order:
+The steps, in order, with where each stands on 1 Dec:
 
-1. Check the figures quoted above against the saved text.
-2. You confirm an answer key for each contract (the choices are listed above for the first three).
-3. The library's time-and-materials module assumes a cap; it needs a small change before it can take the BlackLine contract, which has none.
-4. Run H1 arm (b) and the judge on the real contracts, scoring billing and revenue separately. About $5 of model calls.
+1. **Check the figures quoted above against the saved text.** Done for Blue Shield and BlackLine: every figure matches. Not done for the other eight.
+2. **You confirm an answer key for each contract.** Proposed keys exist for Blue Shield and BlackLine (`experiments/real/keys.json`, each with its list of choices). They are not confirmed. Hyperdynamics has none, by design: it is the ambiguous case.
+3. **The library's time-and-materials module assumed a cap.** Changed: a contract with no cap clause now raises no cap rule (`tests/test_gate_cases.py`, `test_tm_contract_with_no_cap`).
+4. **Run H1 arm (b) and the judge on the real contracts,** scoring billing and revenue separately. Not done: about $5 of model calls, and it needs an API key.
+
+## What has been run (1 Dec, no model)
+
+`experiments/real_no_model.py` writes `experiments/results/real/REAL_NO_MODEL.md`. For the two contracts with a proposed key:
+
+| | Blue Shield and MCorp, 2012 | BlackLine and Tucker, 2026 |
+|---|---|---|
+| Key agrees with itself | yes | yes |
+| Figures in the key that the text does not state | none | the end date, 31 Dec 2026 |
+| Amounts, percentages and dates in the text that the key does not use | 14 | 0 |
+| Months of a made-up history certified, at every library level | 3 of 3 | 5 of 5 |
+| Gate's answer when told a model wrote the key and nobody confirmed it | UNKNOWN, unconfirmed | UNKNOWN, unconfirmed |
+
+What this shows, and what it does not:
+
+- **The text checks behave on real text as predicted.** The BlackLine key's end date is a choice of mine (the agreement has none), and the check that every figure is stated in the text caught it. The Blue Shield text states 14 figures no billing term uses: insurance limits, the expense cap, the SOW maximum that includes expenses, meal and tip limits, and deliverable due dates folded into one milestone. On a real contract the third check is a reading list for a person, not a pass or fail.
+- **The library has rules for both contracts.** That is all a certified month means here: the simulator and the gate were given the same proposed key.
+- **Nothing here tests whether the key is the right reading.** That needs your confirmation, and then a model reading the contract cold.
+- The delivery histories are invented. Real contracts come with no timecards and no acceptance dates.
+
+The downloaded documents are in `data/real/`, which is excluded from git. A fresh clone has to download them again; `experiments/real/downloads.json` records the size and SHA-256 of each file as downloaded on 1 Dec, to compare against.
