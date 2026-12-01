@@ -7,3 +7,5 @@ data/real/
 experiments/results/h1/tasks/
 *.verdicts.json
 experiments/results/*.zip
+# the build brief stays on the author's disk and out of the repository
+/certification-gate-brief.md

@@ -2,7 +2,7 @@
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is `certification-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
+The build brief is not part of this repository; the documents here refer to it by section number. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
 
 Synthetic data only. No customer data or confidential material from any company is used anywhere. Object names follow the public documentation of the professional-services automation (PSA) product the demo is modelled on (`core/vocab.py`).
 
