@@ -6,10 +6,11 @@
                        gate, which is what a static host serves)
     POST /api/rules    what the library would have to prove for the inputs in the body (nothing is solved)
     POST /api/run      the gate's verdict for the inputs in the body
+    POST /api/replay   the months already on the ledger, put to the gate again under the terms in the body
     POST /api/check    the no-model checks on terms against a contract's text
     POST /api/read     one model call that reads a contract's text into terms, then the checks
 
-rules and run go straight to gate/api.py; check and read to extract/api.py. read is the only call
+rules, run and replay go straight to gate/api.py; check and read to extract/api.py. read is the only call
 that reaches outside this computer: it sends the text in the body to the Anthropic API, needs an
 API key in the environment, and stops at --read-limit-usd for this run of the server.
 
@@ -69,7 +70,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         kind = self.path.split("?", 1)[0][len("/api/"):] if self.path.startswith("/api/") else ""
-        if not self._local() or kind not in ("rules", "run", "check", "read"):
+        if not self._local() or kind not in ("rules", "run", "replay", "check", "read", "request", "parsed"):
             return self._json(404, '{"ok": false, "error": "No such call."}')
         # a JSON content type means another site's page cannot send this without asking first
         if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
@@ -81,7 +82,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if size < 0 or size > MAX_BODY:
             return self._json(413, '{"ok": false, "error": "The request is too large."}')
         body = self.rfile.read(size).decode("utf-8", "replace")
-        if kind in ("check", "read"):       # no solver here, and a read can take a while: do not hold the lock
+        if kind in ("check", "read", "request", "parsed"):       # no solver here, and a read can take a while: do not hold the lock
             out = reader.handle(kind, body)
         else:
             with LOCK:

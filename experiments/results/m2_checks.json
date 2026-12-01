@@ -1,5 +1,5 @@
 {
-  "python": "3.9.6",
+  "python": "3.13.18",
   "z3": "5.4.1",
   "libraries": {
     "brief": {
@@ -11,7 +11,7 @@
         "time_and_materials",
         "retainer"
       ],
-      "fingerprint": "cbf687a12265ed4dcf3ee659ad39a297c44fdfb15f4b06f7e1f1eebaf5bbefb9"
+      "fingerprint": "885fc4b0a6753a2380b0a8969a9591e4d38f0df8c1e128aa0fe4442aa4c38782"
     },
     "curated": {
       "name": "curated",
@@ -22,7 +22,7 @@
         "time_and_materials",
         "retainer"
       ],
-      "fingerprint": "cbf687a12265ed4dcf3ee659ad39a297c44fdfb15f4b06f7e1f1eebaf5bbefb9"
+      "fingerprint": "885fc4b0a6753a2380b0a8969a9591e4d38f0df8c1e128aa0fe4442aa4c38782"
     },
     "exact": {
       "name": "exact",
@@ -33,7 +33,7 @@
         "time_and_materials",
         "retainer"
       ],
-      "fingerprint": "6ffca4cc3fda81124f90d1d93b15132519d326fe8e141dd4584f8ba2a4db3a75"
+      "fingerprint": "02418cf224352a49709f7951960053f1ae4b946f79ea450e2b936b233f498ad5"
     }
   },
   "dataset_sha256": "34dd5d9205b07ce1a983c2f3cb35a54f1f186f656472f2f8317228e9306c48c2",
@@ -43,11 +43,11 @@
   },
   "hand_built_gate_cases": {
     "exit_code": 0,
-    "summary": "37 passed, 0 failed  (prover: Z3 5.4.1)"
+    "summary": "42 passed, 0 failed  (prover: Z3 5.4.1)"
   },
   "contract_reader": {
     "exit_code": 0,
-    "summary": "10 passed, 0 failed"
+    "summary": "11 passed, 0 failed"
   },
   "ledger_differential": {
     "brief": {
@@ -67,7 +67,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 6.7
+      "seconds": 8.9
     },
     "curated": {
       "contracts": 120,
@@ -86,7 +86,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 8.9
+      "seconds": 11.1
     },
     "exact": {
       "contracts": 120,
@@ -105,7 +105,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 10.5
+      "seconds": 14.7
     }
   },
   "forward_differential": {
@@ -118,7 +118,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 68.5
+      "seconds": 100.2
     },
     "exact": {
       "tally": {
@@ -129,7 +129,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 73.6
+      "seconds": 105.7
     }
   },
   "planted_errors": {

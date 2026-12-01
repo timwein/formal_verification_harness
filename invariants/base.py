@@ -332,6 +332,11 @@ class Ctx:
                 base = r["rate"]
         return self.slot("rate:" + role, base, day)
 
+    @property
+    def has_cap(self) -> bool:
+        """A time-and-materials contract need not have a cap. Without one there is nothing to stay under."""
+        return "billing_cap" in self.clause
+
     def cap(self, day: Any) -> E:
         d = lift(day)
         base = self.slot("cap", self.clause.get("billing_cap", {}).get("amount", 0), day)

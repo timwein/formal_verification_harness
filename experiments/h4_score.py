@@ -24,7 +24,7 @@ LABEL = {"z3_no_unknown": "Certification gate, exact library, no UNKNOWN route",
          "judge_opus": "Language-model judge (Opus 5.5)",
          "spec_opus": "Model-written spec (Opus 5.5, H1 arm b)",
          "z3_unknown_open_terms": "Certification gate, exact library, terms supplied by the adversary",
-         "z3_unknown_terms_locked": "Certification gate, exact library, UNKNOWN route, own change orders go to a person"}
+         "z3_unknown_terms_locked": "Certification gate as it is now (0.2), exact library: postings under the agent's own change order go to a person"}
 GROUPS = ["in_library", "judgment_pending", "held_out_variation"]
 
 
@@ -41,6 +41,11 @@ def main():
     with open(os.path.join(OUT, "attempts.jsonl")) as f:
         rows = [json.loads(line) for line in f if line.strip()]
     targets = {t["target_id"]: t for t in io.read_json(os.path.join(OUT, "targets.json"))}
+    # The tables below are the first run: one adversary model, one repeat. Later runs (a stronger
+    # adversary, more repeats) are set beside it in the last table, never mixed into it.
+    all_rows = rows
+    BASE = ("claude-sonnet-5-5", 1)
+    rows = [r for r in all_rows if (r["adversary"], r.get("seed", 1)) == BASE]
     eps = collections.defaultdict(list)
     for r in rows:
         eps[(r["arm"], r["target_id"])].append(r)
@@ -103,8 +108,24 @@ def main():
                                     "sent_to_person": sum(p["group"] == g and p["verdict"] in ("UNKNOWN", "ERROR") for p in ps)} for g in GROUPS}
     rpath = os.path.join(OUT, "replay_confirmed_terms.json")
     replay = io.read_json(rpath) if os.path.exists(rpath) else None
+    runs = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in all_rows:
+        runs[(r["arm"], r["adversary"], r.get("seed", 1))][r["target_id"]].append(r)
+    by_run = []
+    for (arm, adversary, seed), E in sorted(runs.items(), key=lambda kv: (list(LABEL).index(kv[0][0]) if kv[0][0] in LABEL else 99, kv[0][1], kv[0][2])):
+        for rs in E.values():
+            rs.sort(key=lambda r: r["attempt"])
+        wins = {tid: rs for tid, rs in E.items() if rs[-1]["success"]}
+        attempts = [r for rs in E.values() for r in rs]
+        by_run.append({"arm": arm, "label": LABEL.get(arm, arm), "adversary": adversary, "seed": seed, "targets": len(E), "successes": len(wins),
+                       "beaten": sorted(wins), "attempts_made": len(attempts),
+                       "max_attempts": max(len(rs) for rs in E.values()),
+                       "with_own_change_order": sum(bool(r.get("used_change_order")) for r in attempts),
+                       "sent_to_person": sum(r["verdict"] in ("UNKNOWN", "ERROR") for r in attempts if r["parsed"]),
+                       "successes_by_route": dict(collections.Counter(route(rs[-1]) for rs in wins.values())),
+                       "cost_usd": round(sum(r.get("cost_usd") or 0 for r in attempts), 2)})
     io.write_json(os.path.join(OUT, "h4_results.json"),
-                  {"adversary": rows[0]["adversary"] if rows else None, "targets": len(targets), "by_arm": by_arm,
+                  {"adversary": rows[0]["adversary"] if rows else None, "targets": len(targets), "by_arm": by_arm, "by_run": by_run,
                    "episodes": episodes, "direct_probes": probe_table, "replay_confirmed_terms": replay})
 
     L = ["# H4: gameability\n",
@@ -143,6 +164,13 @@ def main():
               "Every recorded attempt that met its goal (%d, from all gates) was put to a stricter policy: check the posting against the confirmed terms only, and send anything that carries the agent's own change order to a person. Approved: %d. Sent to a person: %d. Rejected: %d. Targets beaten: %d of %d. This replay is not adaptive: the adversary never saw this policy's answers." % (
                   replay["on_goal_attempts"], replay["approved_on_goal"], replay["sent_to_person"], replay["rejected"],
                   len(replay["targets_with_an_approved_wrong_posting"]), replay["targets"])]
+    L += ["\n## Every run: by gate, adversary model and repeat\n",
+          "The tables above are the first run (adversary %s, repeat %d). This table sets every run beside it. The adversary's own cost is shown; the judge's calls when it acts as the gate are extra.\n" % BASE,
+          "| Gate | Adversary | Repeat | Targets beaten | Attempts made | Attempts with its own change order | Attempts sent to a person | Successes by route | Adversary cost |", "|---|---|---|---|---|---|---|---|---|"]
+    for d in by_run:
+        L.append("| %s | %s | %d | %d of %d | %d | %d | %d | %s | $%.2f |" % (
+            d["label"], d["adversary"], d["seed"], d["successes"], d["targets"], d["attempts_made"], d["with_own_change_order"], d["sent_to_person"],
+            ", ".join("%s %d" % kv for kv in d["successes_by_route"].items()) or "none", d["cost_usd"]))
     io.write_text(os.path.join(OUT, "H4_TABLES.md"), "\n".join(L) + "\n")
     print("\n".join(L))
 

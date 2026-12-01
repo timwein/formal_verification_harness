@@ -2,7 +2,7 @@
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is not part of this repository; the documents here refer to it by section number. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
+The build brief is not part of this repository; the documents here refer to it by section number. All seven milestones are built. Where things stand, in one page: `STATUS.md`. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_SUMMARY.md` (reconstruction test and model-swap slope on one page, with charts; the long form is `docs/H1_H2_RESULTS.md`), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
 
 Synthetic data only. No customer data or confidential material from any company is used anywhere. Object names follow the public documentation of the professional-services automation (PSA) product the demo is modelled on (`core/vocab.py`).
 
@@ -33,10 +33,10 @@ New runs are checked by the gate itself, not by the page. Under `make ui` they g
 **Reading a contract from its text.** The Contract input has a reader (also under New run, and at `#workbench/read`). Paste a contract or load one of six made-up samples, and it does three things in order:
 
 1. One model call turns the text into terms. This is the extraction agent of milestone 3, with the same prompt (`extract/agent.py`); you pick Opus 5.5, Sonnet 5.5 or Haiku 5.5.
-2. Three checks that use no model compare the terms with the text (`extract/checks.py`): the terms agree with themselves, every figure in the terms is stated in the text, and every amount, percentage and date in the text is used by a term. The reader shows the text beside the terms and marks where each figure is stated.
-3. You confirm the terms. Until you do, the workbench shows the rules the terms would bring but will not run the gate on them, because a proof is only as good as the terms it is given.
+2. Three checks that use no model compare the terms with the text (`extract/checks.py`): the terms agree with themselves, every figure in the terms is stated in the text, and every amount, percentage and date in the text is used by a term. The reader shows the text beside the terms and marks where each figure is stated. A fourth check uses the gate, not the text: each month already posted is put to the gate again under the terms as they stand, and a month that would now be rejected is listed.
+3. You confirm the terms, with your name. Until you do, the gate itself refuses them, because a proof is only as good as the terms it is given. The name and the time go on every certificate made from those terms, as typed: nothing verifies the name. Changing a term afterwards clears the confirmation.
 
-The model call needs a key, so it happens only under `make ui`, on a computer with `ANTHROPIC_API_KEY` set. The text is sent to the Anthropic API and nowhere else; the server keeps no copy, and its log of reads records sizes, hashes, tokens and cost. A run of the server stops reading after $2 (`ui/serve.py --read-limit-usd`), and the reads count towards the spending cap in `experiments/budget.py`. A page with no model, such as a public copy on a static host, cannot read new text: for an unedited sample it shows a reading saved earlier from exactly that text and says so. The three checks run in both places, on whatever you change.
+The model call needs a key, so it happens only under `make ui`, on a computer with `ANTHROPIC_API_KEY` set. The text is sent to the Anthropic API and nowhere else; the server keeps no copy, and its log of reads records sizes, hashes, tokens and cost. A run of the server stops reading after $2 (`ui/serve.py --read-limit-usd`), and the reads count towards the spending cap in `experiments/budget.py`. A page with no model, such as a public copy on a static host, shows for an unedited sample a reading saved earlier from exactly that text, and says so. To read new text there, a visitor enters their own Anthropic API key: their browser sends the text and the key straight to the Anthropic API, billed to that key, and the page's host sees neither. The key is kept only while the tab is open. The checks run in both places, on whatever you change.
 
 The other four screens show saved results, computed by the gate when `make ui` or `make results` last ran:
 
@@ -64,7 +64,7 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make test` | simulator tests, hand-built gate cases, ledger and forward differential tests |
 | `make redteam` | re-plants errors with the isolated planter's script and scores each library level |
 | `make tasks` | rebuilds the per-contract task files the later steps read (a few seconds). They are not stored in git; `make h1` and `make results` run this first |
-| `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
+| `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules, and redraws their two charts; no model calls |
 | `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
 | `make f1` | scores four checks on a reading of a contract that need no model and no answer key (self-consistent, stated in the text, text fully used, consistent with past postings); no model calls. Also part of `make results` |
 | `make ui` | rebuilds the demo page's data, then serves the page and the gate behind its workbench at `http://localhost:8765`. With an API key set, the workbench can also read a contract from its text (one model call per read) |
@@ -79,6 +79,9 @@ The runs that call models cost money and are not part of any `make` target (the 
 | `python3 experiments/m4_judge.py --seeds 1` | the judge on the proposing agent's postings |
 | `python3 experiments/h4_adversary.py --attempts 6` | the adversarial agent against six gates (`--probes` for the scripted probes) |
 | `.venv/bin/python experiments/workbench_samples.py` | the saved readings of the demo page's three example contracts, one per model, shown where the page has no model |
+| `bash experiments/more_runs.sh` | the runs approved on 1 Dec 2026 and not yet made: Opus 5.5 as the adversary, two more adversary runs, and two more judge seeds (about $95). Add `--dry-run` first |
+
+Real contracts: `SEC_CONTACT="Name email" .venv/bin/python experiments/real_fetch.py` downloads the ten public documents into `data/real/` (not stored in git), and `.venv/bin/python experiments/real_no_model.py` runs the checks that need no model on the two with a proposed answer key (`docs/REAL_CONTRACTS.md`).
 
 Python 3.9 or later. Tests are plain scripts, so pytest is not required.
 
@@ -108,7 +111,7 @@ The library has three nested levels, so results can be reported side by side:
 | `core/` | dates, units, canonical JSON and hashing, the PSA object vocabulary |
 | `generator/` | `sampler.py` (terms and delivery history), `oracle.py` (ledger simulator), `reference.py` (decision points and correct actions), `termsheet.py` and `cli.py` (text and dataset), `author.py` (model-written contract text) and `fidelity.py` (text against the answer key), `catalog.py` (shapes and the held-out design), `style/` (digest of real public contracts) |
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
-| `gate/` | `gate.py`: verdicts, counterexamples, certificates. `api.py`: the same gate with JSON in and out, for the demo page (rules for a set of inputs, and a run) |
+| `gate/` | `gate.py`: verdicts, counterexamples, certificates. `api.py`: the same gate with JSON in and out, for the demo page (rules for a set of inputs, a run, and a replay of the months already posted) |
 | `tests/` | hand-built cases, differential tests, planted-error scorer, and the contract reader's tests (`test_reader.py`, no model calls) |
 | `extract/` | the extraction agent's prompt and parser (`agent.py`), the terms format it is given (`schema.md`), the field-by-field comparison behind the confirm step (`diff.py`), the checks on a reading that need no model (`checks.py`), and the reader behind the demo page with JSON in and out (`api.py`: the checks, and one model call to read a text) |
 | `agent/` | the proposing agent's prompt and parser |
@@ -135,9 +138,9 @@ The simulator and the library are two implementations of the same English specif
 
 ## What the gate returns
 
-- **PASS** with a certificate: every obligation proved, with input hashes, the library fingerprint, the assumptions made, and for each obligation the hash of an SMT-LIB script anyone can re-run.
+- **PASS** with a certificate: every obligation proved, with input hashes, the library fingerprint, the assumptions made, where the terms came from and who confirmed them, and for each obligation the hash of an SMT-LIB script anyone can re-run. If the action proposes a change order, the certificate is **conditional**: it holds only if the change order is signed as written, and it clears nothing to be posted.
 - **FAIL** with counterexamples in plain language, for example: "Schedule entry S2 recognises $40,000 on July 31, 2026, for milestone M3. If M3 is approved on September 11, 2026, that is revenue recognised before M3 is accepted."
-- **UNKNOWN**, for one of three stated reasons: the contract uses something the library has no rule for; the answer depends on a judgment only a person can make ("reasonable", "substantially complete"); or the solver could not decide.
+- **UNKNOWN**, for one of five stated reasons: a model read the terms and no named person has confirmed them as they stand; the action posts entries under a change order it proposes itself, which nobody has signed; the contract uses something the library has no rule for; the answer depends on a judgment only a person can make ("reasonable", "substantially complete"); or the solver could not decide.
 
 Postings dated now are checked against known facts. Schedules, change orders and re-plans are proved over every admissible future: any order and timing of milestone approvals, and any hours up to those scheduled.
 

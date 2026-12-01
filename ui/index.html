@@ -409,6 +409,8 @@ dialog.rd::backdrop { background: rgba(12,12,10,.55); }
 .rdprompt { max-height: 300px; white-space: pre-wrap; }
 .rdfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
 .rdfoot > .small { flex: 1; min-width: 220px; max-width: 84ch; } .rdbtns { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.rdwho { width: 190px; min-width: 0; font: 13px/1.3 var(--sans); color: var(--ink); background: var(--page); border: 1px solid var(--line2); border-radius: 7px; padding: 6px 8px; }
+.rdwho.rdkey { width: 300px; max-width: 100%; font-family: var(--mono, monospace); }
 @media (max-width: 820px) {
   dialog.rd { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .rdtabs { display: block; } .rdbody { grid-template-columns: minmax(0, 1fr); } .rdbody > .rdp { display: none; border-left: 0; }
@@ -545,6 +547,15 @@ var Q = {}, redraws = [];
 function liveChip(id) { var c = $("span"), draw = function () { c.className = "chip " + Q[id].kind; c.textContent = ""; c.appendChild($("i")); c.appendChild(document.createTextNode(Q[id].label)); }; draw(); redraws.push(draw); return c; }
 function setStatus(id, kind, label) { Q[id] = { kind: kind, label: label }; redraws.forEach(function (f) { f(); }); }
 var KIND = { PASS: "pass", FAIL: "fail", UNKNOWN: "hold" }, TITLE = { PASS: "Certified", FAIL: "Blocked", UNKNOWN: "Needs a person" };
+/* A certificate for a change order nobody has signed is conditional: it clears nothing to be posted. */
+function conditional(v) { return !!(v && v.certificate && v.certificate.kind === "conditional"); }
+function titleFor(v) { return conditional(v) ? "Certified if signed" : TITLE[v.result]; }
+function termsLine(t) {
+  if (!t) return "";
+  var how = { typed: "typed in", generated: "written by the data generator", model_read: "read from the contract text by " + (t.model || "a model"), "not stated": "source not stated", "not recognised": "source not recognised" }[t.source] || "source not stated";
+  if (t.edited_after_read) how += ", then edited by hand";
+  return how + "; " + (t.confirmed ? "confirmed by " + t.confirmed.by + " (name as entered, not checked)" : "not confirmed by a named person");
+}
 
 /* ---------- inputs, gate, output ---------- */
 function inputChip(o) {
@@ -566,7 +577,7 @@ function pipeline(o) {
 }
 function impact(tiles) { return $("div", { class: "imp" }, tiles.map(function (t) { return $("div", { class: t[2] || "" }, [$("div", { class: "iv", text: String(t[0]) }), $("div", { class: "il", text: t[1] })]); })); }
 function verdictDetail(v, lead, extra) {
-  var c = card(v.result === "PASS" ? "Certificate" : v.result === "FAIL" ? "Why it was blocked" : "Why it needs a person"), b = c.bd;
+  var c = card(conditional(v) ? "Conditional certificate" : v.result === "PASS" ? "Certificate" : v.result === "FAIL" ? "Why it was blocked" : "Why it needs a person"), b = c.bd;
   c.el.className += " vd";
   if (lead) b.appendChild($("p", { class: "lead", text: lead }));
   (v.counterexamples || []).forEach(function (x) {
@@ -575,9 +586,12 @@ function verdictDetail(v, lead, extra) {
   });
   if (v.unknown && v.unknown.judgment) v.unknown.judgment.forEach(function (j) { b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Question for a person" }), $("p", { class: "cxt", text: j.question })])); });
   if (v.unknown && v.unknown.uncovered) b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "No rule in the library for" }), $("p", { class: "cxt", text: v.unknown.uncovered.join("; ") })]));
+  if (v.unknown && v.unknown.unsigned) v.unknown.unsigned.forEach(function (x) { b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Change order not signed" }), $("p", { class: "cxt", text: x.text })])); });
+  if (v.unknown && v.unknown.unconfirmed) v.unknown.unconfirmed.forEach(function (x) { b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Terms not confirmed" }), $("p", { class: "cxt", text: x })])); });
   if (v.certificate) {
     var k = v.certificate;
-    b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Certificate id" }), $("div", { class: "id", text: k.id })]));
+    (k.conditions || []).forEach(function (x) { b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Condition" }), $("p", { class: "cxt", text: x })])); });
+    b.appendChild($("div", { class: "cx" }, [$("div", { class: "eyebrow", text: "Certificate id" }), $("div", { class: "id", text: k.id }), k.terms ? $("p", { class: "small", text: "Terms: " + termsLine(k.terms) + "." }) : null]));
     var fact = function (strong, rest) { return $("span", { class: "fact" }, [$("b", { text: String(strong) }), " " + rest]); };
     b.appendChild($("div", { class: "facts" }, [fact(k.obligations.length, "obligations proved"), fact(((k.prover.name || "") + " " + (k.prover.version || "")).trim(), "prover"), fact(v.elapsed_ms + " ms", "to check"), fact(k.library.level, "library")]));
     var det = $("details", null, [$("summary", { text: "What was proved" })]);
@@ -594,7 +608,7 @@ function verdictDetail(v, lead, extra) {
 function gateStat(v) { return v.obligations + " obligation" + (v.obligations === 1 ? "" : "s") + (v.result === "PASS" ? " proved" : " checked") + " · " + v.elapsed_ms + " ms"; }
 function outFor(v) {
   var n = (v.counterexamples || []).length, q = v.unknown && v.unknown.judgment ? v.unknown.judgment.length : 0;
-  return { kind: KIND[v.result], word: v.result, title: TITLE[v.result], sub: v.result === "PASS" ? "Certificate " + v.certificate.id.slice(0, 12) + "…" : v.result === "FAIL" ? n + " counterexample" + (n === 1 ? "" : "s") + " returned to the agent" : q + " question" + (q === 1 ? "" : "s") + " the contract leaves to a person" };
+  return { kind: KIND[v.result], word: v.result, title: titleFor(v), sub: conditional(v) ? "Conditional certificate " + v.certificate.id.slice(0, 12) + "… clears nothing to post" : v.result === "PASS" ? "Certificate " + v.certificate.id.slice(0, 12) + "…" : v.result === "FAIL" ? n + " counterexample" + (n === 1 ? "" : "s") + " returned to the agent" : q + " question" + (q === 1 ? "" : "s") + " the contract leaves to a person" };
 }
 
 /* ---------- scenario: a change order, original and revised ---------- */
@@ -646,15 +660,15 @@ function scheduleTable(rows, flag, flagClass, flagPill, before) {
 function scChange(s2, s3) {
   var inp = s2.inputs, T = inp.terms, co = inp.change_order, changed = s3.changed_line, lib = s3.verdict.certificate ? s3.verdict.certificate.library.level : "curated";
   var tries = [{ sched: s2.schedule, v: s2.verdict, h: s2.inputs.hashes, ran: false, lead: "The checker searched every order and date in which the remaining milestones could be approved." },
-    { sched: s3.schedule, v: s3.verdict, h: s3.inputs.hashes, ran: false, lead: "Every obligation holds for every way the remaining milestones can be approved." }];
+    { sched: s3.schedule, v: s3.verdict, h: s3.inputs.hashes, ran: false, lead: "Every obligation holds for every way the remaining milestones can be approved. The change order is the agent's proposal and is not signed, so the certificate is conditional: it shows the schedule is safe if " + co.id + " is signed as written, and clears nothing to be posted until then." }];
   var cur = 0, el = $("div"), body = $("div"), approved = T.milestones.filter(function (m) { return m.approved; });
-  var dot = function (i) { var a = tries[i]; return chip(a.ran ? KIND[a.v.result] : "", a.ran ? TITLE[a.v.result] : "Not run"); };
+  var dot = function (i) { var a = tries[i]; return chip(a.ran ? KIND[a.v.result] : "", a.ran ? titleFor(a.v) : "Not run"); };
   var pick = segmented([["1 · Original"], ["2 · Revised"]], function (i) { cur = i; render(true); }, "Attempt");
   function sync() {
     pick.btns.forEach(function (b, i) { b.textContent = ""; b.appendChild(document.createTextNode((i + 1) + " · " + (i ? "Revised" : "Original") + " ")); b.appendChild(dot(i)); });
     pick.set(cur);
     var last = tries[1].ran ? tries[1] : tries[0].ran ? tries[0] : null;
-    setStatus("change", last ? KIND[last.v.result] : "", last ? TITLE[last.v.result] : "Not run");
+    setStatus("change", last ? KIND[last.v.result] : "", last ? titleFor(last.v) : "Not run");
   }
   function render(flash) {
     var a = tries[cur], kind = a.ran ? KIND[a.v.result] : null, entry = a.sched.filter(function (r) { return r.id === changed; })[0];
@@ -669,7 +683,7 @@ function scChange(s2, s3) {
     if (a.ran) {
       var total = function (k) { return a.sched.filter(function (r) { return r.kind === k; }).reduce(function (n, r) { return n + r.cents; }, 0); };
       body.appendChild(impact(a.v.result === "PASS"
-        ? [[a.sched.length + " of " + a.sched.length, "schedule entries certified", "pass"], [money(total("recognition")), "revenue scheduled, " + money(total("billing")) + " billing", "pass"], [a.v.obligations, "obligations proved in " + a.v.elapsed_ms + " ms", "pass"]]
+        ? [[a.sched.length + " of " + a.sched.length, conditional(a.v) ? "schedule entries proved safe, if " + co.id + " is signed" : "schedule entries certified", "pass"], [money(total("recognition")), "revenue scheduled, " + money(total("billing")) + " billing", "pass"], [a.v.obligations, "obligations proved in " + a.v.elapsed_ms + " ms", "pass"]]
         : [[entry ? entry.amount : "", "of revenue stopped from being recognised early", "fail"], ["0 of " + a.sched.length, "schedule entries certified", "fail"], [(a.v.counterexamples || []).length, "counterexample returned to the agent", "fail"]]));
       var more = cur === 0 ? $("p", { style: "margin:12px 0 0" }, [$("button", { class: "btn primary", type: "button", onclick: function () { cur = 1; render(true); sync(); } }, ["See the agent's revision", icon("next")])]) : null;
       body.appendChild($("div", { style: "margin-top:16px" }, [verdictDetail(a.v, a.lead, more)]));

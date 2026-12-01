@@ -501,31 +501,50 @@ function viewWorkbench() {
   function sayWhere() { var k = Engine.state.kind; whereNote.textContent = "Use made-up figures. " + (k === "local" ? "What you type goes only to the gate running on this computer" + (Engine.reader().available ? ". A contract you read from its text is also sent to the Anthropic API." : ".") : k === "browser" ? "What you type stays in this browser tab." : "What you type is not sent anywhere."); }
 
   /* the contract's text and the reading of it */
+  var byoKey = "";      // a visitor's own API key, for a page with no server to read for it. Held in this variable only: never stored, never sent to this page's host
   var src = blankSrc(), strip = $("div", { class: "srcs" }), provEl = $("span", { class: "prov" }), checkNo = 0, checkTimer = null, dlg = null;
-  function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null }; }
+  function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null, replay: null }; }
   function slimSrc() { var keep = src.text.length <= 60000; return { text: keep ? src.text : "", sample: keep ? src.sample : null, linked: keep && src.linked, reading: src.reading, edited: src.edited, confirmed: src.confirmed }; }
-  function unconfirmed() { return !!(src.reading && !src.confirmed); }
+  /* A reading counts as confirmed only with a name, and only for the exact terms that were confirmed
+     (the gate checks the hash again). Editing a term afterwards clears the confirmation. */
+  function isConfirmed() { return !!(src.confirmed && src.confirmed.by && src.confirmed.terms_sha256); }
+  function unconfirmed() { return !!(src.reading && !isConfirmed()); }
+  /* Where the terms came from and who confirmed them: sent with every call, and written into the certificate. */
+  function provenance() {
+    var r = src.reading, c = src.confirmed;
+    if (!r) return { source: "typed" };
+    var out = { source: "model_read", model: r.model, model_served: r.model_served, read_at: r.at, text_sha256: r.text_sha256, prompt_sha256: r.system_sha256, edited_after_read: !!src.edited, saved_reading: !!r.saved };
+    if (isConfirmed()) out.confirmed = { by: c.by, at: new Date(c.at).toISOString(), terms_sha256: c.terms_sha256, open_findings: c.open };
+    return out;
+  }
   function hhmm(ms) { var t = new Date(ms); return ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2); }
   function checkLine(c) {
     if (!c) return "Checking the terms against the text";
     if (!c.ok) return "The terms could not be checked against the text";
-    return c.open ? c.open + " finding" + (c.open === 1 ? "" : "s") + " when the terms are checked against the text" : "The terms agree with the text";
+    var back = src.replay && src.replay.ok && src.replay.rejected ? "; " + src.replay.rejected + " month" + (src.replay.rejected === 1 ? "" : "s") + " already posted would be rejected under them" : "";
+    return (c.open ? c.open + " finding" + (c.open === 1 ? "" : "s") + " when the terms are checked against the text" : "The terms agree with the text") + back;
   }
+  function openCount() { var c = src.linked ? src.check : null; return (c && c.ok ? c.open : 0) + (src.replay && src.replay.ok ? src.replay.rejected : 0); }
+  function posted() { return ((I.ledger.billing_events || []).length + (I.ledger.recognition || []).length) > 0; }
   /* The no-model checks on the terms as they stand against the text. Runs after every change to either. */
   function recheck() {
     clearTimeout(checkTimer);
-    if (!src.text.trim() || !src.linked) { checkNo++; src.check = null; drawStrip(); if (dlg) dlg.draw(); return; }
+    if (!src.text.trim() || !src.linked) { checkNo++; src.check = null; src.replay = null; drawStrip(); if (dlg) dlg.draw(); return; }
     checkTimer = setTimeout(function () {
       var mine = ++checkNo;
       Engine.call("check", { terms: I.terms, text: src.text }).then(function (res) { if (mine !== checkNo) return; src.check = res; drawStrip(); if (dlg) dlg.draw(); });
+      /* the fourth check needs the gate: every month already posted, put to it again under these terms */
+      if (!posted()) { src.replay = { ok: true, has_postings: false, months: [], rejected: 0, findings: [] }; return; }
+      src.replay = null;
+      Engine.call("replay", { terms: I.terms, history: I.history, ledger: I.ledger, level: level }).then(function (res) { if (mine !== checkNo) return; src.replay = res; drawStrip(); if (dlg) dlg.draw(); });
     }, 220);
   }
   function drawStrip() {
     var has = !!src.text.trim(), r = src.reading, c = src.linked ? src.check : null, un = unconfirmed(), title, sub, label;
-    var open = !!(c && (!c.ok || c.open));
+    var open = !!(c && (!c.ok || openCount()));
     if (r) {
       title = "Read from the contract text by " + modelLabel(r.model) + (src.edited ? ", then edited" : "");
-      sub = (un ? "Not confirmed by a person. " : "Confirmed at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
+      sub = (un ? (src.edited && !src.confirmed ? "Edited since it was read: not confirmed by a person. " : "Not confirmed by a person. ") : "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
       label = un ? "Review and confirm" : "Open";
     } else if (has && src.linked) { title = "Contract text attached"; sub = "These terms were typed in. " + checkLine(c) + "."; label = "Open the text"; }
     else { title = has ? "Contract text not read yet" : "No contract text"; sub = "These terms were typed in."; label = "Read from contract text"; }
@@ -543,7 +562,8 @@ function viewWorkbench() {
     var el = $("dialog", { class: "rd", "aria-labelledby": "rd-title", "data-pane": "text" });
     var model = RD.default_model; try { model = localStorage.getItem("proof-gate-model") || model; } catch (e) {}
     if (!(RD.models || []).some(function (m) { return m.id === model; })) model = RD.default_model;
-    var busy = false, err = null, editing = !src.text.trim() || !src.linked, doc = null, hot = { spans: [], paths: [] };
+    var busy = false, err = null, editing = !src.text.trim() || !src.linked, doc = null, hot = { spans: [], paths: [] }, confirming = false;
+    var confirmer = ""; try { confirmer = localStorage.getItem("proof-gate-confirmer") || ""; } catch (e) {}
     var bar = $("div", { class: "rdbar" }), thead = $("div", { class: "colh" }), tpane = $("div", { class: "rdsc" }), rpane = $("div", { class: "rdsc" }), foot = $("div", { class: "rdfoot" });
     var tabs2 = segmented(["Contract text", "What was read"], function (i) { el.setAttribute("data-pane", i ? "read" : "text"); }, "Reader panes");
     function pane(i) { tabs2.set(i); el.setAttribute("data-pane", i ? "read" : "text"); }
@@ -556,8 +576,9 @@ function viewWorkbench() {
     }
     function read() {
       var text = src.text, live = Engine.reader().available, saved = savedFor();
-      if (busy || !text.trim() || !(live || saved)) return;
+      if (busy || !text.trim() || !(live || saved || byoKey)) return;
       err = null;
+      if (!live && byoKey) return readHere(text);
       if (!live) return adopt(clone(saved.terms), clone(saved.reading), null, text);
       busy = true; editing = false; draw(true);
       Engine.call("read", { text: text, model: model }).then(function (res) {
@@ -565,6 +586,28 @@ function viewWorkbench() {
         if (!res.ok) { err = res; draw(true); return; }
         adopt(res.terms, res.reading, res.check, text);
       });
+    }
+    /* No server holds a key here, so this browser makes the model call itself with the visitor's own key.
+       The request comes from extract/api.py (the same prompt and limits as the server's read) and the
+       reply goes back to it to be parsed and checked. Key and text go to the Anthropic API and nowhere else. */
+    function readHere(text) {
+      var t0 = Date.now(), key = byoKey, fail = function (res) { busy = false; err = res; draw(true); };
+      busy = true; editing = false; draw(true);
+      Engine.call("request", { text: text, model: model }).then(function (q) {
+        if (!q.ok) return fail(q);
+        fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify(q.body) })
+          .then(function (r) { return r.json(); })
+          .catch(function () { return { error: { message: "the Anthropic API could not be reached from this browser" } }; })
+          .then(function (resp) { return Engine.call("parsed", { text: text, model: model, response: resp, latency_s: Math.round((Date.now() - t0) / 100) / 10 }); })
+          .then(function (res) { if (!res.ok) return fail(res); busy = false; adopt(res.terms, res.reading, res.check, text); });
+      });
+    }
+    function keyBox() {
+      var inp = $("input", { type: "password", class: "rdwho rdkey", placeholder: "sk-ant-…", autocomplete: "off", spellcheck: "false", "aria-label": "Your Anthropic API key", value: byoKey });
+      inp.addEventListener("input", function () { byoKey = inp.value.trim(); drawBar(); });
+      return $("div", { class: "banner info rdbyo" }, [$("b", { text: "Read your own text with your own API key. " }),
+        "The key and the contract text go from this browser straight to the Anthropic API, and the call is billed to that key. This page's host sees neither. The key is kept only while this tab is open.",
+        $("div", { class: "addrow" }, [inp, byoKey ? $("button", { type: "button", class: "btn sm", text: "Forget the key", onclick: function () { byoKey = ""; draw(true); } }) : null])]);
     }
     /* Put a reading in as the contract. It stays unconfirmed until a person confirms it. */
     function adopt(terms, reading, check, text) {
@@ -580,7 +623,19 @@ function viewWorkbench() {
       buildCards(); changed("terms", "Terms read from the contract text"); src.edited = false; drawResult();
       draw(true); pane(1);
     }
-    function confirmTerms() { src.confirmed = { at: Date.now(), open: src.check && src.check.ok ? src.check.open : null }; close(); }
+    /* Confirming binds a name to these exact terms: the hash comes from the gate, which checks it again on every run. */
+    function confirmTerms() {
+      var name = confirmer.trim();
+      if (!name || confirming) return;
+      confirming = true; drawFoot();
+      Engine.call("rules", request()).then(function (res) {
+        confirming = false;
+        if (!res.ok || !res.hashes) { err = { error: "These terms could not be confirmed: " + (res.error || "the gate did not answer.") }; draw(true); return; }
+        try { localStorage.setItem("proof-gate-confirmer", name); } catch (e) {}
+        src.confirmed = { by: name, at: Date.now(), terms_sha256: res.hashes.terms, open: src.check && src.check.ok ? openCount() : null };
+        close();
+      });
+    }
 
     function drawBar() {
       bar.textContent = "";
@@ -598,8 +653,8 @@ function viewWorkbench() {
       (RD.models || []).forEach(function (m) { var o = $("option", { value: m.id, text: m.label }); if (m.id === model) o.selected = true; msel.appendChild(o); });
       msel.addEventListener("change", function () { model = msel.value; try { localStorage.setItem("proof-gate-model", model); } catch (e) {} drawBar(); drawRead(); });
       var again = src.reading && src.readText === src.text && src.reading.model === model;
-      var go = $("button", { type: "button", class: "btn primary", onclick: read }, busy ? [$("span", { class: "spin" }), "Reading"] : [icon("doc", 14), !live && saved ? "Show saved reading" : again ? "Read again" : "Read contract"]);
-      go.disabled = busy || !has || !(live || saved);
+      var go = $("button", { type: "button", class: "btn primary", onclick: read }, busy ? [$("span", { class: "spin" }), "Reading"] : [icon("doc", 14), !live && !byoKey && saved ? "Show saved reading" : again ? "Read again" : "Read contract"]);
+      go.disabled = busy || !has || !(live || saved || byoKey);
       bar.appendChild(pick); bar.appendChild($("span", { class: "sp" })); bar.appendChild($("span", { class: "small", text: "Read with" })); bar.appendChild(msel); bar.appendChild(go);
     }
     function drawText() {
@@ -646,7 +701,7 @@ function viewWorkbench() {
       var prompt = $("details", null, [$("summary", { text: "What the model is told" }), $("p", { class: "small", text: "This prompt and the contract text are all the model sees. It holds the terms format and nothing about how terms are billed or checked." }),
         $("pre", { class: "smt open rdprompt", text: RD.prompt || "" }), $("div", { class: "small mono", text: "sha256 " + (RD.prompt_sha256 || "") })]);
       if (busy) {
-        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: "One model call on this computer's API key. Then three checks that use no model." })]));
+        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: (Engine.reader().available ? "One model call on this computer's API key." : "One model call from this browser on your own API key.") + " Then four checks that use no model." })]));
         rpane.appendChild(prompt); return;
       }
       if (err) rpane.appendChild($("div", { class: "banner fail" }, [$("b", { text: "No reading. " }), err.error || "The reader did not answer.", err.raw ? $("details", null, [$("summary", { text: "What the model replied" }), $("pre", { class: "smt open", text: err.raw })]) : null]));
@@ -654,20 +709,22 @@ function viewWorkbench() {
         var has = !!src.text.trim(), saved = savedFor();
         rpane.appendChild($("div", { class: "rdintro" }, [$("div", { class: "ot", text: has ? "Not read yet" : "No contract text yet" }),
           $("ol", null, [$("li", { text: "Paste a contract on the left, or load a sample." }), $("li", { text: "A model reads it into the terms the gate uses: amounts, dates, rates, milestones, change orders." }),
-            $("li", { text: "Three checks that use no model compare the terms with the text. You confirm the terms before the gate runs on them." })])]));
+            $("li", { text: "Three checks that use no model compare the terms with the text, and a fourth replays what is already posted against them. You confirm the terms before the gate runs on them." })])]));
         if (!live && Engine.state.kind === null && Engine.state.state !== "off") rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Looking for a reader"]));
         else if (!live) rpane.appendChild($("div", { class: "banner " + (has && !saved ? "hold" : "info") }, [$("b", { text: "This page has no language model. " }),
-          Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, run the page on your computer with make ui and an API key."]));
+          Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, use your own API key below, or run the page on your computer with make ui."]));
+        if (!live && Engine.state.state !== "off" && Engine.state.kind !== null) rpane.appendChild(keyBox());
         else rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "Reading sends the text to the Anthropic API. " }), "This demo is for made-up contracts: do not paste a confidential one. The server keeps no copy of the text."]));
         rpane.appendChild(prompt); return;
       }
       if (!live && !savedFor() && (!r || src.readText !== src.text)) rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "This page has no language model, so it cannot read this text. " }),
         Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") : "It shows saved readings of the samples as they are. The checks below still run on whatever you change."]));
+      if (!live && Engine.state.state !== "off" && (!r || src.readText !== src.text || byoKey)) rpane.appendChild(keyBox());
       /* how these terms got here */
       if (r) {
         var u = r.usage || {}, tin = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
         var how = r.saved ? "Saved reading by " + modelLabel(r.model) + ", " + r.saved + (r.at ? " on " + nice(String(r.at).slice(0, 10)) : "") + ". This page has no model, so it shows a reading made earlier of exactly this text."
-          : "Read by " + modelLabel(r.model) + (r.latency_s != null ? " in " + r.latency_s + " seconds" : "") + (tin ? " · " + tin.toLocaleString("en-US") + " tokens in, " + (u.output_tokens || 0).toLocaleString("en-US") + " out" : "") + (r.cost_usd != null ? " · $" + (+r.cost_usd).toFixed(4) : "") + ".";
+          : "Read by " + modelLabel(r.model) + (r.latency_s != null ? " in " + r.latency_s + " seconds" : "") + (tin ? " · " + tin.toLocaleString("en-US") + " tokens in, " + (u.output_tokens || 0).toLocaleString("en-US") + " out" : "") + (r.cost_usd != null ? " · $" + (+r.cost_usd).toFixed(4) : "") + (r.via === "browser" ? ", called from this browser with your own key" : "") + ".";
         rpane.appendChild($("p", { class: "rvmeta" }, [how, r.same && !src.edited ? " The reading gives the same terms that were here before." : "", src.edited ? " The terms have been edited by hand since." : "", src.readText !== null && src.readText !== src.text ? " The text has been edited since it was read." : ""]));
       } else rpane.appendChild($("p", { class: "rvmeta", text: "These terms were typed in, not read from this text. The checks below compare them with it." }));
       /* the checks */
@@ -687,6 +744,13 @@ function viewWorkbench() {
           })));
           rpane.appendChild(box);
         });
+        var rp = src.replay, rbox = $("div", { class: "rdchk" + (rp && rp.ok && rp.rejected ? " hold" : "") }), rn = rp && rp.ok ? rp.months.length : 0;
+        rbox.appendChild($("div", { class: "rdck" }, [!rp ? $("span", { class: "spin" }) : !rp.ok || !rp.has_postings ? glyph("hold") : glyph(rp.rejected ? "hold" : "pass"), $("span", { class: "rdct", text: "Entries already posted still pass the gate under these terms" }),
+          $("span", { class: "rdcn", text: !rp ? "checking" : !rp.ok ? "could not run" : !rp.has_postings ? "nothing posted" : rp.rejected ? rp.rejected + " of " + rn + " month" + (rn === 1 ? "" : "s") + " rejected" : rn + " month" + (rn === 1 ? "" : "s") + " hold" })]));
+        if (rp && rp.ok && rp.rejected) rbox.appendChild($("ul", null, rp.findings.map(function (f) { return $("li", null, [$("span", { text: f.text }), f.detail ? $("div", { class: "small", text: nice(f.detail) }) : null]); })));
+        if (rp && !rp.ok) rbox.appendChild($("div", { class: "small", style: "padding:0 12px 10px", text: rp.error || "" }));
+        rpane.appendChild(rbox);
+        rpane.appendChild($("p", { class: "small rdnote", text: "The fourth check uses the gate, not the text: it replays each month under Already posted against these terms (" + level + " rules). A month that would now be rejected means a term was misread or the posting was wrong. " }));
         rpane.appendChild($("p", { class: "small rdnote", text: "The checks use no model and no answer key. " + (T.misreadings ? "In this project's test they caught " + T.caught + " of " + T.misreadings + " planted misreadings and raised " + (T.false_alarms ? T.false_alarms : "no") + " false alarm on " + T.correct_readings + " correct readings, all of made-up contracts. " : "") + "They do not catch a wrong choice between two readings the text supports. A real contract also states figures that are not billing terms, and the third check will list those." }));
       }
       /* the terms, value by value */
@@ -713,21 +777,28 @@ function viewWorkbench() {
     }
     function drawFoot() {
       foot.textContent = "";
-      var un = unconfirmed(), c = src.linked ? src.check : null, n = c && c.ok ? c.open : 0;
-      foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
-        : src.reading ? "Confirmed at " + hhmm(src.confirmed.at) + ". Changing a term afterwards is your own edit." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
+      var un = unconfirmed(), n = openCount();
+      foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them. Your name goes on every certificate made from them, as you type it: it is not verified." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
+        : src.reading ? "Confirmed by " + src.confirmed.by + " at " + hhmm(src.confirmed.at) + ". Changing a term afterwards means confirming again." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
       var btns = $("span", { class: "rdbtns" }, [$("button", { type: "button", class: "btn", text: un ? "Close without confirming" : "Close", onclick: close })]);
-      if (un) btns.appendChild($("button", { type: "button", class: "btn primary", onclick: confirmTerms }, [icon("check", 14), "Confirm terms"]));
+      if (un) {
+        var who = $("input", { type: "text", class: "rdwho", placeholder: "Your name", "aria-label": "Your name, recorded on the certificate", maxlength: "120", value: confirmer });
+        var ok = $("button", { type: "button", class: "btn primary", onclick: confirmTerms }, confirming ? [$("span", { class: "spin" }), "Confirming"] : [icon("check", 14), "Confirm terms"]);
+        ok.disabled = !confirmer.trim() || confirming;
+        who.addEventListener("input", function () { confirmer = who.value; ok.disabled = !confirmer.trim() || confirming; });
+        who.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); confirmTerms(); } });
+        btns.insertBefore(who, btns.firstChild); btns.appendChild(ok);
+      }
       foot.appendChild(btns);
     }
     function draw(all) { drawBar(); if (all || !editing) drawText(); drawRead(); drawFoot(); }
 
-    el.appendChild($("div", { class: "rdh" }, [$("div", null, [$("h2", { id: "rd-title", text: "Read a contract" }), $("p", { text: "Contract text in, terms out: one model call, three checks with no model, then your confirmation." })]),
+    el.appendChild($("div", { class: "rdh" }, [$("div", null, [$("h2", { id: "rd-title", text: "Read a contract" }), $("p", { text: "Contract text in, terms out: one model call, four checks with no model, then your confirmation." })]),
       $("button", { type: "button", class: "xbtn", title: "Close", "aria-label": "Close", onclick: close }, [icon("cross", 14)])]));
     el.appendChild(bar); el.appendChild($("div", { class: "rdtabs" }, [tabs2.el]));
     el.appendChild($("div", { class: "rdbody" }, [$("section", { class: "rdp t" }, [thead, tpane]), $("section", { class: "rdp r" }, [$("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "What was read" })]), rpane])]));
     el.appendChild(foot);
-    el.addEventListener("close", function () { el.remove(); dlg = null; drawStrip(); refreshHeads(); drawResult(); });
+    el.addEventListener("close", function () { el.remove(); dlg = null; drawStrip(); refreshHeads(); drawResult(); preview(); });
     el.addEventListener("click", function (e) { if (e.target === el) close(); });
     document.body.appendChild(el);
     dlg = { el: el, draw: function () { draw(false); } };
@@ -740,7 +811,7 @@ function viewWorkbench() {
   var CARDS = [
     ["terms", "Contract", "doc", function () { var t = I.terms, c = function (x) { return clauseOf(I, x); }, n;
       if (t.shape === "fixed_price") { n = ((c("milestones") || {}).items || []).length; return "Fixed price · " + money((c("fixed_fee") || {}).total || 0) + " · " + n + " milestone" + (n === 1 ? "" : "s"); }
-      if (t.shape === "time_and_materials") { n = ((c("rate_card") || {}).rates || []).length; return "Time and materials · cap " + money((c("billing_cap") || {}).amount || 0) + " · " + n + " role" + (n === 1 ? "" : "s"); }
+      if (t.shape === "time_and_materials") { n = ((c("rate_card") || {}).rates || []).length; return "Time and materials · " + (c("billing_cap") ? "cap " + money(c("billing_cap").amount || 0) : "no cap") + " · " + n + " role" + (n === 1 ? "" : "s"); }
       if (t.shape === "retainer") return "Retainer · " + money((c("retainer") || {}).monthly_fee || 0) + " a month";
       return words(t.shape); }],
     ["history", "Facts so far", "clock", function () { var h = I.history, out = []; [["approvals", "approval"], ["claims", "claim"], ["determinations", "decision"], ["assignments", "assignment"], ["timecards", "timecard"]].forEach(function (x) { var n = (h[x[0]] || []).length; if (n) out.push(n + " " + x[1] + (n === 1 ? "" : "s")); }); return out.join(" · ") || "Nothing recorded yet"; }],
@@ -831,17 +902,18 @@ function viewWorkbench() {
     var was = stale; edited = true; if (verdict && verdict.res) stale = true; flashNote = note || "";
     try { var id = I.terms.contract_id; I.history.contract_id = id; I.action.contract_id = id; I.action.action_id = id + "@" + I.action.as_of; } catch (e) {}
     refreshHeads(); if (stale !== was) { drawResult(); drawRules(false); }
-    if (key === "terms") { if (src.reading) src.edited = true; recheck(); }
+    if (key === "terms") { if (src.reading) { src.edited = true; if (src.confirmed) { src.confirmed = null; drawResult(); } } recheck(); }
+    else if (key !== "action") recheck();       // the replay check also depends on the facts and the ledger
     clearTimeout(timer); timer = setTimeout(preview, 180);
   }
-  function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level }; }
+  function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level, provenance: provenance() }; }
 
   /* rules */
   function preview() {
     var mine = ++askNo;
     Engine.call("rules", request()).then(function (res) { if (mine !== askNo) return; rules = res; drawRules(true); refreshHeads(); });
   }
-  var levelPick = segmented(["Brief", "Curated", "Exact"], function (i) { level = ["brief", "curated", "exact"][i]; if (verdict && verdict.res) stale = true; drawResult(); preview(); }, "Rule set");
+  var levelPick = segmented(["Brief", "Curated", "Exact"], function (i) { level = ["brief", "curated", "exact"][i]; if (verdict && verdict.res) stale = true; drawResult(); preview(); recheck(); }, "Rule set");
   levelPick.set(1);
   levelPick.el.title = "Brief: only the rules in the build brief. Curated: plus guards such as no double billing. Exact: plus rules that what is due is posted in full when due.";
   function drawRules(fresh) {
@@ -865,13 +937,16 @@ function viewWorkbench() {
     el.appendChild($("div", { class: "rsum" }, [$("span", { text: bits.join(" · ") }), delta.length ? $("span", { class: "delta", text: delta.join(" · ") + (flashNote ? " · " + flashNote.toLowerCase() : "") }) : null]));
     if (rules.stage === "malformed") el.appendChild($("div", { class: "banner fail" }, [$("b", { text: "The gate would reject this action before proving anything." }), $("ul", null, rules.problems.map(function (x) { return $("li", { text: nice(x) }); }))]));
     if (rules.stage === "uncovered") el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The library has no rule for part of this contract, so the gate would answer that it needs a person." }), $("ul", null, rules.uncovered.map(function (x) { return $("li", { text: x }); })), count ? $("div", { class: "small", text: "The rules below are the ones it has for the rest. It does not run them: a proof of part of a contract is not a proof." }) : null]));
+    if ((rules.unconfirmed || []).length) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The gate would send this to a person before proving anything: the terms are not confirmed." }), $("ul", null, rules.unconfirmed.map(function (x) { return $("li", { text: x }); }))]));
+    if ((rules.unsigned || []).length) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The gate would send this action to a person: it posts under a change order nobody has signed." }), $("ul", null, rules.unsigned.map(function (x) { return $("li", { text: x }); })), count ? $("div", { class: "small", text: "The rules below are what the contract as amended would have to satisfy. The gate does not run them for this action. Remove the entries to post, and it will prove the change order on its own." }) : null]));
+    (rules.conditions || []).forEach(function (x) { el.appendChild($("div", { class: "banner info" }, [$("b", { text: "A certificate here would be conditional. " }), x])); });
     (rules.judgments || []).forEach(function (j) { el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "Open question for a person: " }), j.question])); });
     (rules.assumptions || []).forEach(function (a) { el.appendChild($("div", { class: "banner info" }, [$("b", { text: "Assumed about the future: " }), a])); });
     if (!count && rules.stage === "ready") el.appendChild($("div", { class: "banner info", text: "No rules yet. Add contract terms and an action on the left." }));
     rules.obligations.forEach(function (o) {
       var isNew = known && !(o.id in known), isChg = known && !isNew && known[o.id] !== o.formula, s = status[o.id];
       var target = (/\[(.*)\]$/.exec(o.id) || [])[1];
-      var card = $("div", { class: "rule" + (isNew && fresh ? " new" : "") + (isChg && fresh ? " chg" : "") + (s ? " s-" + s : "") + (rules.stage === "uncovered" ? " dim" : "") });
+      var card = $("div", { class: "rule" + (isNew && fresh ? " new" : "") + (isChg && fresh ? " chg" : "") + (s ? " s-" + s : "") + (rules.stage === "uncovered" || rules.stage === "unsigned" || rules.stage === "unconfirmed" ? " dim" : "") });
       var mark = s === "proved" ? glyph("pass") : s === "violated" ? glyph("fail") : s ? glyph("hold") : null;
       card.appendChild($("div", { class: "rh" }, [$("span", { class: "rid", text: o.invariant }), $("span", { class: "rst", text: o.statement }), isNew ? $("span", { class: "tagn", text: "new" }) : isChg ? $("span", { class: "tagn chg", text: "changed" }) : null, mark]));
       var meta = [];
@@ -920,7 +995,10 @@ function viewWorkbench() {
   function headline(v) {
     var n = v.counterexamples.length;
     if (v.result === "PASS" && !v.obligations.length) return ["Nothing to prove", "These inputs gave the gate no rule to check, so its pass says nothing yet. Add terms and an action."];
+    if (conditional(v)) return ["Every rule proved, if the change order is signed", "A conditional certificate was issued. It clears nothing to be posted."];
     if (v.result === "PASS") return ["Every rule proved", "A certificate was issued."];
+    if (v.reason === "unsigned") return ["The change order is not signed", "Nothing can be posted under a change order the action itself proposes. Nothing was proved."];
+    if (v.reason === "unconfirmed") return ["The terms are not confirmed", "A person has to confirm the contract terms before anything is proved against them."];
     if (v.reason === "malformed") return ["The action cannot be read", "It was rejected before any rule was tried."];
     if (v.result === "FAIL") return [n + " rule" + (n === 1 ? "" : "s") + " broken", "The gate found a case where the action breaks the contract."];
     if (v.reason === "uncovered") return ["No rule for part of this contract", "The gate does not guess: it sends the action to a person."];
@@ -931,7 +1009,7 @@ function viewWorkbench() {
     var el = cOut, st = Engine.state; el.textContent = "";
     el.appendChild($("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "Result" }), pill]));
     var un = unconfirmed(), can = st.state !== "off" && !running && !un;
-    if (un) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The contract terms are not confirmed. " }), "A model read them from the contract text. The gate proves an action against the terms it is given, so check them first.",
+    if (un) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The contract terms are not confirmed. " }), src.edited ? "A model read them from the contract text and they have been edited since. The gate proves an action against the terms it is given, so confirm them as they stand now." : "A model read them from the contract text. The gate proves an action against the terms it is given, so check them first.",
       $("div", { class: "addrow" }, [$("button", { type: "button", class: "btn sm primary", onclick: function () { openReader(); } }, ["Review and confirm"])])]));
     var btn = $("button", { type: "button", class: "btn primary wide runbtn", onclick: run }, running ? [$("span", { class: "spin" }), "Proving"] : [icon("play", 13), verdict && verdict.res && !stale ? "Run again" : "Run gate"]);
     btn.disabled = !can; runTop.disabled = !can; el.appendChild(btn);
@@ -940,23 +1018,27 @@ function viewWorkbench() {
       el.appendChild($("div", { class: "pout" }, verdict && verdict.error ? [$("div", { class: "ot", text: "No answer" }), $("div", { class: "os", text: verdict.error })] : [$("div", { class: "ot", text: "Not run yet" }), $("div", { class: "os", text: "Add or change inputs, watch the rules, then run the gate." })]));
     } else {
       var v = verdict.res.verdict, kind = KIND[v.result], h = headline(v), proved = v.obligations.filter(function (o) { return o.status === "proved"; }).length;
-      tabV.appendChild(chip(stale ? "" : kind, stale ? "Out of date" : TITLE[v.result]));
-      var box = $("div", { class: "pout " + kind + (stale ? " stale" : "") }, [$("div", { class: "oh" }, [glyph(kind, true), $("div", null, [$("div", { class: "ow", text: WORD[v.result] }), $("div", { class: "ot", text: h[0] })])]), $("div", { class: "os", text: h[1] })]);
+      var cond = conditional(v), cleared = v.result === "PASS" && !cond ? "cleared" : cond ? "not cleared: needs a signature" : "held back";
+      tabV.appendChild(chip(stale ? "" : kind, stale ? "Out of date" : titleFor(v)));
+      var box = $("div", { class: "pout " + kind + (stale ? " stale" : "") }, [$("div", { class: "oh" }, [glyph(kind, true), $("div", null, [$("div", { class: "ow", text: cond ? "CERTIFIED IF SIGNED" : WORD[v.result] }), $("div", { class: "ot", text: h[0] })])]), $("div", { class: "os", text: h[1] })]);
       el.appendChild(box);
       if (stale) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The inputs have changed since this run. " }), "Run the gate again for an answer about what is on the left now."]));
       el.appendChild($("div", { class: "imp three" + (stale ? " stale" : "") }, [
         $("div", { class: kind }, [$("div", { class: "iv", text: v.obligations.length ? proved + " of " + v.obligations.length : "0" }), $("div", { class: "il", text: "rules proved" })]),
-        $("div", null, [$("div", { class: "iv", text: money(verdict.post.billed) }), $("div", { class: "il", text: (verdict.post.later ? "billing in this plan, " : "billing, ") + (v.result === "PASS" ? "cleared" : "held back") })]),
-        $("div", null, [$("div", { class: "iv", text: money(verdict.post.recognised) }), $("div", { class: "il", text: (verdict.post.later ? "revenue in this plan, " : "revenue, ") + (v.result === "PASS" ? "cleared" : "held back") })])]));
+        $("div", null, [$("div", { class: "iv", text: money(verdict.post.billed) }), $("div", { class: "il", text: (verdict.post.later ? "billing in this plan, " : "billing, ") + cleared })]),
+        $("div", null, [$("div", { class: "iv", text: money(verdict.post.recognised) }), $("div", { class: "il", text: (verdict.post.later ? "revenue in this plan, " : "revenue, ") + cleared })])]));
       var d = $("div", { class: "vd" + (stale ? " stale" : "") });
       v.counterexamples.forEach(function (c) { d.appendChild($("div", { class: "cx" }, [$("div", { class: "cxh" }, [$("span", { class: "eyebrow", text: c.invariant === "WF" ? "Problem" : "Counterexample" }), $("span", { class: "pill mono", text: c.obligation })]), $("p", { class: "cxt", text: c.text }), $("p", { class: "small", text: "Rule broken: " + c.statement })])); });
       var u = v.unknown || {};
+      (u.unconfirmed || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Terms not confirmed" }), $("p", { class: "cxt", text: x })])); });
+      (u.unsigned || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Change order not signed" }), $("p", { class: "cxt", text: x.text })])); });
       (u.uncovered || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "No rule in the library" }), $("p", { class: "cxt", text: x })])); });
       (u.judgment || []).forEach(function (j) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Question for a person" }), $("p", { class: "cxt", text: j.question }), $("p", { class: "small", text: "Record the decision under Facts so far, then run again. Rules waiting on it: " + j.obligations.join(", ") })])); });
       (u.solver || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Undecided" }), $("p", { class: "cxt", text: x.obligation + ": " + x.why })])); });
       var cert = v.certificate;
       if (cert) {
-        d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Certificate" }), $("div", { class: "id", text: cert.certificate_id }), $("p", { class: "small", text: "Prover: " + cert.prover.name + (cert.prover.version ? " " + cert.prover.version : "") + ". Rule library " + cert.library.version + " (" + cert.library.level + "), fingerprint " + cert.library.fingerprint.slice(0, 12) + "." })]));
+        (cert.conditions || []).forEach(function (x) { d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: "Condition" }), $("p", { class: "cxt", text: x })])); });
+        d.appendChild($("div", { class: "cx" }, [$("span", { class: "eyebrow", text: cond ? "Conditional certificate" : "Certificate" }), $("div", { class: "id", text: cert.certificate_id }), cert.terms ? $("p", { class: "small", text: "Terms: " + termsLine(cert.terms) + "." }) : null, $("p", { class: "small", text: "Prover: " + cert.prover.name + (cert.prover.version ? " " + cert.prover.version : "") + ". Rule library " + cert.library.version + " (" + cert.library.level + "), fingerprint " + cert.library.fingerprint.slice(0, 12) + "." })]));
         if (cert.assumptions.length) d.appendChild($("details", null, [$("summary", { text: "What the proof assumes" })].concat(cert.assumptions.map(function (a) { return $("p", { class: "small", text: a }); }))));
       }
       var hs = verdict.res.hashes;
@@ -969,7 +1051,7 @@ function viewWorkbench() {
       runs.forEach(function (r) {
         var rv = r.res.verdict, t = new Date(r.at);
         list.appendChild($("button", { type: "button", class: "runrow" + (verdict && verdict.n === r.n && !stale ? " on" : ""), title: "Open this run: its inputs and its answer", onclick: function () { open(r); } },
-          [$("span", { class: "rn", text: String(r.n) }), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "rtt", text: r.title || "Run" }), $("span", { class: "rts", text: (r.inputs.action.change_order ? "change order" : words(r.inputs.action.type)) + " · as of " + shortDate(r.inputs.action.as_of) + " · " + ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2) })]), chip(KIND[rv.result], TITLE[rv.result])]));
+          [$("span", { class: "rn", text: String(r.n) }), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "rtt", text: r.title || "Run" }), $("span", { class: "rts", text: (r.inputs.action.change_order ? "change order" : words(r.inputs.action.type)) + " · as of " + shortDate(r.inputs.action.as_of) + " · " + ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2) })]), chip(KIND[rv.result], titleFor(rv))]));
       });
       el.appendChild($("div", { class: "colh runsh" }, [$("span", { class: "eyebrow", text: "Runs in this browser" }), $("button", { type: "button", class: "btn link", text: "Clear", onclick: function () { runs = []; try { localStorage.removeItem(RUNS_KEY); } catch (e) {} drawResult(); } })]));
       el.appendChild(list);

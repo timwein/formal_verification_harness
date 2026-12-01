@@ -132,6 +132,36 @@ def test_read_returns_terms_and_their_checks():
     assert guard.used == 0.01
 
 
+def test_a_read_made_in_the_browser_is_the_same_read():
+    """Where no server holds a key, the page makes the model call itself with the visitor's key.
+    It must send what read() sends, and its reply must be handled as read() handles it."""
+    terms, text = demo()[1]
+    want = {k: v for k, v in terms.items() if k != "contract_id"}
+    q = X.request({"text": text, "model": "claude-sonnet-5-5"})
+    assert q["ok"] and q["system_sha256"] == io.sha256(agent.system_prompt()) and q["text_sha256"] == io.sha256(text)
+    body = q["body"]
+    assert body["model"] == "claude-sonnet-5-5" and body["max_tokens"] == X.MAX_OUTPUT_TOKENS and body["output_config"] == {"effort": "medium"}
+    assert body["system"][0]["text"] == agent.system_prompt() and body["messages"] == [{"role": "user", "content": text}]
+    assert "key" not in json.dumps(q).lower().replace("answer key", ""), "the request the page is handed carries no credential"
+    assert X._PRICES == {m: llm.PRICES[m] for m in X._PRICES} and set(X._PRICES) == {m["id"] for m in X.MODELS}
+    reply = {"model": "claude-sonnet-5-5", "stop_reason": "end_turn", "usage": {"input_tokens": 1000, "output_tokens": 500},
+             "content": [{"type": "text", "text": "```json\n" + json.dumps(want) + "\n```"}]}
+    out = X.parsed({"text": text, "model": "claude-sonnet-5-5", "response": reply, "latency_s": 3.2})
+    same = X.read({"text": text, "model": "claude-sonnet-5-5"}, call=stand_in(reply["content"][0]["text"]), guard=llm.Budget(1.0, 0.0))
+    assert out["ok"] and out["terms"] == want == same["terms"] and out["check"] == same["check"]
+    r = out["reading"]
+    assert r["via"] == "browser" and same["reading"]["via"] == "server" and r["latency_s"] == 3.2
+    assert r["cost_usd"] == round(llm.cost_usd("claude-sonnet-5-5", reply["usage"]), 6) and r["text_sha256"] == io.sha256(text)
+    # a refusal, a cut-off reply, an API error and nonsense each come back as a plain error
+    assert "declined" in X.parsed({"text": text, "response": dict(reply, stop_reason="refusal")})["error"]
+    assert "cut off" in X.parsed({"text": text, "response": dict(reply, stop_reason="max_tokens")})["error"]
+    bad_key = X.parsed({"text": text, "response": {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}}})
+    assert bad_key["ok"] is False and "invalid x-api-key" in bad_key["error"]
+    assert X.parsed({"text": text, "response": "nope"})["ok"] is False and X.parsed({"text": " ", "response": reply})["ok"] is False
+    assert X.request({"text": "x" * (X.MAX_TEXT + 1)})["ok"] is False and X.request({"text": text, "model": "other"})["ok"] is False
+    assert json.loads(X.handle("request", json.dumps({"text": text})))["body"]["model"] == X.DEFAULT_MODEL
+
+
 def test_read_refuses_before_spending():
     _, text = demo()[0]
     spent = []

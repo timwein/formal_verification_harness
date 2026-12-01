@@ -98,6 +98,9 @@ def flat(terms):
     return rows
 
 
+TYPED = {"source": "typed"}     # the page's own examples are written out by hand in tests/test_gate_cases.py
+
+
 def verdict_view(v):
     out = {"result": v["result"], "reason": v["reason"], "text": G.render(v),
            "counterexamples": [{"invariant": c["invariant"], "statement": c["statement"], "text": c["text"]} for c in v["counterexamples"]],
@@ -106,6 +109,8 @@ def verdict_view(v):
     cert = v.get("certificate")
     if cert:
         out["certificate"] = {"id": cert["certificate_id"], "prover": cert["prover"], "library": cert["library"],
+                              "kind": cert["kind"], "conditions": cert["conditions"], "terms": cert["terms"],
+                              "terms_line": G.describe_terms(cert["terms"]),
                               "inputs": cert["inputs"], "assumptions": cert.get("assumptions", []),
                               "obligations": [{"id": o["id"], "statement": o["statement"], "scope": o["scope"], "engine": o["engine"]}
                                               for o in cert["obligations"]]}
@@ -186,7 +191,7 @@ def steps234():
     co = T.demo_change_order()
     blocked = T.action("2026-06-15", kind="change_request", change_order=co, schedule=first)
     revised = T.action("2026-06-15", kind="change_request", change_order=T.demo_change_order(), schedule=T.safe_schedule())
-    v2, v3 = G.check(terms, h, T.FP_PRIOR, blocked), G.check(terms, h, T.FP_PRIOR, revised)
+    v2, v3 = G.check(terms, h, T.FP_PRIOR, blocked, provenance=TYPED), G.check(terms, h, T.FP_PRIOR, revised, provenance=TYPED)
     contract = {"name": terms["project_name"], "provider": terms["provider"], "client": terms["client"],
                 "summary": ["Fixed fee %s with a 10%% holdback of %s" % (money(24000000), money(2400000))] +
                            ["%s %s: %s, target %s%s" % (m["id"], m["name"], money(m["amount"]), m["target_date"],
@@ -210,11 +215,11 @@ def steps234():
     tm = T.tm_terms(judgment=True)
     prior = T.tm_prior(already=90 * T.K)
     act = T.action("2026-07-31", *T.july_run())
-    v4 = G.check(tm, T.tm_history(), prior, act)
+    v4 = G.check(tm, T.tm_history(), prior, act, provenance=TYPED)
     granted = T.tm_history(determinations=[{"judgment": "J1", "date": "2026-07-20", "granted": True, "amount": 10 * T.K}])
-    v4b = G.check(tm, granted, prior, act)
+    v4b = G.check(tm, granted, prior, act, provenance=TYPED)
     small = T.tm_history(determinations=[{"judgment": "J1", "date": "2026-07-20", "granted": True, "amount": 2 * T.K}])
-    v4c = G.check(tm, small, prior, act)
+    v4c = G.check(tm, small, prior, act, provenance=TYPED)
     cap = next(c for c in tm["clauses"] if c["type"] == "billing_cap")
     billed = sum(i["amount"] for e in prior["billing_events"] for i in e["items"])
     this = sum(i["amount"] for e in act["post"]["billing_events"] for i in e["items"])
@@ -258,7 +263,7 @@ def dashboard():
         why = set()
         for as_of in R.month_points(ledger):
             act = R.billing_action(cid, ledger, as_of)
-            v = G.check(terms, history, R.prior_ledger(ledger, as_of), act, library=lib)
+            v = G.check(terms, history, R.prior_ledger(ledger, as_of), act, library=lib, provenance={"source": "generated"})
             c["PASS" if v["result"] == "PASS" else "FAIL" if v["result"] == "FAIL" else v["reason"]] += 1
             reasons = sorted(set(plain_reason(x) for x in (v.get("unknown") or {}).get("uncovered", [])))
             why.update(reasons)
@@ -418,7 +423,7 @@ def workbench():
     for t in out:
         t["action"]["action_id"] = "%s@%s" % (t["terms"]["contract_id"], t["action"]["as_of"])
         t["action"]["contract_id"] = t["terms"]["contract_id"]
-        v = G.check(t["terms"], t["history"], t["ledger"], t["action"])
+        v = G.check(t["terms"], t["history"], t["ledger"], t["action"], provenance=TYPED)
         t["expected"] = {"result": v["result"], "reason": v["reason"], "obligations": len(v["obligations"])}
     return {"templates": out}
 

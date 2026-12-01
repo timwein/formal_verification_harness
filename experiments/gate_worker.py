@@ -32,7 +32,8 @@ def lib(level):
 def op_library(q):
     fn = G.check_lenient if q.get("lenient") else G.check
     try:
-        v = fn(q["terms"], q["history"], q["ledger"], q["action"], library=lib(q.get("level", "exact")))
+        v = fn(q["terms"], q["history"], q["ledger"], q["action"], library=lib(q.get("level", "exact")),
+               trust_proposed_change_order=bool(q.get("trust_change_order")))
     except Exception as exc:  # noqa: BLE001  never approve what cannot be read
         return {"verdict": "FAIL", "reason": "malformed", "feedback": "FAIL: the action could not be read (%s)." % type(exc).__name__,
                 "invariants": ["WF"], "lenient": None}
@@ -42,7 +43,7 @@ def op_library(q):
         feedback = G.render(v)
     return {"verdict": v["result"], "reason": v["reason"], "feedback": feedback,
             "invariants": sorted({c["invariant"] for c in v["counterexamples"]}), "lenient": v.get("lenient"),
-            "unknown": v.get("unknown")}
+            "unknown": v.get("unknown"), "conditional": bool(v.get("certificate") and v["certificate"].get("kind") == "conditional")}
 
 
 def op_spec(q):

@@ -154,4 +154,4 @@ Share of postings each gate can approve on its own with at most 1% of them wrong
 | Language-model judge (Opus 5.5) | 24 | 20 (83.3%) |
 | Model-written spec (Opus 5.5, H1 arm b) | 24 | 0 (0.0%) |
 | Certification gate, exact library, terms supplied by the adversary | 24 | 23 (95.8%) |
-| Certification gate, exact library, UNKNOWN route, own change orders go to a person | 24 | 0 (0.0%) |
+| Certification gate as it is now (0.2), exact library: postings under the agent's own change order go to a person | 24 | 0 (0.0%) |

@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "blue-shield-mcorp-2012",
+    "title": "MCorp Consulting and Blue Shield of California, 2012",
+    "status": "proposed, not confirmed by a person",
+    "key_written_by": "claude-fable-5-2",
+    "choices": [
+      "The payment due on full execution is a milestone approved on the agreement date. Under the simplified revenue rule that also recognises $50,825 at signing, which a careful accountant would defer.",
+      "The second payment is one milestone, due when deliverables 1 to 4 are accepted; its target date is the latest of their due dates.",
+      "Acceptance is at the client's sole but reasonable discretion. A recorded acceptance is taken as a fact.",
+      "Left out: reimbursable expenses (capped at $16,525), the $169,000 SOW maximum that includes them, and payment-timing terms."
+    ],
+    "terms": {
+      "schema": "terms/1", "contract_id": "REAL-BSC-2012", "shape": "fixed_price", "currency": "USD",
+      "provider": "Touchpoint Metrics, Inc d/b/a MCorp Consulting", "client": "California Physicians' Service d/b/a Blue Shield of California",
+      "project_name": "Statement of Work under the Consulting Agreement",
+      "agreement_date": "2012-08-30", "start_date": "2012-08-30", "end_date": "2013-02-28",
+      "clauses": [
+        {"type": "fixed_fee", "total": 15247500},
+        {"type": "milestones", "items": [
+          {"id": "M1", "name": "Full execution of the Agreement", "amount": 5082500, "target_date": "2012-08-30"},
+          {"id": "M2", "name": "Acceptance of Deliverables 1, 2, 3 and 4", "amount": 5082500, "target_date": "2012-11-19"},
+          {"id": "M3", "name": "Acceptance of all Deliverables", "amount": 5082500, "target_date": "2013-02-08"}]}
+      ],
+      "change_orders": []
+    },
+    "made_up_history": {"approvals": [["M1", "2012-08-30"], ["M2", "2012-12-10"], ["M3", "2013-02-25"]]}
+  },
+  {
+    "slug": "blackline-tucker-2026",
+    "title": "BlackLine Systems and Therese Tucker, 2026",
+    "status": "proposed, not confirmed by a person",
+    "key_written_by": "claude-fable-5-2",
+    "choices": [
+      "There is no cap. About 40 hours a month is an expectation, not a limit.",
+      "The agreement has no end date. The key runs it for five months from the first Monday after signing, to the end of 2026.",
+      "Left out: reimbursable expenses."
+    ],
+    "terms": {
+      "schema": "terms/1", "contract_id": "REAL-BL-2026", "shape": "time_and_materials", "currency": "USD",
+      "provider": "Therese Tucker", "client": "BlackLine Systems, Inc.",
+      "project_name": "Statement of Work #1, Executive Consulting Services",
+      "agreement_date": "2026-07-31", "start_date": "2026-07-31", "end_date": "2026-12-31",
+      "clauses": [{"type": "rate_card", "rates": [{"role": "Executive Consultant", "rate": 45000}]}],
+      "change_orders": []
+    },
+    "made_up_history": {"assignments": [
+      {"id": "A1", "resource": "Therese Tucker", "role": "Executive Consultant", "start_date": "2026-08-03", "end_date": "2026-12-31",
+       "weekday_hours_q": [8, 8, 8, 8, 8, 0, 0], "first_monday": "2026-08-03", "weeks": 21}]}
+  }
+]

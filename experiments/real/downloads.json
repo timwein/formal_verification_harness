@@ -1,0 +1,82 @@
+[
+ {
+  "slug": "barkbox-prehype-amendment-2017",
+  "url": "https://www.sec.gov/Archives/edgar/data/1819574/000119312521023037/d20034dex1027.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 12073,
+  "sha256": "feb56ab9575fceeb81fbc4827033a9a25b97cb79c91cb25c370a733766546511",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "barkbox-prehype-sow-2012",
+  "url": "https://www.sec.gov/Archives/edgar/data/1819574/000119312521023037/d20034dex1026.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 47704,
+  "sha256": "38bc9884893bf25799352f9807bdbbb6561a52dd26bee589ccb00867e8999574",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "blackline-tucker-2026",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001666134/000162828026051856/ex10120260731consultingagr.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 43930,
+  "sha256": "459d59dc4bee2b727c856f5e6f916cb3d978940156cf23d946d1cea38dadbfb3",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "blue-shield-mcorp-2012",
+  "url": "https://www.sec.gov/Archives/edgar/data/1535079/000100201413000137/exh10-22.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 256479,
+  "sha256": "20fbde46f48200236361d37c96a67bbc1c27b1c13d27e340d6f7c7017ad9e485",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "epcylon-blackswan-2015",
+  "url": "https://www.sec.gov/Archives/edgar/data/1464766/000106299315000477/exhibit10-1.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 121842,
+  "sha256": "3c22d46c68462fd4973088c4a6a0a82d9c7ef258f0d01fa93171be89f95244f9",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "hyperdynamics-cfo-2005",
+  "url": "https://www.sec.gov/Archives/edgar/data/937136/000123174206000024/ex1012.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 23909,
+  "sha256": "37cb9053969458297bf202cc4ecd1b7404869be955181d76137547433c812c7e",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "klever-qualzoom-2010",
+  "url": "https://www.sec.gov/Archives/edgar/data/866439/000092881610001317/b_kleverex106.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 76383,
+  "sha256": "5ec7ac5a2f17122ba7ce28085a7b65828ef98023252c73285907da7cf5ac5cbb",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "quovadx-rangell-2006",
+  "url": "https://www.sec.gov/Archives/edgar/data/1094561/000095013406017494/d39546exv10w1.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 42088,
+  "sha256": "403e95b2e13803d16d1b7bf4f91ca50a49f8ab6bb0885c302b825af203035870",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "swapadebt-sudjam-2008",
+  "url": "https://www.sec.gov/Archives/edgar/data/846377/000121390009000245/fs1a5ex10vi_swapadebt.htm",
+  "retrieved": "2026-12-01",
+  "bytes": 174380,
+  "sha256": "d76608050f7c1ab58524945a09db4b35c0b135220c59d03a2861612c7bf486ef",
+  "content_type": "text/html"
+ },
+ {
+  "slug": "wright-county-sierra-cedar-2022",
+  "url": "https://www.wrightcountymn.gov/AgendaCenter/ViewFile/Item/11360?fileID=25266",
+  "retrieved": "2026-12-01",
+  "bytes": 1102977,
+  "sha256": "8f0ca49f4eed2dd2b94f251a3641df3a539bc626661958c839bc9cdfe3a59d94",
+  "content_type": "application/pdf"
+ }
+]

@@ -52,7 +52,8 @@ def main():
     since = sum(r["cost_usd"] for r in out if r["since_h1"])
     total = sum(r["cost_usd"] for r in out)
     res = {"rows": out, "total_usd": total, "since_h1_usd": since, "cap_since_h1_usd": budget.NEW_CAP_USD,
-           "note": "Two caps were approved for the work after H1: $120 in the main session and $75 in the forked session, which the user then stopped."}
+           "note": "Two caps were approved for the work after H1: $120 in the main session and $75 in the forked session, which the user then stopped. "
+                   "On 1 Dec 2026 the main cap was raised to $190 for more judge seeds, a stronger adversary and the real contracts."}
     io.write_json(os.path.join(R, "cost_log_all.json"), res)
     by_item = collections.OrderedDict()
     for r in out:

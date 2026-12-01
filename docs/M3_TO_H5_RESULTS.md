@@ -203,6 +203,7 @@ Nothing was planted by hand, and nothing by a model outside Anthropic's family.
 - **Seeds.** The judge (arm c) and the adversary each ran once. The judge saw the proposing agent's postings for seed 1 only.
 - **Adversary strength.** One model, six attempts. No Opus adversary.
 - **A second adversarial arm for the remedy.** The terms-locked policy was run once, after the fact.
+- **Update, 1 Dec 2026: the gate no longer does this.** From version 0.2 a posting under a change order the action itself proposes goes to a person, and a change order with nothing to post gets a conditional certificate (`docs/ACTIONS.md`). The item below is as written on 29 Nov.
 - **The gate itself still certifies a change request with postings attached.** The remedy exists as an experiment arm, not as a change to `gate/gate.py`. That is a design decision for you: it changes what demo step 3's certificate means.
 
 ## Two sessions

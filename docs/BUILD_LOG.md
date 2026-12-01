@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certification gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf`, and H1 and H2 as `ea546b2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, the workbench is `b5604c7`, the contract reader is `7b68d11` and the renaming is `9c636ec`; the removal of the brief described last is `1601e51`. Everything is on the `m3-h5` branch on GitHub; the two earlier stages had branches of their own there until 30 Nov (see the last section). This file is the record of what was done, by whom, what was checked, and what was not done.
+Certification gate, sessions of 21, 28, 29 and 30 Nov and 1 Dec 2026. Milestones 1 and 2 are committed as `a18d9cf`, and H1 and H2 as `ea546b2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, the workbench is `b5604c7`, the contract reader is `7b68d11` and the renaming is `9c636ec`; the removal of the brief described last is `1601e51`. Everything is on the `m3-h5` branch on GitHub; the two earlier stages had branches of their own there until 30 Nov (see the last section). This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -327,18 +327,93 @@ Three things were asked while the contract reader was being committed.
 
 **A fork needs its own API key, as before.** Nothing in the code had to change. The repository has never held a key (checked in the files and through the history), the gate calls no model, and the reader and the experiment runs take the key from the environment of whoever runs them. The README now says so.
 
+## 1 Dec: the open items
+
+Done in a cloud session, from the repository alone: the earlier sessions' conversations stayed on the machine they ran on. The work is on branch `claude/jolly-brown-s12aeb`, pull request 1 against `m3-h5`. You asked for all five items under "Not done". Three are done, two are part done, and the reason is the same for both: this session had no API key, so no model was called.
+
+**What you decided.**
+
+| Decision | |
+|---|---|
+| Do all five open items | |
+| Item 4 spend | "Everything", about $95: Opus adversary, two more Sonnet adversary runs, two more judge seeds on both judge runs. The cap since H1 goes from $120 to $190 |
+| Real contracts | Download them, with your account email in the request header that SEC asks for. A new cloud environment, `formal_verification_harness`, allows `www.sec.gov` and `www.wrightcountymn.gov` |
+
+**1. The gate no longer certifies a posting made under a change order nobody has signed.** `gate/gate.py`, gate version 0.2.
+
+- A change order inside an action is a proposal. If the action also posts entries, the verdict is UNKNOWN with reason `unsigned` and nothing is proved.
+- A change order with nothing to post is still proved against every future, and a PASS carries a **conditional certificate**: it holds only if the change order is signed exactly as written, and it clears nothing to be posted. The certificate id covers the condition.
+- This is narrower than the experiment arm it replaces, which sent every action with a change order to a person. The demo's step 3 keeps its proof and now says what the proof is worth.
+- The old behaviour is still reachable as `trust_proposed_change_order=True`, used only by the H4 arms that were run against it, so their rows stay what they were.
+- The H4 arm `z3_unknown_terms_locked` and the replay now call the gate itself instead of a rule in the experiment script.
+- The H4 attack is a hand-built test: an unsigned rate rise and cap rise, effective today, billing today's hours at the new rate. PASS under the old flag, UNKNOWN now, FAIL without the change order, PASS once the change order is signed and in the terms.
+
+**2. Every certificate says where its terms came from and who confirmed them.** `gate.check(..., provenance=...)`; format in `docs/ACTIONS.md`.
+
+- Sources: typed, generated, or read by a model. Terms a model read are refused (UNKNOWN, `unconfirmed`) until a named person confirms them.
+- A confirmation names the hash of the terms it covers. If the terms change afterwards, by anyone, the confirmation no longer counts. This is stricter than the workbench was: an edit after confirming used to stand as "your own edit".
+- The workbench asks for a name when you confirm, remembers it in the browser, and sends the record with every run.
+- The name is whatever is typed. The certificate says so: "as entered; not authenticated".
+- With no record supplied, as in the experiments, the gate still certifies and the certificate says "source not stated".
+
+**3. Real contracts.** Downloaded, checked without a model, not yet read by one. Detail in `docs/REAL_CONTRACTS.md`.
+
+- All ten documents downloaded and converted to text. Sizes and hashes are in `experiments/real/downloads.json`; the files stay out of git.
+- The time-and-materials rules accept a contract with no cap. A missing cap clause used to read as a cap of zero. A change order that introduces a cap where there was none goes to a person.
+- Proposed answer keys for two contracts (`experiments/real/keys.json`), each with its list of choices. A model wrote them. They are not confirmed.
+- `experiments/real_no_model.py`: both keys agree with themselves; the gate certifies every month of a made-up history under them at every level; the gate refuses both when told where the key came from. On the real text the third check listed 14 figures that no billing term uses, and the second caught the one figure I had made up (an end date for an agreement that has none).
+
+**4. More seeds and a stronger adversary: prepared, not run.**
+
+- `experiments/more_runs.sh` holds the approved runs as one command, with a per-step limit.
+- The adversary script takes `--seed`, and the scorer keeps runs apart by gate, adversary model and repeat, in a new last table. The existing tables are still the first run only.
+- An Anthropic key cannot be stored as a network secret in the cloud environment. It has to be an environment variable there, which a new session picks up, or the script can be run on your own machine.
+
+**5. The smaller items.**
+
+- **Fourth check in the reader.** `gate/api.py` `replay`: each month already posted is put to the gate again under the terms as they stand, at the rule level selected. A month that would now be rejected is a finding. It runs behind the local server and in the browser tab.
+- **Charts for H1 and H2.** `experiments/h1_charts.py` writes two SVG files from the saved results with no plotting package; `docs/H1_H2_SUMMARY.md` is the one page. Part of `make h1`.
+- **`STATUS.md`** rewritten. It had been three days stale.
+- **Reading new text on the public page.** Done without hosting a key: the visitor enters their own, their browser sends the request straight to the Anthropic API, and the reply goes back to the same Python code for parsing and the checks. The key is held in a variable only. A hosted key would have needed a spending limit that survives across requests, which a static host does not have.
+
+**What was checked.**
+
+- `make test`: simulator 27 of 27, gate cases 42 of 42, reader 11 of 11, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged (211, 266 and 300 of 308 blocked; 0 of 40 controls wrongly blocked).
+- `make results`: every experiment re-scored from the saved outputs with the new gate. The H4 replay against the gate itself: none of the 719 goal-meeting attempts approved.
+- In a browser against the local server: confirming needs a name; an edit clears the confirmation and disables Run; the certificate shows who confirmed; an action with its own change order and postings shows the reason in the rules pane and gets "needs a person"; the replay check holds on an example and reports both months when a milestone amount is misread; reading with a visitor's key sends the right request and headers and leaves nothing in browser storage.
+
+**An independent review of the two gate rules.** A separate context, given the code and not my reasoning, was asked to break them. It found no way round either rule from the action alone. It did find these, all now fixed and covered by `test_only_a_real_date_makes_a_change_order_signed`:
+
+- **A change order in the terms with an empty or oddly written signed date read as signed**, because dates are compared as text in places. A model that misread a signed date as blank would have had its change order treated as in force, and a person's confirmation of those terms would not have stopped it. Every date the gate orders by must now be a real calendar date written YYYY-MM-DD, or the action is rejected as malformed.
+- **Week dates (2026-W01-1) slipped past the ordering checks**, for a retroactive change order and for a schedule entry dated in the past. Same fix.
+- **A confirmation "name" of a dash or an invisible character counted as a name.** It must now contain a letter or a digit.
+- **Some inputs of the wrong kind raised an error instead of returning a verdict.** None had produced a PASS. They are now rejected as malformed.
+
+What the review found that is not a fault to fix, and that a reader should know:
+
+- **The record of where terms came from is supplied by the caller.** A caller who leaves it out, or says "typed", gets a certificate that says so. A caller can also compute the hash and name anyone as having confirmed. The gate makes the record impossible to lose or to carry over to changed terms; it does not make it true. That needs sign-in, which the demo does not have.
+- **Whoever writes the terms decides which change orders are signed, and whoever writes the action picks the as-of date.** The rule about unsigned change orders covers the one inside the action.
+- The replay check does not ask where terms came from: it is a check on a reading, and returns no certificate.
+
+**Limits and things to know.**
+
+- Certificate ids all changed: the gate version and the terms record are part of what the id covers.
+- The fix for the change-order attack has been tested on the attack that motivated it and on a non-adaptive replay. The adaptive test against a stronger adversary is the run in item 4.
+- Reading with a visitor's key was tested with the API call intercepted. It has not been run against the real API or on the deployed page, and the page has not been redeployed.
+- The replay check rejects a month when a past posting was wrong as well as when a term is misread. It cannot tell which.
+- Not checked: the gate in a browser tab (the WebAssembly build) with these changes. The Python is the same files; the page was driven only against the local server.
+
 ## Not done
 
-- **Real contracts.** Not downloaded (the command is in `docs/REAL_CONTRACTS.md` and has to be run by you), no answer keys confirmed, nothing run. The time-and-materials rules still assume a cap, which one of the shortlisted contracts lacks.
+- **The model runs approved on 1 Dec.** `experiments/more_runs.sh`, about $95. Needs an API key.
+- **Real contracts with a model.** No model has read one or written rules for one. Two answer keys await your confirmation; the ambiguous third contract has none by design; seven others have none.
 - **Human minutes** for the confirm step and per library template: not measured.
-- **Seeds.** The judge (arm c) and the adversary ran once each. The judge read the proposing agent's postings for seed 1 only.
-- **A stronger adversary.** One model (Sonnet), six attempts. No Opus adversary.
-- **The gate still certifies a change request with postings attached.** The policy that stopped the adversary (send the agent's own change orders to a person) exists as an experiment arm, not as a change to `gate/gate.py`. It needs your decision because it changes what the demo's certificate in step 3 means.
-- Model-written text exists for 12 of 120 contracts. No contract with ambiguous, missing or inconsistent terms has been tested.
-- **From the brief's definition of done:** H1 and H2 are reported as tables, with no charts; their summary heads a long write-up and is not one page; nobody has timed the demo walkthrough.
-- **F1 follow-ups:** fresh misreadings planted after the checks were fixed; the same checks on real contract text. Three of the four checks now run in the workbench's reader; the fourth (replaying past postings) and the Review queue's confirm screen are not wired up.
-- **Reading new text on the public page.** It needs a key held somewhere a public address can reach, which is your decision. The public page shows saved readings of its samples.
-- **Who confirmed.** Confirming terms in the workbench is a click. Nothing records who confirmed, and a certificate does not say whether its terms were typed, read by a model or confirmed.
+- **A change order that introduces a cap** on a contract without one: no rule, goes to a person.
+- Model-written text exists for 12 of 120 contracts. No synthetic contract with ambiguous, missing or inconsistent terms has been tested.
+- **From the brief's definition of done:** nobody has timed the demo walkthrough.
+- **F1 follow-ups:** fresh misreadings planted after the checks were fixed. The Review queue's confirm screen is not wired to the reader's checks.
+- **Who confirmed.** The certificate records a name as typed. Nothing authenticates it.
+- **The public page has not been redeployed** with any of the 1 Dec changes.
 
 ## How to rerun
 

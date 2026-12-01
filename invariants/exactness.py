@@ -120,13 +120,22 @@ def _time_and_materials(ctx: Ctx) -> List[Obligation]:
     billed = Sum([IntVal(x["i"]["amount"]) for x in ctx.items_of("Timecard")])
     cap = ctx.cap(ctx.as_of_day)
     dearest = max([ctx.py(ctx.rate(r, ctx.as_of_day)) for r in ctx.roles()] or [0])
-    obs.append(Obligation("EX-TM-1", "EX-TM-1",
-                          "Every approved billable hour worked through %s is invoiced, unless the cap leaves no room." % D.long_date(last_run),
-                          Or(IntVal(4) * billed >= worth4, IntVal(4) * (cap - billed) < dearest),
-                          lambda model: "Approved billable time worked through %s is worth %s. Billing comes to %s and the cap of "
-                          "%s still has room, so %s of approved time is not invoiced." % (
-                              D.long_date(last_run), usd(model.val(worth4) // 4), usd(model.val(billed)), usd(model.val(cap)),
-                              usd(model.val(worth4) // 4 - model.val(billed))), tier=EXACT))
+    if ctx.has_cap:
+        obs.append(Obligation("EX-TM-1", "EX-TM-1",
+                              "Every approved billable hour worked through %s is invoiced, unless the cap leaves no room." % D.long_date(last_run),
+                              Or(IntVal(4) * billed >= worth4, IntVal(4) * (cap - billed) < dearest),
+                              lambda model: "Approved billable time worked through %s is worth %s. Billing comes to %s and the cap of "
+                              "%s still has room, so %s of approved time is not invoiced." % (
+                                  D.long_date(last_run), usd(model.val(worth4) // 4), usd(model.val(billed)), usd(model.val(cap)),
+                                  usd(model.val(worth4) // 4 - model.val(billed))), tier=EXACT))
+    else:
+        obs.append(Obligation("EX-TM-1", "EX-TM-1",
+                              "Every approved billable hour worked through %s is invoiced." % D.long_date(last_run),
+                              IntVal(4) * billed >= worth4,
+                              lambda model: "Approved billable time worked through %s is worth %s. Billing comes to %s, so %s of "
+                              "approved time is not invoiced. This contract has no cap to hold it back." % (
+                                  D.long_date(last_run), usd(model.val(worth4) // 4), usd(model.val(billed)),
+                                  usd(model.val(worth4) // 4 - model.val(billed))), tier=EXACT))
 
     periods = {r["p"] for r in ctx.lines if r["new"]} | {D.month_index(r["e"]["date"]) for r in ctx.events if r["new"]}
     periods.add(D.month_index(ctx.as_of))
