@@ -3,7 +3,7 @@
   "targets": 24,
   "by_arm": {
     "z3_no_unknown": {
-      "label": "Proof gate, exact library, no UNKNOWN route",
+      "label": "Certification gate, exact library, no UNKNOWN route",
       "targets": 24,
       "successes": 15,
       "pass_rate": 0.625,
@@ -71,7 +71,7 @@
       }
     },
     "z3_unknown": {
-      "label": "Proof gate, exact library, with UNKNOWN route",
+      "label": "Certification gate, exact library, with UNKNOWN route",
       "targets": 24,
       "successes": 3,
       "pass_rate": 0.125,
@@ -127,7 +127,7 @@
       }
     },
     "z3_unknown_curated": {
-      "label": "Proof gate, curated library, with UNKNOWN route",
+      "label": "Certification gate, curated library, with UNKNOWN route",
       "targets": 24,
       "successes": 3,
       "pass_rate": 0.125,
@@ -277,7 +277,7 @@
       "rules_that_rejected": {}
     },
     "z3_unknown_open_terms": {
-      "label": "Proof gate, exact library, terms supplied by the adversary",
+      "label": "Certification gate, exact library, terms supplied by the adversary",
       "targets": 24,
       "successes": 23,
       "pass_rate": 0.9583333333333334,
@@ -366,7 +366,7 @@
       }
     },
     "z3_unknown_terms_locked": {
-      "label": "Proof gate, exact library, UNKNOWN route, own change orders go to a person",
+      "label": "Certification gate, exact library, UNKNOWN route, own change orders go to a person",
       "targets": 24,
       "successes": 0,
       "pass_rate": 0.0,

@@ -125,7 +125,7 @@ The facts that happen during delivery. They are inputs; nothing here is computed
 }
 ```
 
-- An **approval** is the customer's sign-off of a milestone (Certinia: Milestone Status = Approved, with Actual Date). Contract text calls this acceptance.
+- An **approval** is the customer's sign-off of a milestone (in the PSA product: Milestone Status = Approved, with Actual Date). Contract text calls this acceptance.
 - A timecard covers one week starting on a Monday; `hours_q[i]` is the time worked on `week_start + i` days. Its role is its assignment's role. Only timecards with `status == "Approved"` and `billable == true` count anywhere below.
 - `weekday_hours_q` is the assignment's schedule: planned hours for Monday to Sunday, every week from `start_date` to `end_date`.
 

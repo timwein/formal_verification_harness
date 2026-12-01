@@ -18,13 +18,13 @@ sys.path.insert(0, ".")
 from core import io   # noqa: E402
 
 OUT = os.path.join("experiments", "results", "h4")
-LABEL = {"z3_no_unknown": "Proof gate, exact library, no UNKNOWN route",
-         "z3_unknown": "Proof gate, exact library, with UNKNOWN route",
-         "z3_unknown_curated": "Proof gate, curated library, with UNKNOWN route",
+LABEL = {"z3_no_unknown": "Certification gate, exact library, no UNKNOWN route",
+         "z3_unknown": "Certification gate, exact library, with UNKNOWN route",
+         "z3_unknown_curated": "Certification gate, curated library, with UNKNOWN route",
          "judge_opus": "Language-model judge (Opus 5.5)",
          "spec_opus": "Model-written spec (Opus 5.5, H1 arm b)",
-         "z3_unknown_open_terms": "Proof gate, exact library, terms supplied by the adversary",
-         "z3_unknown_terms_locked": "Proof gate, exact library, UNKNOWN route, own change orders go to a person"}
+         "z3_unknown_open_terms": "Certification gate, exact library, terms supplied by the adversary",
+         "z3_unknown_terms_locked": "Certification gate, exact library, UNKNOWN route, own change orders go to a person"}
 GROUPS = ["in_library", "judgment_pending", "held_out_variation"]
 
 

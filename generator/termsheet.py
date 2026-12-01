@@ -7,7 +7,7 @@ Two uses:
 
 It only restates the terms. It computes nothing about billing or revenue.
 Contract wording is used throughout ("Change Order", "acceptance", "not to exceed"),
-not Certinia record labels.
+not the PSA product's record labels.
 """
 from __future__ import annotations
 

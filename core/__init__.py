@@ -1,1 +1,1 @@
-"""Shared primitives for the proof-gate harness: dates, units, I/O, vocabulary."""
+"""Shared primitives for the certification-gate harness: dates, units, I/O, vocabulary."""

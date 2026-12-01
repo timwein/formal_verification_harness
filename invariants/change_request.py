@@ -1,4 +1,4 @@
-"""Rules for a proposed change order (Certinia: a Change Request).
+"""Rules for a proposed change order (the PSA record is a Change Request).
 
   CR-1  An amendment applies only from its effective date: a proposal cannot take effect before it is made.
   CR-2  Each operation is well formed against the contract as it stands (added by the library author).

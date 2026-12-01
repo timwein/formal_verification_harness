@@ -1,10 +1,10 @@
-# STATUS: Certinia proof gate
+# STATUS: Certification gate
 As of 28 Nov 2026. Milestones 1 and 2 are committed (a18d9cf, branch milestones-1-2). The H1 and H2 work is on disk but not committed. Fuller detail: docs/BUILD_LOG.md, docs/M1_M2_RESULTS.md, docs/H1_H2_RESULTS.md.
 
 ## 1. Repo tree
 | Folder | What it does |
 |---|---|
-| core/ | Dates, units, canonical JSON and hashing, and the Certinia vocabulary map |
+| core/ | Dates, units, canonical JSON and hashing, and the PSA vocabulary map |
 | generator/ | Term and history sampler, ledger simulator, reference actions, term sheet, contract authoring, fidelity check, dataset command |
 | generator/style/ | Style digest and candidate list from 14 real public contracts |
 | invariants/ | The spec library: formula layer, terms-in-effect rules, one module per contract shape, shared identities, change-order rules, exactness rules, level registry |
@@ -30,7 +30,7 @@ As of 28 Nov 2026. Milestones 1 and 2 are committed (a18d9cf, branch milestones-
 | 7. Demo UI | Not started |
 
 ## 3. Where the build differs from the brief, and why
-- **Object names.** Records say Change Request and Assignment, because Certinia's public docs have no Change Order object and no "Resource Assignment" label. Contract text keeps "Change Order". Holdback and retainer are labelled as the demo's own.
+- **Object names.** Records say Change Request and Assignment, because the PSA product's public docs have no Change Order object and no "Resource Assignment" label. Contract text keeps "Change Order". Holdback and retainer are labelled as the demo's own.
 - **A ledger simulator was added.** It defines the correct posting independently of the library, so catch rates are not true by construction. Agreed at alignment.
 - **Three library levels, not one.** Brief (section 5 only), curated (plus 9 guards), exact (plus 7 rules). The brief's invariants are upper bounds and missed understatements; you chose to run both.
 - **Forward proofs.** Schedules, change orders and re-plans are proved over every future, not only checked as dated postings. Agreed at alignment.
@@ -87,8 +87,8 @@ H1 and H2, 24 in-library test contracts (96 wrong, 177 clean postings), three se
 - **In progress:** arm (b) on the 12 model-written contracts; 23 of 36 calls logged when this was written, not yet scored. A paired plain-text run for the same contracts is approved and not started.
 - **Not run:** arm (c), H3, H4, H5.
 
-## 8. Certinia object names checked against public docs
-Checked against Certinia's public help and technical reference, release 2026.2.
+## 8. Object names checked against the PSA product's public docs
+Checked against the vendor's public help and technical reference, release 2026.2.
 
 - **Confirmed:** Project, Milestone, Rate Card (and Rate Card Set), Schedule, Timecard and Timecard Split, Billing Event (with Batch and Item, and its Category values), Budget, Miscellaneous Adjustment, Expense Report. From Revenue Management: Revenue Contract, Performance Obligation, Recognition Template, Recognition Schedule, Recognition Transaction.
 - **Different name:** "Resource Assignment" is Assignment. "Change Order" is a Change Request (an Opportunity plus a Budget type).

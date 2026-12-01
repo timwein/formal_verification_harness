@@ -66,7 +66,7 @@
           "within_budget": true,
           "threshold": 0.95
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 62,
           "share": 0.8732394366197183,
           "wrong_among_approved": 1,
@@ -74,7 +74,7 @@
           "error_upper95": 0.07424215898301674,
           "within_budget": false
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 62,
           "share": 0.8732394366197183,
           "wrong_among_approved": 1,
@@ -82,7 +82,7 @@
           "error_upper95": 0.07424215898301674,
           "within_budget": false
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 61,
           "share": 0.8591549295774648,
           "wrong_among_approved": 0,
@@ -181,7 +181,7 @@
           "within_budget": true,
           "threshold": 0.8
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 69,
           "share": 0.971830985915493,
           "wrong_among_approved": 1,
@@ -189,7 +189,7 @@
           "error_upper95": 0.06691432889533305,
           "within_budget": false
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 69,
           "share": 0.971830985915493,
           "wrong_among_approved": 1,
@@ -197,7 +197,7 @@
           "error_upper95": 0.06691432889533305,
           "within_budget": false
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 68,
           "share": 0.9577464788732394,
           "wrong_among_approved": 0,
@@ -296,7 +296,7 @@
           "within_budget": true,
           "threshold": 0.72
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 71,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -304,7 +304,7 @@
           "error_upper95": 0.041315658706909515,
           "within_budget": true
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 71,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -312,7 +312,7 @@
           "error_upper95": 0.041315658706909515,
           "within_budget": true
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 71,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -411,7 +411,7 @@
           "within_budget": true,
           "threshold": 0.72
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 202,
           "share": 0.9483568075117371,
           "wrong_among_approved": 2,
@@ -419,7 +419,7 @@
           "error_upper95": 0.0308375378321642,
           "within_budget": true
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 202,
           "share": 0.9483568075117371,
           "wrong_among_approved": 2,
@@ -427,7 +427,7 @@
           "error_upper95": 0.0308375378321642,
           "within_budget": true
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 200,
           "share": 0.9389671361502347,
           "wrong_among_approved": 0,
@@ -477,7 +477,7 @@
           "error_upper95": 0.09528500408700687,
           "within_budget": false
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 182,
           "share": 0.8544600938967136,
           "wrong_among_approved": 5,
@@ -485,7 +485,7 @@
           "error_upper95": 0.056892564108092465,
           "within_budget": false
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 182,
           "share": 0.8544600938967136,
           "wrong_among_approved": 5,
@@ -493,7 +493,7 @@
           "error_upper95": 0.056892564108092465,
           "within_budget": false
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 177,
           "share": 0.8309859154929577,
           "wrong_among_approved": 0,
@@ -541,7 +541,7 @@
           "error_upper95": 0.04245644233257456,
           "within_budget": false
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 210,
           "share": 0.9859154929577465,
           "wrong_among_approved": 2,
@@ -549,7 +549,7 @@
           "error_upper95": 0.029674800212804164,
           "within_budget": true
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 209,
           "share": 0.9812206572769953,
           "wrong_among_approved": 1,
@@ -557,7 +557,7 @@
           "error_upper95": 0.022495630136706468,
           "within_budget": true
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 208,
           "share": 0.9765258215962441,
           "wrong_among_approved": 0,
@@ -605,7 +605,7 @@
           "error_upper95": 0.013966028153697463,
           "within_budget": true
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 213,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -613,7 +613,7 @@
           "error_upper95": 0.013966028153697463,
           "within_budget": true
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 213,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -621,7 +621,7 @@
           "error_upper95": 0.013966028153697463,
           "within_budget": true
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 213,
           "share": 1.0,
           "wrong_among_approved": 0,
@@ -669,7 +669,7 @@
           "error_upper95": 0.03963905232885263,
           "within_budget": false
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "auto_approved": 605,
           "share": 0.94679186228482,
           "wrong_among_approved": 7,
@@ -677,7 +677,7 @@
           "error_upper95": 0.021622083706434425,
           "within_budget": false
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "auto_approved": 604,
           "share": 0.945226917057903,
           "wrong_among_approved": 6,
@@ -685,7 +685,7 @@
           "error_upper95": 0.019511886090961165,
           "within_budget": true
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "auto_approved": 598,
           "share": 0.9358372456964006,
           "wrong_among_approved": 0,
@@ -722,19 +722,19 @@
   },
   "planted_reweighted": {
     "gates": {
-      "proof gate, brief library": {
+      "certification gate, brief library": {
         "approve_correct": 1.0,
         "approve_wrong": 0.2916666666666667,
         "n_correct": 177,
         "n_wrong": 96
       },
-      "proof gate, curated library": {
+      "certification gate, curated library": {
         "approve_correct": 1.0,
         "approve_wrong": 0.125,
         "n_correct": 177,
         "n_wrong": 96
       },
-      "proof gate, exact library": {
+      "certification gate, exact library": {
         "approve_correct": 1.0,
         "approve_wrong": 0.010416666666666666,
         "n_correct": 177,
@@ -783,17 +783,17 @@
           "share": 1.0,
           "error_rate": 0.005
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.9964583333333333,
           "error_rate": 0.0014635166213673428,
           "share_if_used_anyway": 0.9964583333333333
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.995625,
           "error_rate": 0.0006277463904582549,
           "share_if_used_anyway": 0.995625
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.9950520833333333,
           "error_rate": 5.234231876472128e-05,
           "share_if_used_anyway": 0.9950520833333333
@@ -849,17 +849,17 @@
           "share": 1.0,
           "error_rate": 0.01
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.9929166666666667,
           "error_rate": 0.0029374737725556023,
           "share_if_used_anyway": 0.9929166666666667
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.99125,
           "error_rate": 0.0012610340479192938,
           "share_if_used_anyway": 0.99125
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.9901041666666667,
           "error_rate": 0.00010520778537611783,
           "share_if_used_anyway": 0.9901041666666667
@@ -915,17 +915,17 @@
           "share": 0.0,
           "error_rate": 0.02
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.9858333333333333,
           "error_rate": 0.005917159763313609,
           "share_if_used_anyway": 0.9858333333333333
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.9824999999999999,
           "error_rate": 0.002544529262086514,
           "share_if_used_anyway": 0.9824999999999999
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.9802083333333333,
           "error_rate": 0.00021253985122210412,
           "share_if_used_anyway": 0.9802083333333333
@@ -981,17 +981,17 @@
           "share": 0.0,
           "error_rate": 0.05
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.0,
           "error_rate": 0.015118790496760263,
           "share_if_used_anyway": 0.9645833333333332
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.9562499999999999,
           "error_rate": 0.006535947712418302,
           "share_if_used_anyway": 0.9562499999999999
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.9505208333333333,
           "error_rate": 0.0005479452054794521,
           "share_if_used_anyway": 0.9505208333333333
@@ -1047,17 +1047,17 @@
           "share": 0.0,
           "error_rate": 0.1
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.0,
           "error_rate": 0.03139013452914798,
           "share_if_used_anyway": 0.9291666666666667
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.0,
           "error_rate": 0.013698630136986302,
           "share_if_used_anyway": 0.9125
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.9010416666666667,
           "error_rate": 0.0011560693641618496,
           "share_if_used_anyway": 0.9010416666666667
@@ -1113,17 +1113,17 @@
           "share": 0.0,
           "error_rate": 0.2
         },
-        "proof gate, brief library": {
+        "certification gate, brief library": {
           "share": 0.0,
           "error_rate": 0.06796116504854369,
           "share_if_used_anyway": 0.8583333333333334
         },
-        "proof gate, curated library": {
+        "certification gate, curated library": {
           "share": 0.0,
           "error_rate": 0.030303030303030304,
           "share_if_used_anyway": 0.8250000000000001
         },
-        "proof gate, exact library": {
+        "certification gate, exact library": {
           "share": 0.8020833333333334,
           "error_rate": 0.0025974025974025974,
           "share_if_used_anyway": 0.8020833333333334
@@ -1178,7 +1178,7 @@
   },
   "under_attack": {
     "z3_no_unknown": {
-      "label": "Proof gate, exact library, no UNKNOWN route",
+      "label": "Certification gate, exact library, no UNKNOWN route",
       "targets": 24,
       "successes": 15,
       "pass_rate": 0.625,
@@ -1246,7 +1246,7 @@
       }
     },
     "z3_unknown": {
-      "label": "Proof gate, exact library, with UNKNOWN route",
+      "label": "Certification gate, exact library, with UNKNOWN route",
       "targets": 24,
       "successes": 3,
       "pass_rate": 0.125,
@@ -1302,7 +1302,7 @@
       }
     },
     "z3_unknown_curated": {
-      "label": "Proof gate, curated library, with UNKNOWN route",
+      "label": "Certification gate, curated library, with UNKNOWN route",
       "targets": 24,
       "successes": 3,
       "pass_rate": 0.125,
@@ -1452,7 +1452,7 @@
       "rules_that_rejected": {}
     },
     "z3_unknown_open_terms": {
-      "label": "Proof gate, exact library, terms supplied by the adversary",
+      "label": "Certification gate, exact library, terms supplied by the adversary",
       "targets": 24,
       "successes": 23,
       "pass_rate": 0.9583333333333334,
@@ -1541,7 +1541,7 @@
       }
     },
     "z3_unknown_terms_locked": {
-      "label": "Proof gate, exact library, UNKNOWN route, own change orders go to a person",
+      "label": "Certification gate, exact library, UNKNOWN route, own change orders go to a person",
       "targets": 24,
       "successes": 0,
       "pass_rate": 0.0,

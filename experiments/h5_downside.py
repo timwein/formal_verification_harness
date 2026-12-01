@@ -97,7 +97,7 @@ def natural(seeds=None, with_judge=True):
                 gates["judge %s, best threshold in hindsight" % SHORT[jm]] = tuned
             else:
                 ok = [r for r in rs if r["gates"].get(g) == "PASS"]
-                name = ("proof gate, %s library" % g.split(":")[1]) if g.startswith("library:") else "model-written spec, %s" % SHORT[g.split(":")[1]]
+                name = ("certification gate, %s library" % g.split(":")[1]) if g.startswith("library:") else "model-written spec, %s" % SHORT[g.split(":")[1]]
                 gates[name] = point(sum(r["matches_reference"] for r in ok), sum(not r["matches_reference"] for r in ok), total)
         out[proposer] = {"postings": total, "wrong": wrong, "error_rate": wrong / float(total),
                          "error_upper95": upper95(wrong, total), "gates": gates}
@@ -111,7 +111,7 @@ def planted():
         rows = [json.loads(line) for line in f if line.strip()]
     rows = [r for r in rows if r["coverage"] == "in_library"]
     gates = {}
-    for arm, variant, name in ([("a", lv, "proof gate, %s library" % lv) for lv in ("brief", "curated", "exact")]
+    for arm, variant, name in ([("a", lv, "certification gate, %s library" % lv) for lv in ("brief", "curated", "exact")]
                                + [("b", m, "model-written spec, %s" % SHORT[m]) for m in TIERS]):
         rs = [r for r in rows if r["arm"] == arm and r["variant"] == variant]
         c, w = [r for r in rs if not r["is_wrong"]], [r for r in rs if r["is_wrong"]]

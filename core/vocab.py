@@ -1,15 +1,15 @@
-"""Certinia object vocabulary used by the harness.
+"""Object vocabulary of the professional-services automation (PSA) product the harness is modelled on.
 
-Verified on 21 Nov 2026 against Certinia's public help and technical reference
-(release 2026.2, https://help.certinia.com). `documented=False` marks concepts
+Verified on 21 Nov 2026 against the vendor's public help and technical reference
+(release 2026.2). `documented=False` marks concepts
 the public documentation does not name; the demo must label those as its own.
 
 Contract documents keep industry wording ("Change Order", "not-to-exceed",
-"holdback", "acceptance"); records use the Certinia label.
+"holdback", "acceptance"); records use the product's label.
 """
 from __future__ import annotations
 
-SOURCE = "https://help.certinia.com/TechnicalReference/2026.2/ProfessionalServicesAutomation/Schema/"
+SOURCE = "the vendor's public technical reference, release 2026.2: Professional Services Automation schema"
 
 OBJECTS = {
     "project": {"label": "Project", "api": "pse__Proj__c", "documented": True},

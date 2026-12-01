@@ -24,7 +24,7 @@ An action is what an agent proposes on a project on one date. The gate checks it
 | `change_request` | a change order to the contract, with any entries to post and a revised forward schedule or plan | `change_order`, `post`, `schedule`, `plan` |
 | `replan` | a revised delivery plan with no change to the contract | `plan`, `schedule` |
 
-The contract word is "change order"; the Certinia record is a Change Request.
+The contract word is "change order"; the PSA record is a Change Request.
 
 ## `post`: entries to post now
 

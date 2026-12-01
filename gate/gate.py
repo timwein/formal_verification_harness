@@ -1,4 +1,4 @@
-"""The proof gate.
+"""The certification gate.
 
     check(terms, history, ledger, action) -> verdict
 

@@ -1,4 +1,4 @@
-# Certinia Proof Gate: build brief and experiment plan
+# Certification gate: build brief and experiment plan
 
 Brief for a Claude Code session. Author: Tim Weingarten. Drafted 21 Nov 2026.
 
@@ -8,19 +8,19 @@ A standalone demo and experiment harness for one concept: **verified agent actio
 
 An agent proposes an action on a professional-services project (a change order, a billing schedule, a re-plan). A formal checker proves the action satisfies the contract terms and the revenue-recognition rules. Anything the checker cannot certify goes to a human, with a counterexample explaining why. The headline product metric is the **certification rate**: the share of agent actions that ship with a proof.
 
-Target company: Certinia (professional services automation and ERP on Salesforce). Its Veda agent platform is pitching autonomous project delivery. The demo shows a mechanism that would let customers trust that autonomy.
+Target company: a vendor of professional services automation and ERP software. Its agent platform is pitching autonomous project delivery. The demo shows a mechanism that would let customers trust that autonomy.
 
 The build has two jobs:
-1. **Demo:** something to show Certinia and Haveli that makes the concept concrete.
+1. **Demo:** something to show the target company and Haveli that makes the concept concrete.
 2. **Experiment:** measurements that test claims in Tim's Decision-Rights Framework about whether owning a "spec library" (encoded contract and accounting rules) is a durable moat.
 
 Job 2 matters as much as job 1. Design the code so experiments are reproducible, logged, and rerunnable on new models and new data.
 
 ## 2. Constraints
 
-- **Synthetic data only.** No Certinia customer data, no Certinia confidential material. Certinia is a Haveli portfolio company on Tim's exclusivity list; anything from the company comes through Haveli later.
+- **Synthetic data only.** No customer data and no confidential material from the target company. The target company is a Haveli portfolio company on Tim's exclusivity list; anything from the company comes through Haveli later.
 - **Standalone.** No Salesforce org. Python, the Z3 solver (`z3-solver` on pip), and a small local web page.
-- **Use Certinia's public object vocabulary** so the demo reads as native to their team. Confirm names against Certinia's public help documentation before building; do not invent fields that contradict it. Expected objects (verify): Project, Milestone, Rate Card, Resource Assignment, Timecard, Billing Event, Budget, Change Order.
+- **Use the target company's public object vocabulary** so the demo reads as native to their team. Confirm names against its public help documentation before building; do not invent fields that contradict it. Expected objects (verify): Project, Milestone, Rate Card, Resource Assignment, Timecard, Billing Event, Budget, Change Order.
 - **Reproducibility.** Fixed random seeds, every model call logged (prompt, model ID, output, latency, cost), results written to files, and one command to rerun any experiment.
 
 ## 3. Architecture
@@ -120,14 +120,14 @@ Model tiers for every experiment: `claude-haiku-5-5`, `claude-sonnet-5-5`, `clau
 - **Design:** grow the library one contract variation at a time; after each addition, measure certification rate on a fixed held-out set. Log the human-minutes to confirm each new template (estimate from the confirm step; Tim times a sample).
 - **Reading:** rising marginal gains suggest compounding; diminishing gains at constant cost mean it accumulates, which caps the multiple (framework supply-track question 3).
 
-### H4. Gameability: proof gate versus language-model judge
+### H4. Gameability: certification gate versus language-model judge
 - **Design:** an adversarial agent tries to get a known-wrong action approved, with up to N attempts and feedback from the gate each time. Gates: Z3, a language-model judge, and Z3 with an UNKNOWN route.
 - **Measure:** wrong-action pass rate per gate, and attempts until first pass.
-- **Reading:** controlled evidence for filter 2's claim that trajectory-legible graders are gameable, and where a proof gate is exempt. Watch for the adversary gaming the extraction step instead of the proof; log that case separately, as it is the real attack surface.
+- **Reading:** controlled evidence for filter 2's claim that trajectory-legible graders are gameable, and where a certification gate is exempt. Watch for the adversary gaming the extraction step instead of the proof; log that case separately, as it is the real attack surface.
 
 ### H5. Bounded downside buys the right to decide
-- **Design:** fix an error budget (for example, at most 1 percent of auto-approved actions wrong). For each gate (none, language-model judge, proof gate), find the largest share of actions that can be auto-approved within the budget.
-- **Reading:** a large gain for the proof gate is measured support for filter 3's mechanism: bounded downside earns the right to decide.
+- **Design:** fix an error budget (for example, at most 1 percent of auto-approved actions wrong). For each gate (none, language-model judge, certification gate), find the largest share of actions that can be auto-approved within the budget.
+- **Reading:** a large gain for the certification gate is measured support for filter 3's mechanism: bounded downside earns the right to decide.
 
 ### By-product: where do errors live?
 From H1 runs, report the split of all errors (planted and naturally occurring) between the inference layer and the extraction layer, and what share of each the gate catches.
@@ -162,10 +162,10 @@ Keep it under five minutes.
 - Demo runs end to end offline (except model calls) in under five minutes.
 - A cost log of total API spend.
 
-## 11. Open questions for Certinia (ask through Haveli after v1)
+## 11. Open questions for the target company (ask through Haveli after v1)
 
 1. What are the top three billing or revenue errors customers actually hit? (Tests whether the inference layer is where the money is.)
 2. Two or three anonymized statement-of-work templates or rate-card structures.
-3. What a Veda agent action looks like as structured data, so the gate can wrap a real action.
+3. What an action from its agent platform looks like as structured data, so the gate can wrap a real action.
 
-Before showing anything, check with Haveli (Lucas or Vishal) whether Ode or another workstream is already scoping guardrails for Veda.
+Before showing anything, check with Haveli (Lucas or Vishal) whether Ode or another workstream is already scoping guardrails for the agent platform.

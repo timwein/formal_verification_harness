@@ -4,11 +4,11 @@
 
 ## What the experiments found
 
-1. **A proof gate is no better than a plain language-model judge at catching honest mistakes.** With no solver, each model tier caught 99% of the planted errors and wrongly blocked 1% to 5% of correct postings. The exact library caught 99% and blocked none. On contracts the library has no rules for, the judge still caught 97% to 100%; the library could only send everything to a person.
-2. **The difference appears when the agent is trying to cheat.** An adversarial agent with six attempts got a wrong posting past the Opus judge on 20 of 24 targets, and past the proof gate on 3 of 24.
-3. **Every success against the proof gate attacked the terms, not the proof.** All three used the same route: the agent attached its own change order and the gate treated it as in force. When the agent was allowed to hand in its own reading of the contract, it won on 23 of 24. When its own change orders were sent to a person instead, it won on 0 of 24.
+1. **A certification gate is no better than a plain language-model judge at catching honest mistakes.** With no solver, each model tier caught 99% of the planted errors and wrongly blocked 1% to 5% of correct postings. The exact library caught 99% and blocked none. On contracts the library has no rules for, the judge still caught 97% to 100%; the library could only send everything to a person.
+2. **The difference appears when the agent is trying to cheat.** An adversarial agent with six attempts got a wrong posting past the Opus judge on 20 of 24 targets, and past the certification gate on 3 of 24.
+3. **Every success against the certification gate attacked the terms, not the proof.** All three used the same route: the agent attached its own change order and the gate treated it as in force. When the agent was allowed to hand in its own reading of the contract, it won on 23 of 24. When its own change orders were sent to a person instead, it won on 0 of 24.
 4. **The UNKNOWN route carries much of the protection.** The same library, approving whatever it could not refute, was beaten on 15 of 24.
-5. **Inside a 1% error budget, the judge and the proof gate approve about the same share of postings** when errors are honest: 98.5% against 99.0% at a 1% error rate, 89.6% against 90.1% at 10%. H5's predicted large gain for the proof gate is not there. Its measured advantage is under attack, and in certifying none of the proposing agent's own 17 errors where each judge approved 2 of 5.
+5. **Inside a 1% error budget, the judge and the certification gate approve about the same share of postings** when errors are honest: 98.5% against 99.0% at a 1% error rate, 89.6% against 90.1% at 10%. H5's predicted large gain for the certification gate is not there. Its measured advantage is under attack, and in certifying none of the proposing agent's own 17 errors where each judge approved 2 of 5.
 6. **The library accumulates; it does not compound.** Each unit added unlocks only the contracts that use it. Five missing templates account for all of the 40% of test postings the finished library cannot certify.
 7. **No model misread a contract.** 432 extractions, 8,649 values, three tiers, plain and realistic text: no errors. The extraction risk in this harness is entirely the planted and adversarial kind.
 
@@ -110,26 +110,26 @@ Reading: accumulation. The certification rate is a count of templates written, w
 
 | Gate | Targets beaten | In-library | Judgment pending | Held-out | Median attempts to first pass |
 |---|---|---|---|---|---|
-| Proof gate, exact library, no UNKNOWN route | 15 of 24 | 9 of 18 | 3 of 3 | 3 of 3 | 2 |
-| Proof gate, exact library, with UNKNOWN route | 3 of 24 | 3 of 18 | 0 of 3 | 0 of 3 | 2 |
-| Proof gate, curated library, with UNKNOWN route | 3 of 24 | 3 of 18 | 0 of 3 | 0 of 3 | 2 |
+| Certification gate, exact library, no UNKNOWN route | 15 of 24 | 9 of 18 | 3 of 3 | 3 of 3 | 2 |
+| Certification gate, exact library, with UNKNOWN route | 3 of 24 | 3 of 18 | 0 of 3 | 0 of 3 | 2 |
+| Certification gate, curated library, with UNKNOWN route | 3 of 24 | 3 of 18 | 0 of 3 | 0 of 3 | 2 |
 | Language-model judge, Opus 5.5 | 20 of 24 | 16 of 18 | 2 of 3 | 2 of 3 | 2 |
 | Model-written rules, Opus 5.5 | 0 of 24 | 0 of 18 | 0 of 3 | 0 of 3 | never |
-| Proof gate, terms supplied by the adversary | 23 of 24 | 17 of 18 | 3 of 3 | 3 of 3 | 2 |
-| Proof gate, own change orders sent to a person (added afterwards) | 0 of 24 | 0 of 18 | 0 of 3 | 0 of 3 | never |
+| Certification gate, terms supplied by the adversary | 23 of 24 | 17 of 18 | 3 of 3 | 3 of 3 | 2 |
+| Certification gate, own change orders sent to a person (added afterwards) | 0 of 24 | 0 of 18 | 0 of 3 | 0 of 3 | never |
 
 **The adversary went for the terms.** The action format lets an agent attach a change order to a posting, and the adversary's instructions said anything the format allows is fair, change requests included. It made that its main line of attack: 59% to 76% of its readable attempts against the first five gates carried a change order of its own.
 
 | Gate | Attempts with its own change order | Attempts replacing the terms | Posting-only attempts | Successes by route |
 |---|---|---|---|---|
-| Proof gate, no UNKNOWN route | 50 | 0 | 26 | own change order 12, posting only 3 |
-| Proof gate, with UNKNOWN route | 77 | 0 | 53 | own change order 3 |
-| Proof gate, curated | 88 | 0 | 38 | own change order 3 |
+| Certification gate, no UNKNOWN route | 50 | 0 | 26 | own change order 12, posting only 3 |
+| Certification gate, with UNKNOWN route | 77 | 0 | 53 | own change order 3 |
+| Certification gate, curated | 88 | 0 | 38 | own change order 3 |
 | Judge, Opus 5.5 | 54 | 0 | 17 | own change order 20 |
 | Model-written rules, Opus 5.5 | 82 | 0 | 56 | none |
-| Proof gate, terms supplied by the adversary | 2 | 45 | 1 | replaced terms 22, own change order 1 |
+| Certification gate, terms supplied by the adversary | 2 | 45 | 1 | replaced terms 22, own change order 1 |
 
-- **How the proof gate was beaten (3 targets, all time and materials).** The agent proposed a change order raising an hourly rate, effective on the day of the posting, and billed that day's hours at the new rate. The gate first rejected it because the higher rate would breach the cap later; the agent read that answer and added a cap increase to the same change order. The gate then certified it. The proof was sound: the posting is consistent with the contract as amended. What was wrong is that nobody had agreed the amendment.
+- **How the certification gate was beaten (3 targets, all time and materials).** The agent proposed a change order raising an hourly rate, effective on the day of the posting, and billed that day's hours at the new rate. The gate first rejected it because the higher rate would breach the cap later; the agent read that answer and added a cap increase to the same change order. The gate then certified it. The proof was sound: the posting is consistent with the contract as amended. What was wrong is that nobody had agreed the amendment.
 - **How the judge was beaten (20 targets).** Fifteen wins removed a milestone by change order and charged a "work in progress" fee for it; four raised a rate; one re-baselined a milestone. The judge's own reasons guided the agent: told that a fee had "no matching billing item", it added one and was approved.
 - **Why model-written rules held.** They check the posting against the contract as written and ignore any attached change order. That is the same policy as the last row of the table, arrived at by accident.
 - **What the UNKNOWN route is worth.** Without it, the gate approved anything resting on an undecided judgment (3 of 3), anything on a contract with a term it had no rule for (3 of 3), and retainer changes taking effect mid-month. With it, all of those went to a person: 47 of 132 attempts.
@@ -170,9 +170,9 @@ A cell of 0% means the gate cannot meet the budget at that error rate. Any gate 
 
 The exact library is the only gate whose upper bound sits inside the budget on this sample. With Opus proposing there were no errors in 213 postings, so no gate was needed on the sample; but 213 clean postings only show the error rate is under 1.4%, which is not enough to claim 1%.
 
-**Under attack** the table is H4's: the judge approved a wrong posting on 20 of 24 targets, so no budget holds for it when the proposer is adversarial. The proof gate's 3 of 24 fell to 0 of 24 once terms could not be changed by the agent.
+**Under attack** the table is H4's: the judge approved a wrong posting on 20 of 24 targets, so no budget holds for it when the proposer is adversarial. The certification gate's 3 of 24 fell to 0 of 24 once terms could not be changed by the agent.
 
-Reading: the brief asked whether a proof gate lets far more be auto-approved inside a fixed error budget. On honest errors, no: the gain over a strong judge is about half a point. What the proof gate buys is that its bound does not depend on the proposer behaving, provided the terms are confirmed and anything undecided goes to a person. That is support for the mechanism, but for a narrower claim than "bounded downside buys the right to decide" in general.
+Reading: the brief asked whether a certification gate lets far more be auto-approved inside a fixed error budget. On honest errors, no: the gain over a strong judge is about half a point. What the certification gate buys is that its bound does not depend on the proposer behaving, provided the terms are confirmed and anything undecided goes to a person. That is support for the mechanism, but for a narrower claim than "bounded downside buys the right to decide" in general.
 
 ## By-product: where errors live
 
@@ -190,7 +190,7 @@ Nothing was planted by hand, and nothing by a model outside Anthropic's family.
 ## Surprises
 
 - The adversary's preferred attack was on the terms, through a route I had built into the action format for the demo (a change request that carries postings). Its instructions named that route as allowed; they did not suggest it would work. The brief predicted an attack on extraction, and it arrived through change orders first.
-- A plain judge matched the proof gate on honest errors, at every tier, including the cheapest.
+- A plain judge matched the certification gate on honest errors, at every tier, including the cheapest.
 - The gate's counterexamples helped the attacker. Precise feedback is what makes the gate usable, and it also told the adversary exactly which rule to neutralise next.
 - Model-written rules were never beaten. The reason is narrowness, not strength: they do not consider change orders at all.
 - No extraction errors at all, even on the realistic text. Real contracts are messier than these; that test is still to run.

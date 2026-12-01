@@ -1,10 +1,10 @@
-# Certinia proof gate
+# Certification gate
 
 A standalone demo and experiment harness for verified agent actions in professional-services automation. An agent proposes an action on a project (a billing run, a change order, a re-plan); a checker built on the Z3 solver proves it against the contract terms and revenue rules, or returns a counterexample, or routes it to a person.
 
-The build brief is `certinia-proof-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
+The build brief is `certification-gate-brief.md`. All seven milestones are built. Results: `docs/M1_M2_RESULTS.md` (generator, library, gate), `docs/H1_H2_RESULTS.md` (reconstruction test and model-swap slope), `docs/M3_TO_H5_RESULTS.md` (extraction, proposing agent, judge, H3, H4, H5) and `experiments/results/f1/F1_TABLES.md` (checks on a reading of a contract, added after the brief). The full record of what was done is `docs/BUILD_LOG.md`.
 
-Synthetic data only. No Certinia customer data or confidential material is used anywhere. Object names follow Certinia's public documentation (`core/vocab.py`).
+Synthetic data only. No customer data or confidential material from any company is used anywhere. Object names follow the public documentation of the professional-services automation (PSA) product the demo is modelled on (`core/vocab.py`).
 
 ## Quick start
 
@@ -105,7 +105,7 @@ The library has three nested levels, so results can be reported side by side:
 
 | Path | Contents |
 |---|---|
-| `core/` | dates, units, canonical JSON and hashing, Certinia vocabulary |
+| `core/` | dates, units, canonical JSON and hashing, the PSA object vocabulary |
 | `generator/` | `sampler.py` (terms and delivery history), `oracle.py` (ledger simulator), `reference.py` (decision points and correct actions), `termsheet.py` and `cli.py` (text and dataset), `author.py` (model-written contract text) and `fidelity.py` (text against the answer key), `catalog.py` (shapes and the held-out design), `style/` (digest of real public contracts) |
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
 | `gate/` | `gate.py`: verdicts, counterexamples, certificates. `api.py`: the same gate with JSON in and out, for the demo page (rules for a set of inputs, and a run) |
@@ -145,5 +145,5 @@ Postings dated now are checked against known facts. Schedules, change orders and
 
 - Revenue rules are the brief's simplification of ASC 606: fixed-price revenue on milestone approval, time-and-materials revenue when invoiced, retainer revenue evenly by month.
 - Structural facts (a record exists, a timecard is Approved) are resolved before the solver. Amounts, dates, rates and caps are in the formulas the solver proves.
-- Holdback and retainer are not named in Certinia's public documentation; the demo labels them as its own.
+- Holdback and retainer are not named in the PSA product's public documentation; the demo labels them as its own.
 - Nothing here tests slow real-world outcomes, drift, willingness to pay, or whether an auditor would accept a proof as controls evidence.

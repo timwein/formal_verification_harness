@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, and the workbench is `b5604c7`; the contract reader described last is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certification gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, the workbench is `b5604c7` and the contract reader is `7b68d11`; the renaming described last is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -36,7 +36,7 @@ Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 
 ## What was done, in order
 
 1. **Read the brief and checked the environment.** Python 3.9.6, no Z3, only an Anthropic key.
-2. **Verified Certinia's object names** against its public documentation (a research agent, 49 page reads). Findings: the label is "Assignment", not "Resource Assignment"; there is no Change Order object, the documented concept is a Change Request; holdback and retainer are not documented. Recorded in `core/vocab.py`.
+2. **Verified the PSA product's object names** against its public documentation (a research agent, 49 page reads). Findings: the label is "Assignment", not "Resource Assignment"; there is no Change Order object, the documented concept is a Change Request; holdback and retainer are not documented. Recorded in `core/vocab.py`.
 3. **Wrote the contract semantics** (`docs/SEMANTICS.md`): every data format and what each term means for billing and revenue.
 4. **Wrote the sampler** (`generator/sampler.py`, `catalog.py`): seeded terms and delivery history for fixed price, time and materials, retainer and a hybrid; change orders with effective dates and locked terms; judgment clauses; six held-out variations; a stratified dev/test split.
 5. **Had the ledger simulator written in isolation** (`generator/oracle.py`, Claude Opus, saw only the semantics file and `core/`). It passed 27 hand-computed tests of its own and logged 29 ambiguities in the spec, which I ruled on (`SEMANTICS.md` section 12).
@@ -85,7 +85,7 @@ Full results are in `docs/M3_TO_H5_RESULTS.md`.
 | Semantics, sampler, invariant library, gate, hand-built tests, mutation sweep, H1 harness and prompts | Main session (Claude Fable 5.2) | Everything |
 | Ledger simulator and its 27 tests | Separate context, Claude Opus | `docs/SEMANTICS.md`, `core/` |
 | Planted errors (308 wrong, 40 controls) | Separate context, Claude Sonnet | Semantics, action format, simulator, data. Not the library, gate or tests |
-| Certinia vocabulary check; real-contract style digest | Separate research contexts | Public web only |
+| PSA vocabulary check; real-contract style digest | Separate research contexts | Public web only |
 | Term sheet, dataset command, fidelity checker, authoring script | Forked session (Claude Fable 5.2) | The project, at your direction |
 | Model-written contract text, 12 contracts | One isolated Claude Fable 5.2 API call each | The term sheet and the style digest only |
 | Arm (b) invariant modules: 445 calls, of which 15 returned no module | One isolated API call each: Haiku 5.5, Sonnet 5.5 or Opus 5.5 | The contract text, the ASC 606 summary and the data formats only |
@@ -299,6 +299,29 @@ The checks also run when the terms were typed in and a text is attached, and aga
 - The terms format includes a hybrid contract (a fixed-price phase, then time and materials). The reader will return one; the library has no rules for it, so the gate sends it to a person.
 - One read takes at most 150,000 characters.
 - Not checked: Safari and Firefox; a screen reader; the public deployment, which was not pushed when this was written; a refusal or cut-off reply from a real model (only from a stand-in); the server reaching its spending limit (only in tests).
+
+## 30 Nov, late: renamed to Certification gate, and the vendor's name removed
+
+Three things were asked while the contract reader was being committed.
+
+**The product is now called Certification gate.** "Proof gate" was replaced in the page (title, top bar, the gate card in the review queue), the README, this log's title, the brief, `docs/M3_TO_H5_RESULTS.md`, and the arm labels that `experiments/h4_score.py` and `experiments/h5_downside.py` write into their result files. In the four H4 and H5 result files only those labels changed: the two JSON files hold the same data as before, checked by loading both versions, and every changed line of the two tables differs in the name alone. Left alone, because they are identifiers and not names a reader sees: the live address `proof-gate-demo.vercel.app` and its Vercel project, the preview names in `.claude/launch.json`, and the browser storage keys, which would drop saved runs if renamed.
+
+**The vendor is no longer named.** The company whose product the demo's record names follow does not appear in any file. The brief is now `certification-gate-brief.md` and says "the target company"; the name of its agent platform went with it. `core/vocab.py` no longer carries the address of the vendor's help site. Not changed:
+
+- the record labels and API names in `core/vocab.py`, which someone who knows the product will recognise;
+- the other names in the brief (an investor and two people);
+- earlier commits, which keep the old wording. The history was not rewritten, so the name can still be found there and in any copy made before this commit.
+
+**The rule library's fingerprint changed, and no rule did.** The first line of `invariants/change_request.py`, a comment, named the vendor, and the fingerprint is a hash of the rule files' text.
+
+| Level | Before | Now |
+|---|---|---|
+| Brief and curated | `f6417c4ace1d…` | `cbf687a12265…` |
+| Exact | `d15ba89341ac…` | `6ffca4cc3fda…` |
+
+`make test` after the change: simulator 27 of 27, gate cases 37 of 37, reader 10 of 10, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged. Certificates made before this commit carry the old fingerprint, so the certificate ids quoted earlier in this log are of that time.
+
+**A fork needs its own API key, as before.** Nothing in the code had to change. The repository has never held a key (checked in the files and through the history), the gate calls no model, and the reader and the experiment runs take the key from the environment of whoever runs them. The README now says so.
 
 ## Not done
 

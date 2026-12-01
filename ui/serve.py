@@ -37,7 +37,7 @@ LOCK = threading.Lock()   # the solver's default context is not safe to share be
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    server_version = "ProofGateDemo/1"
+    server_version = "CertificationGateDemo/1"
 
     def _local(self) -> bool:
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
@@ -104,7 +104,7 @@ def main() -> None:
     handler = functools.partial(Handler, directory=HERE)
     with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as httpd:
         info = api.info()
-        print("Proof gate demo at http://localhost:%d  (gate %s, library %s, Z3 %s). Ctrl-C to stop."
+        print("Certification gate demo at http://localhost:%d  (gate %s, library %s, Z3 %s). Ctrl-C to stop."
               % (args.port, info["gate_version"], info["library_version"], info["z3"] or "not installed"))
         st = reader.status()
         print("Reading contracts from text: %s" % (
