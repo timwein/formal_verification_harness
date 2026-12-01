@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certification gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, the workbench is `b5604c7`, the contract reader is `7b68d11` and the renaming is `9c636ec`; the removal of the brief described last is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certification gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf`, and H1 and H2 as `ea546b2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, the workbench is `b5604c7`, the contract reader is `7b68d11` and the renaming is `9c636ec`; the removal of the brief described last is `1601e51`. Everything is on the `m3-h5` branch on GitHub; the two earlier stages had branches of their own there until 30 Nov (see the last section). This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -322,6 +322,8 @@ Three things were asked while the contract reader was being committed.
 `make test` after the change: simulator 27 of 27, gate cases 37 of 37, reader 10 of 10, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged. Certificates made before this commit carry the old fingerprint, so the certificate ids quoted earlier in this log are of that time.
 
 **The brief was then taken out of the repository** (the commit after `9c636ec`), at the author's request: it named an investor and two people and described a business relationship. It stays on the author's disk, ignored by git. The documents here still refer to it by section number, and the README says it is not included. Earlier commits still contain it, in both its wordings; the history was not rewritten.
+
+**The two earlier stage branches were then deleted on GitHub**, with the author's go-ahead. `milestones-1-2` and `h1-h2` still showed the brief, under its old file name, and the vendor's name at their latest versions, where anyone switching branch would see them. Every commit on them is part of `m3-h5`, so nothing was lost: the stages are `a18d9cf` and `ea546b2` in its history. The `main` branch on GitHub holds one commit with a one-line README and was left alone.
 
 **A fork needs its own API key, as before.** Nothing in the code had to change. The repository has never held a key (checked in the files and through the history), the gate calls no model, and the reader and the experiment runs take the key from the environment of whoever runs them. The README now says so.
 

@@ -20,7 +20,7 @@ make ui        # builds the demo page, then serves it and the gate behind it at 
 
 **API keys.** This repository holds no API key, and a clone or fork gets none. The gate, the tests and the demo page's saved results need no key, because they call no model. Two things do call a model, and each uses the key of whoever runs it (`ANTHROPIC_API_KEY` in their own environment, billed to their own account): reading a contract from its text under `make ui`, and the experiment runs listed under "Run it". Without a key the reader stays off and says why.
 
-The clone opens on the `m3-h5` branch, which holds all the work. `milestones-1-2` and `h1-h2` are the two earlier stages it was built on.
+The clone opens on the `m3-h5` branch, which holds all the work. The two earlier stages are commits on it: milestones 1 and 2 end at `a18d9cf`, and H1 and H2 at `ea546b2`.
 
 The demo page opens on a workbench where you build a run and check it:
 

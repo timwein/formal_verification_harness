@@ -1,5 +1,5 @@
 # STATUS: Certification gate
-As of 28 Nov 2026. Milestones 1 and 2 are committed (a18d9cf, branch milestones-1-2). The H1 and H2 work is on disk but not committed. Fuller detail: docs/BUILD_LOG.md, docs/M1_M2_RESULTS.md, docs/H1_H2_RESULTS.md.
+As of 28 Nov 2026. Milestones 1 and 2 are committed (a18d9cf). The H1 and H2 work is on disk but not committed. Fuller detail: docs/BUILD_LOG.md, docs/M1_M2_RESULTS.md, docs/H1_H2_RESULTS.md.
 
 ## 1. Repo tree
 | Folder | What it does |
