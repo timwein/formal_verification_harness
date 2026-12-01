@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, and the workbench described near the end is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, and the workbench is `b5604c7`; the contract reader described last is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 
 |---|---|
 | 1. Generator, four shapes, ground truth, held-out split | Done |
 | 2. Invariant library and gate with counterexamples, tested on hand-built cases | Done |
-| 3. Extraction agent and confirm step | Done. The confirm screen is step 1 of the demo page |
+| 3. Extraction agent and confirm step | Done. The confirm screen is step 1 of the demo page, and the workbench reads a contract from its text |
 | 4. Proposing agent and error planting | Done: proposing agent run on 71 month ends, three seeds; errors planted at both layers |
 | 5. H1 (reconstruction test) and H2 (model-swap slope) | Done for all three arms. Arm (c) ran on 29 Nov, one seed. **The stop rule triggered on 21 Nov; you then asked for the rest to be built** |
 | 6. H3, H4, H5 | Done. H4 used one adversary model and one run per target |
@@ -158,10 +158,11 @@ Detail is in `docs/M1_M2_RESULTS.md` and `docs/H1_H2_RESULTS.md`.
 | Judge: H1 arm (c) | 1,233 | $21.80 |
 | Judge: the proposing agent's postings | 639 | $14.07 |
 | Adversary, and the judge acting as a gate (H4) | 936 | $26.15 |
-| **Total after the stop rule (cap $120)** | **4,462** | **$90.89** |
-| **Total** | **4,922** | **$144.19** |
+| Contracts read in the demo page's workbench: 9 saved readings of the examples, 2 reads while testing | 11 | $0.08 |
+| **Total after the stop rule (cap $120)** | **4,473** | **$90.97** |
+| **Total** | **4,933** | **$144.27** |
 
-Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` and one `calls.jsonl` under each of `experiments/results/m3`, `runs`, `judge` and `h4`, summarised in `experiments/results/COST_LOG.md`. Costs are computed from the usage each response reported; a reply lost in transit is billed but not logged, so the account's figure can be slightly higher. Agents run inside this Claude session (the simulator author, the planter, the research agents) are not API calls from the harness and are not in these logs.
+Logs: `data/v1/logs/author_calls.jsonl`, `experiments/results/h1/calls.jsonl` and one `calls.jsonl` under each of `experiments/results/m3`, `runs`, `judge`, `h4` and `workbench`, summarised in `experiments/results/COST_LOG.md`. Costs are computed from the usage each response reported; a reply lost in transit is billed but not logged, so the account's figure can be slightly higher. Agents run inside this Claude session (the simulator author, the planter, the research agents) are not API calls from the harness and are not in these logs.
 
 ## 29 Nov, later: published, and checks on a reading of a contract (F1)
 
@@ -251,6 +252,54 @@ The page tells the two apart by fetching `ui/engine.json`: the static file says 
 - Opened straight from disk, the page cannot start either gate and says so.
 - Not checked: Safari and Firefox (the in-browser gate needs module workers and WebAssembly); a screen reader; the page as served by Vercel, since this is not pushed.
 
+## 30 Nov, evening: reading a contract from its text, in the workbench
+
+What was asked: "lets build the contract extraction as well", during a walk through the workbench in which the Contract input turned out to be typed fields only.
+
+The extraction agent already existed as an experiment (milestone 3), and the checks on a reading as another (F1). Neither could be reached from the page. The Contract input now has a reader, also under New run and at `#workbench/read`.
+
+| Step | What happens | Where it runs |
+|---|---|---|
+| 1. Read | one model call turns the contract text into terms | the local server only: it needs an API key |
+| 2. Check | three checks with no model compare the terms with the text. The reader shows the text beside the terms, marks every figure in it, and links each value to where the text states it | the local server, or the copy of the code in the browser tab |
+| 3. Confirm | a person confirms the terms. Until then the workbench shows the rules the terms bring but will not run the gate | the page |
+
+The checks also run when the terms were typed in and a text is attached, and again after every edit to either. Each of the four examples now carries its contract as text (the data generator's template wording of the example's terms), so changing a figure in the form shows up at once as a disagreement with the text.
+
+**What was reused, and what changed in it.**
+
+- **The prompt.** `extract/agent.py` held a variant no run had used; the prompt the experiment measured sat in `experiments/m3_extract.py`. The measured prompt now lives in `extract/agent.py` and the experiment takes it from there. Its SHA-256 (`4cd101d4…`) equals the one recorded on all 528 logged extraction calls, and a test pins that.
+- **The checks.** `extract/checks.py` gained `figure_spans`, which says where each figure is stated. On all 252 contract texts it finds the same figures as `text_figures`, which the checks still use. F1 was re-scored afterwards and its two result files are byte-identical.
+- **The call log.** `experiments/llm.py` takes `keep_text=False`, which logs hashes and sizes in place of the prompt text and the reply. Only the reader uses it.
+- **New:** `extract/api.py` (the checks, the read and its limits, as JSON in and out), two calls on `ui/serve.py` (`/api/check`, `/api/read`), `extract/` added to the source the browser copy loads, `experiments/workbench_samples.py`, `tests/test_reader.py`.
+
+**Decisions I made without asking.**
+
+- **Live reading only behind `make ui`.** The public page has no key, and a key behind a public address is money anyone can spend. So the public page shows saved readings of six made-up sample contracts: three long-form ones, whose readings are the extraction experiment's, and the three example contracts, read once per model for this purpose. A saved reading is shown only for text identical to what was read, and the page says it is saved. A hosted reader is not built.
+- **Opus 5.5 by default**, with Sonnet 5.5 and Haiku 5.5 selectable. All three read every synthetic contract without error in milestone 3, so the cheaper ones are reasonable here.
+- **Spending.** One run of the server stops reading at $2 (`--read-limit-usd`), and reads count towards the $120 cap. A read is refused before the call if its worst case would pass either.
+- **No fallback to another model on a refusal**, as in the experiments: the page names the model that read the text.
+- **The server keeps no contract text.** Its log of reads has sizes, hashes, tokens and cost.
+- **`make setup` packages installed into `.venv`** on this machine (`anthropic`, `pypdf`), which until now held only Z3. The server needs the solver and the model client in one interpreter.
+
+**Checked.**
+
+- `tests/test_reader.py`, 10 cases, no model calls: the prompt hash; figure positions against the checks' own parser; `check` reporting exactly what `extract/checks.py` finds, on correct terms and on a misread fee; positions counted the way a browser counts them; a read returning terms and checks; reads refused before spending (empty, too long, unknown model, over the limit); a refusal, a cut-off reply and an unusable reply each turned into a plain error; the log of a read holding no text; and every saved reading the page shows being of the text it shows.
+- `make test`, which now runs the reader's tests too: simulator 27 of 27, gate cases 37 of 37, reader 10 of 10, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged.
+- In a browser against the local server, with real model calls: Opus 5.5 read the fixed-price example in 3.6 seconds for $0.021 and returned the example's terms exactly (the terms hash did not change). Haiku 5.5 read a 14,223-character long-form contract in 4.4 seconds for $0.0013; its late-delivery credit was marked as a term the library has no rule for, and after confirming, the gate answered that it needs a person. Before confirming, both Run buttons were disabled and the Result pane said why. Changing the fee from $240,000 to $234,000 in the form produced four findings (two of consistency, one figure not in the text, one figure in the text unused), each of which jumps to the value or the place in the text.
+- In a browser against a static server, which is how the public page runs: the checks ran in the tab, the saved reading was shown and labelled as saved, and after the text was edited the Read button was disabled with the reason given.
+- All nine saved readings of the example contracts equal the examples' terms exactly.
+- Layout at 947 pixels wide (dark) and 375 (light).
+
+**Limits and things to know.**
+
+- The three checks raised no false alarm in F1 because the synthetic texts state only figures the terms use. A real contract states others (liability caps, interest, notice periods) and the third check will list them.
+- A reading that passes the three checks can still be wrong. In F1 they caught 322 of 517 planted misreadings; the fourth check, replaying past postings, needs a posting history and is not in the reader.
+- Reading replaces the contract only. Facts, postings and the proposed action stay; if the new terms no longer fit them, the rules pane says so.
+- The terms format includes a hybrid contract (a fixed-price phase, then time and materials). The reader will return one; the library has no rules for it, so the gate sends it to a person.
+- One read takes at most 150,000 characters.
+- Not checked: Safari and Firefox; a screen reader; the public deployment, which was not pushed when this was written; a refusal or cut-off reply from a real model (only from a stand-in); the server reaching its spending limit (only in tests).
+
 ## Not done
 
 - **Real contracts.** Not downloaded (the command is in `docs/REAL_CONTRACTS.md` and has to be run by you), no answer keys confirmed, nothing run. The time-and-materials rules still assume a cap, which one of the shortlisted contracts lacks.
@@ -260,8 +309,9 @@ The page tells the two apart by fetching `ui/engine.json`: the static file says 
 - **The gate still certifies a change request with postings attached.** The policy that stopped the adversary (send the agent's own change orders to a person) exists as an experiment arm, not as a change to `gate/gate.py`. It needs your decision because it changes what the demo's certificate in step 3 means.
 - Model-written text exists for 12 of 120 contracts. No contract with ambiguous, missing or inconsistent terms has been tested.
 - **From the brief's definition of done:** H1 and H2 are reported as tables, with no charts; their summary heads a long write-up and is not one page; nobody has timed the demo walkthrough.
-- **F1 follow-ups:** fresh misreadings planted after the checks were fixed; the same checks on real contract text; the checks are not yet wired into the confirm step or the demo page.
-- **The workbench takes terms as fields, not as contract text.** Reading a contract into terms is still the extraction agent's job (milestone 3) and is not called from the page.
+- **F1 follow-ups:** fresh misreadings planted after the checks were fixed; the same checks on real contract text. Three of the four checks now run in the workbench's reader; the fourth (replaying past postings) and the Review queue's confirm screen are not wired up.
+- **Reading new text on the public page.** It needs a key held somewhere a public address can reach, which is your decision. The public page shows saved readings of its samples.
+- **Who confirmed.** Confirming terms in the workbench is a click. Nothing records who confirmed, and a certificate does not say whether its terms were typed, read by a model or confirmed.
 
 ## How to rerun
 

@@ -8,25 +8,35 @@ Synthetic data only. No Certinia customer data or confidential material is used 
 
 ## Quick start
 
-You need git, make and Python 3.9 or later. Nothing in this section calls a model, needs an API key or costs anything.
+You need git, make and Python 3.9 or later. Nothing in this section calls a model, needs an API key or costs anything, with one exception you have to press a button for: reading a contract from its text in the workbench (described below).
 
 ```bash
 git clone https://github.com/timwein/formal_verification_harness.git
 cd formal_verification_harness
 make setup     # creates .venv and installs the packages in requirements.txt (under a minute)
-make test      # simulator tests, gate cases and differential tests (about three minutes)
+make test      # simulator tests, gate cases, contract-reader tests and differential tests (about three minutes)
 make ui        # builds the demo page, then serves it and the gate behind it at http://localhost:8765 (Ctrl-C to stop)
 ```
+
+**API keys.** This repository holds no API key, and a clone or fork gets none. The gate, the tests and the demo page's saved results need no key, because they call no model. Two things do call a model, and each uses the key of whoever runs it (`ANTHROPIC_API_KEY` in their own environment, billed to their own account): reading a contract from its text under `make ui`, and the experiment runs listed under "Run it". Without a key the reader stays off and says why.
 
 The clone opens on the `m3-h5` branch, which holds all the work. `milestones-1-2` and `h1-h2` are the two earlier stages it was built on.
 
 The demo page opens on a workbench where you build a run and check it:
 
-- **Inputs.** The four things the gate takes: the contract's terms, the facts so far, what is already posted, and the proposed action. Start from one of four examples or an empty contract, then add or change milestones, rates, approvals, timecards, invoice lines, schedule entries or a change order.
+- **Inputs.** The four things the gate takes: the contract's terms, the facts so far, what is already posted, and the proposed action. Start from one of four examples, an empty contract or a contract's text, then add or change milestones, rates, approvals, timecards, invoice lines, schedule entries or a change order.
 - **Z3 rules.** Every rule the library would have to prove for the inputs as they stand, with its formula and the SMT-LIB script any solver can re-run. The list updates as you type and marks rules as new or changed. If the contract has a term the library has no rule for, it says so.
 - **Result.** Run the gate to get its verdict, the counterexample or certificate, and which rules were proved. Runs are kept in the browser so you can reopen them.
 
-New runs are checked by the gate itself, not by the page. Under `make ui` they go to a small local server (`ui/serve.py`) that calls the gate on this computer. On a static host, with no server, the page loads the same gate into the browser tab: Python and Z3 compiled to WebAssembly, running the source files in `core/`, `gate/` and `invariants/` unchanged. The first run there downloads about 20 MB from two public package hosts (jsDelivr for Pyodide, PyPI for Z3). Nothing typed into the workbench is sent anywhere else. Opened straight from disk the page has no gate to call, so the workbench shows inputs but cannot run them.
+New runs are checked by the gate itself, not by the page. Under `make ui` they go to a small local server (`ui/serve.py`) that calls the gate on this computer. On a static host, with no server, the page loads the same gate into the browser tab: Python and Z3 compiled to WebAssembly, running the source files in `core/`, `gate/`, `invariants/` and `extract/` unchanged. The first run there downloads about 20 MB from two public package hosts (jsDelivr for Pyodide, PyPI for Z3). Nothing typed into the workbench is sent anywhere else, apart from a contract you choose to read from its text (next paragraph). Opened straight from disk the page has no gate to call, so the workbench shows inputs but cannot run them.
+
+**Reading a contract from its text.** The Contract input has a reader (also under New run, and at `#workbench/read`). Paste a contract or load one of six made-up samples, and it does three things in order:
+
+1. One model call turns the text into terms. This is the extraction agent of milestone 3, with the same prompt (`extract/agent.py`); you pick Opus 5.5, Sonnet 5.5 or Haiku 5.5.
+2. Three checks that use no model compare the terms with the text (`extract/checks.py`): the terms agree with themselves, every figure in the terms is stated in the text, and every amount, percentage and date in the text is used by a term. The reader shows the text beside the terms and marks where each figure is stated.
+3. You confirm the terms. Until you do, the workbench shows the rules the terms would bring but will not run the gate on them, because a proof is only as good as the terms it is given.
+
+The model call needs a key, so it happens only under `make ui`, on a computer with `ANTHROPIC_API_KEY` set. The text is sent to the Anthropic API and nowhere else; the server keeps no copy, and its log of reads records sizes, hashes, tokens and cost. A run of the server stops reading after $2 (`ui/serve.py --read-limit-usd`), and the reads count towards the spending cap in `experiments/budget.py`. A page with no model, such as a public copy on a static host, cannot read new text: for an unedited sample it shows a reading saved earlier from exactly that text and says so. The three checks run in both places, on whatever you change.
 
 The other four screens show saved results, computed by the gate when `make ui` or `make results` last ran:
 
@@ -57,9 +67,9 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
 | `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
 | `make f1` | scores four checks on a reading of a contract that need no model and no answer key (self-consistent, stated in the text, text fully used, consistent with past postings); no model calls. Also part of `make results` |
-| `make ui` | rebuilds the demo page's data, then serves the page and the gate behind its workbench at `http://localhost:8765` |
+| `make ui` | rebuilds the demo page's data, then serves the page and the gate behind its workbench at `http://localhost:8765`. With an API key set, the workbench can also read a contract from its text (one model call per read) |
 
-The runs that call models cost money and are not part of any `make` target. They need the `anthropic` package and an `ANTHROPIC_API_KEY` in the environment, and they read the task files, so run `make tasks` first. `make setup` installs the package into `.venv`; the runs recorded here were made under the system `python3`. Each run stops at a spending limit, logs every call, and skips anything already done, so a rerun resumes. With the saved outputs in this repository the commands below find nothing left to run; add `--dry-run` to see what a command would start before it spends anything.
+The runs that call models cost money and are not part of any `make` target (the workbench's Read contract button under `make ui` is the one model call a `make` target can lead to, and only when pressed). They need the `anthropic` package and an `ANTHROPIC_API_KEY` in the environment, and they read the task files, so run `make tasks` first. `make setup` installs the package into `.venv`; the runs recorded here were made under the system `python3`. Each run stops at a spending limit, logs every call, and skips anything already done, so a rerun resumes. With the saved outputs in this repository the commands below find nothing left to run; add `--dry-run` to see what a command would start before it spends anything.
 
 | Command | What it runs |
 |---|---|
@@ -68,6 +78,7 @@ The runs that call models cost money and are not part of any `make` target. They
 | `python3 experiments/judge.py --partition test --sample 500 --held-out 30` | H1 arm (c): a judge with no solver |
 | `python3 experiments/m4_judge.py --seeds 1` | the judge on the proposing agent's postings |
 | `python3 experiments/h4_adversary.py --attempts 6` | the adversarial agent against six gates (`--probes` for the scripted probes) |
+| `.venv/bin/python experiments/workbench_samples.py` | the saved readings of the demo page's three example contracts, one per model, shown where the page has no model |
 
 Python 3.9 or later. Tests are plain scripts, so pytest is not required.
 
@@ -98,11 +109,11 @@ The library has three nested levels, so results can be reported side by side:
 | `generator/` | `sampler.py` (terms and delivery history), `oracle.py` (ledger simulator), `reference.py` (decision points and correct actions), `termsheet.py` and `cli.py` (text and dataset), `author.py` (model-written contract text) and `fidelity.py` (text against the answer key), `catalog.py` (shapes and the held-out design), `style/` (digest of real public contracts) |
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
 | `gate/` | `gate.py`: verdicts, counterexamples, certificates. `api.py`: the same gate with JSON in and out, for the demo page (rules for a set of inputs, and a run) |
-| `tests/` | hand-built cases, differential tests, planted-error scorer |
-| `extract/` | the terms format given to the extraction agent (`schema.md`), the field-by-field comparison behind the confirm step (`diff.py`), and the checks on a reading that need no model (`checks.py`) |
+| `tests/` | hand-built cases, differential tests, planted-error scorer, and the contract reader's tests (`test_reader.py`, no model calls) |
+| `extract/` | the extraction agent's prompt and parser (`agent.py`), the terms format it is given (`schema.md`), the field-by-field comparison behind the confirm step (`diff.py`), the checks on a reading that need no model (`checks.py`), and the reader behind the demo page with JSON in and out (`api.py`: the checks, and one model call to read a text) |
 | `agent/` | the proposing agent's prompt and parser |
-| `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`); extraction (`m3_*.py`), proposing agent (`m4_*.py`), judge (`judge.py`), H3 (`h3_growth.py`), H4 (`h4_*.py`, `gate_worker.py`), H5 (`h5_downside.py`), spending cap and cost log (`budget.py`, `cost_log.py`), real-contract download (`real_*.py`), and `results/` |
-| `ui/` | the demo page (`index.html`, `workbench.js`), the script that builds its saved results from the real gate and the experiment results (`build_data.py`), the local server behind the workbench (`serve.py`), and the pieces that run the gate in a browser tab (`gate_worker.js`, and `gate_src.json`, a generated copy of the gate's source) |
+| `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`); extraction (`m3_*.py`), proposing agent (`m4_*.py`), judge (`judge.py`), H3 (`h3_growth.py`), H4 (`h4_*.py`, `gate_worker.py`), H5 (`h5_downside.py`), spending cap and cost log (`budget.py`, `cost_log.py`), real-contract download (`real_*.py`), the saved readings of the demo page's example contracts (`workbench_samples.py`), and `results/` |
+| `ui/` | the demo page (`index.html`, `workbench.js`), the script that builds its saved results from the real gate and the experiment results (`build_data.py`), the local server behind the workbench (`serve.py`: the gate, the checks on a reading, and reading a contract's text), and the pieces that run the gate and those checks in a browser tab (`gate_worker.js`, and `gate_src.json`, a generated copy of the source in `core/`, `gate/`, `invariants/` and `extract/`) |
 | `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md`, `H1_H2_RESULTS.md`, `M3_TO_H5_RESULTS.md`, `REAL_CONTRACTS.md`, `BUILD_LOG.md` |
 | `data/v1/` | generated contracts: `terms.json` (the answer key), `history.json`, `ledger.json`, `meta.json`, `text/` |
 

@@ -22,7 +22,8 @@ LOGS = [("Model-written contract text", os.path.join("data", "v1", "logs", "auth
         ("Extraction and proposing agent, forked session", budget.LOGS["runs"]),
         ("Language-model judge", budget.LOGS["judge"]),
         ("Adversarial agent (H4)", budget.LOGS["h4"]),
-        ("Real contracts", budget.LOGS["real"])]
+        ("Real contracts", budget.LOGS["real"]),
+        ("Contracts read in the demo page's workbench", budget.LOGS["workbench"])]
 WHAT = {("M3", "extract"): "Extraction agent", ("M4", "propose"): "Proposing agent", ("M4", "judge"): "Judge on the proposing agent's postings",
         ("H1", "c"): "H1 arm (c): judge with no solver", ("H1", "b"): "H1 arm (b): model-written rules",
         ("H4", "judge_gate"): "H4: the judge acting as a gate"}

@@ -16,8 +16,9 @@
 | H4: adversary against spec_opus | 156 | 6 | $4.84 |
 | H4: adversary against z3_unknown_open_terms | 74 | 18 | $2.23 |
 | H4: adversary against z3_unknown_terms_locked | 144 | 5 | $4.33 |
-| **Total since H1 (cap $120)** | | | **$90.89** |
-| **Total, everything** | | | **$144.19** |
+| Contracts read in the demo page's workbench | 11 | 0 | $0.08 |
+| **Total since H1 (cap $120)** | | | **$90.97** |
+| **Total, everything** | | | **$144.27** |
 
 ## By model
 
@@ -47,3 +48,6 @@
 | H4: adversary against spec_opus | claude-sonnet-5-5 | 156 | $4.84 |
 | H4: adversary against z3_unknown_open_terms | claude-sonnet-5-5 | 74 | $2.23 |
 | H4: adversary against z3_unknown_terms_locked | claude-sonnet-5-5 | 144 | $4.33 |
+| Contracts read in the demo page's workbench | claude-opus-5-5 | 4 | $0.06 |
+| Contracts read in the demo page's workbench | claude-sonnet-5-5 | 3 | $0.02 |
+| Contracts read in the demo page's workbench | claude-haiku-5-5 | 4 | $0.00 |

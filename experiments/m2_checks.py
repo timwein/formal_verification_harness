@@ -37,8 +37,9 @@ def main():
         out["dataset_sha256"] = io.read_json("data/v1/manifest.json")["dataset_sha256"]
     out["simulator_tests"] = script("tests/test_oracle.py")
     out["hand_built_gate_cases"] = script("tests/test_gate_cases.py")
-    ok = out["simulator_tests"]["exit_code"] == 0 and out["hand_built_gate_cases"]["exit_code"] == 0
-    for k in ("simulator_tests", "hand_built_gate_cases"):
+    out["contract_reader"] = script("tests/test_reader.py")
+    ok = all(out[k]["exit_code"] == 0 for k in ("simulator_tests", "hand_built_gate_cases", "contract_reader"))
+    for k in ("simulator_tests", "hand_built_gate_cases", "contract_reader"):
         print("%-24s %s" % (k, out[k]["summary"]))
     out["ledger_differential"], out["forward_differential"], out["planted_errors"] = {}, {}, {}
     for lv in LEVELS:

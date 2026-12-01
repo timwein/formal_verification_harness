@@ -100,6 +100,51 @@ def text_figures(text: str) -> Dict[str, Set[Any]]:
     return {"money": money, "percent": percent, "date": dates, "hours": hours, "count": numbers}
 
 
+def figure_spans(text: str) -> List[Tuple[str, Any, int, int]]:
+    """Where each figure is stated: (kind, value, start, end), with offsets into `text`.
+
+    The same patterns as text_figures, kept in step with it by a test: for a kind, the set of values
+    here is the set there. Used to show a reader where a term's figure appears; the checks themselves
+    use text_figures."""
+    t = text.replace("\u00a0", " ")
+    low = t.lower()
+    if len(low) != len(t):      # a few characters change length when lower-cased; leave those as they are
+        low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
+    out: List[Tuple[str, Any, int, int]] = []
+
+    def add(kind: str, value: Any, m: Any) -> None:
+        end = m.end()
+        while end > m.start() + 1 and t[end - 1] in ",.":      # a number at the end of a clause or sentence
+            end -= 1
+        out.append((kind, value, m.start(), end))
+
+    for m in re.finditer(r"(?:US\$|USD\s?|\$)\s?(" + _NUM + ")", t):
+        add("money", int(round(_num(m.group(1)) * 100)), m)
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s?(?:%|percent\b|per cent\b)", low):
+        add("percent", _num(m.group(1)), m)
+    for m in re.finditer(r"\b" + _MONTH + r"\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", low):
+        add("date", _iso(m.group(3), _MONTH_NUM[m.group(1)], m.group(2)), m)
+    for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?" + _MONTH + r",?\s+(\d{4})\b", low):
+        add("date", _iso(m.group(3), _MONTH_NUM[m.group(2)], m.group(1)), m)
+    for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", low):
+        add("date", _iso(m.group(1), m.group(2), m.group(3)), m)
+    for m in re.finditer(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", low):
+        add("date", _iso(m.group(3), m.group(1), m.group(2)), m)
+    start = 0
+    bounds = [(b.start(), b.end()) for b in re.finditer(r"(?<=[.;:])\s+|\n", low)] + [(len(low), len(low))]
+    for b0, b1 in bounds:       # the sentences and table rows text_figures splits the text into
+        if "hour" in low[start:b0]:
+            for m in re.finditer(r"(?<![\w.$])" + _NUM, low[start:b0]):
+                end = m.end()
+                while end > m.start() + 1 and low[start + end - 1] in ",.":
+                    end -= 1
+                out.append(("hours", _num(m.group(0)), start + m.start(), start + end))
+        start = b1
+    for m in re.finditer(r"(?<![\w.])" + _NUM, low):
+        add("count", _num(m.group(0)), m)
+    return out
+
+
 def _show(kind: str, value: Any) -> str:
     if kind == "money":
         return "$%s" % format(value / 100.0, ",.2f").replace(".00", "")

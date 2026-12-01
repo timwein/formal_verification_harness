@@ -1,5 +1,6 @@
 """One spending cap shared by the experiments after H1 (extraction, proposing agent,
-language-model judge, adversarial agent, real contracts). Set on 28 Nov 2026: $120."""
+language-model judge, adversarial agent, real contracts) and by the contracts read in the demo
+page's workbench. Set on 28 Nov 2026: $120."""
 from __future__ import annotations
 
 import os
@@ -12,7 +13,9 @@ LOGS = {"m3": os.path.join(R, "m3", "calls.jsonl"), "m4": os.path.join(R, "m4", 
         "judge": os.path.join(R, "judge", "calls.jsonl"), "h4": os.path.join(R, "h4", "calls.jsonl"),
         "real": os.path.join(R, "real", "calls.jsonl"),
         # the forked session's extraction and proposing-agent calls, which share the same cap
-        "runs": os.path.join(R, "runs", "calls.jsonl")}
+        "runs": os.path.join(R, "runs", "calls.jsonl"),
+        # contracts read in the demo page's workbench, and the saved readings of its sample contracts
+        "workbench": os.path.join(R, "workbench", "calls.jsonl")}
 
 
 def spent_new() -> float:

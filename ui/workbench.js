@@ -1,11 +1,12 @@
 "use strict";
-/* The workbench: build the four inputs the gate takes, watch the rules it would have to prove
-   appear as inputs are added, and run it. Loaded after the main script in index.html and uses
+/* The workbench: build the four inputs the gate takes (the contract can be read from its text),
+   watch the rules it would have to prove appear as inputs are added, and run it. Loaded after the main script in index.html and uses
    its helpers ($, S, icon, chip, glyph, money, nice, KIND, TITLE, D, app).
 
    Nothing here decides anything. Rules and verdicts come from gate/api.py: from the local server
    (ui/serve.py) when the page is served by it, otherwise from the same code running in this tab
-   (gate_worker.js). */
+   (gate_worker.js). The checks on a reading of a contract come from extract/api.py the same way;
+   the reading itself needs a language model, which only the local server has. */
 
 ICONS.plus = "M10 4.500v11M4.500 10h11";
 ICONS.code = "M7 6l-4 4 4 4M13 6l4 4-4 4";
@@ -128,6 +129,7 @@ function blankInputs(shape) {
 function wbStartItems(pick) {
   var out = [{ head: "Start from an example" }];
   ((D.workbench || {}).templates || []).forEach(function (t) { out.push({ label: t.title, sub: t.sub, pick: function () { pick(t.id); } }); });
+  if ((D.reader || {}).prompt) { out.push({ head: "Start from a contract's text" }); out.push({ label: "Read a contract", sub: "Paste the text or load a sample; a model reads the terms", pick: function () { pick("read"); } }); }
   out.push({ head: "Start from an empty contract" });
   Object.keys(SHAPES).forEach(function (s) { out.push({ label: SHAPES[s], sub: "No terms, facts or postings yet", pick: function () { pick("blank:" + s); } }); });
   return out;
@@ -403,6 +405,81 @@ function smtBlock(text, pretty) {
   return pre;
 }
 
+/* ---------- reading a contract's text ---------- */
+/* The page never reads a contract itself. A reading comes from the local server's model call
+   (extract/api.py) or, where there is no model, from a reading of the same sample text saved when
+   the page's data was built. The checks on a reading come from the same Python code in both places. */
+var RD = D.reader || { samples: [], models: [], prompt: "", default_model: "" };
+Engine.reader = function () { var s = Engine.state; return s.kind === "local" && s.info && s.info.reader ? s.info.reader : { available: false, why: "" }; };
+function canon(o) { return JSON.stringify(o, function (k, v) { if (!isObj(v)) return v; var out = {}; Object.keys(v).sort().forEach(function (x) { out[x] = v[x]; }); return out; }); }
+function sampleById(id) { return (RD.samples || []).filter(function (s) { return s.id === id; })[0] || null; }
+function modelLabel(id) { var m = (RD.models || []).filter(function (x) { return x.id === id; })[0]; return m ? m.label : String(id || "a model"); }
+function showVal(k, v, pk) {
+  if (v === null || v === undefined || v === "") return "not stated";
+  var kind = kindOf(k, v, pk);
+  if (kind === "bool") return v ? "yes" : "no";
+  if (typeof v === "number") return kind === "money" ? money(v) : kind === "percent" ? (v / 100) + "%" : kind === "hours" ? (v / 4) + " hours" : String(v);
+  if (kind === "date") return nice(v);
+  return kind === "enum" || kind === "fixed" ? words(v) : String(v);
+}
+/* The terms as groups of lines a person can read down. Each value carries the path the checks
+   use for it (extract/checks.py, term_values), so the page can look up where the text states it. */
+function termGroups(t) {
+  var lab = function (v, i) { return String(v.id || v.role || v.type || v.op || i); };
+  var own = function (node, path, pk, skip) {
+    var out = [];
+    Object.keys(node).forEach(function (k) {
+      var v = node[k];
+      if (HIDE[k] || k === "contract_id" || k === "type" || k === "op" || k === skip || Array.isArray(v) || isObj(v)) return;
+      out.push({ cap: labelOf(k), show: showVal(k, v, pk), path: path ? path + "." + k : k });
+    });
+    return out;
+  };
+  var lines = function (node, path, pk, title, skip, depth, out) {
+    var vals = own(node, path, pk, skip);
+    if (vals.length || title) out.push({ title: title, vals: vals, depth: depth });
+    Object.keys(node).forEach(function (k) {
+      var v = node[k];
+      if (isObj(v)) lines(v, path + "." + k, k, labelOf(k), null, depth + 1, out);
+      else if (isRows(v)) v.forEach(function (row, i) {
+        if (!isObj(row)) return;
+        var key = row.id ? "id" : row.role ? "role" : null, p = path + "." + k + "[" + lab(row, i) + "]";
+        if (k === "ops") lines(row, p, k, rowTitle(row, "ops", i), null, depth, out);
+        else lines(row, p, k, key ? String(row[key]) : "#" + (i + 1), key, depth + 1, out);
+      });
+    });
+    return out;
+  };
+  var head = [{ cap: "Billing type", show: SHAPES[t.shape] || words(t.shape || "not stated"), path: "shape" }].concat(own(t, "", "terms", "shape"));
+  var groups = [{ title: "Contract", lines: [{ title: "", vals: head, depth: 0 }] }];
+  (t.clauses || []).forEach(function (c, i) { if (isObj(c)) groups.push({ title: rowTitle(c, "clauses", i), lines: lines(c, "clauses[" + lab(c, i) + "]", "clauses", "", null, 0, []) }); });
+  (t.change_orders || []).forEach(function (co, i) { if (isObj(co)) groups.push({ title: "Change order " + (co.id || i + 1), lines: lines(co, "change_orders[" + lab(co, i) + "]", "change_orders", "", null, 0, []) }); });
+  return groups;
+}
+/* The contract text with every figure the checks found marked: used by a term, or used by none. */
+function docView(text, check, onPick) {
+  var el = $("div", { class: "doc" }), marks = [], spans = [], pos = 0;
+  (check.figures || []).forEach(function (f) { spans.push({ a: f.start, b: f.end, cls: f.used ? "us" : "un", show: f.show }); });
+  (check.values || []).forEach(function (v) { if (v.kind === "name") v.spans.forEach(function (s) { spans.push({ a: s[0], b: s[1], cls: "nm", show: v.show }); }); });
+  spans.sort(function (x, y) { return x.a - y.a || y.b - x.b; });
+  spans.forEach(function (s) {
+    if (s.a < pos || s.b > text.length) return;        // overlaps a mark already placed
+    if (s.a > pos) el.appendChild(document.createTextNode(text.slice(pos, s.a)));
+    var users = (check.values || []).filter(function (v) { return v.spans.some(function (x) { return x[0] === s.a && x[1] === s.b; }); });
+    var m = $("button", { type: "button", class: "mk " + s.cls, text: text.slice(s.a, s.b), title: users.length ? "Used by: " + users.map(function (u) { return u.label; }).join("; ") : "No term uses this figure" });
+    m._a = s.a; m._b = s.b;
+    m.addEventListener("click", function () { onPick(m, users); });
+    el.appendChild(m); marks.push(m); pos = s.b;
+  });
+  if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+  return { el: el, marks: marks, show: function (list, scroll) {
+    var first = null;
+    marks.forEach(function (m) { var on = (list || []).some(function (x) { return x[0] === m._a && x[1] === m._b; }); m.classList.toggle("on", on); if (on && !first) first = m; });
+    if (first && scroll !== false) first.scrollIntoView({ block: "center", behavior: "smooth" });
+    return !!first;
+  } };
+}
+
 /* ---------- the workbench ---------- */
 var RUNS_KEY = "proof-gate-runs";
 function viewWorkbench() {
@@ -421,7 +498,244 @@ function viewWorkbench() {
   p.appendChild($("div", { class: "wbtabs" }, [tabs.el, runTop]));
   cols.appendChild(cIn); cols.appendChild(cRules); cols.appendChild(cOut); p.appendChild(cols);
   var start = null, cards = {}, ctxFor = {}, whereNote = $("p", { class: "note" });
-  function sayWhere() { var k = Engine.state.kind; whereNote.textContent = "Use made-up figures. " + (k === "local" ? "What you type goes only to the gate running on this computer." : k === "browser" ? "What you type stays in this browser tab." : "What you type is not sent anywhere."); }
+  function sayWhere() { var k = Engine.state.kind; whereNote.textContent = "Use made-up figures. " + (k === "local" ? "What you type goes only to the gate running on this computer" + (Engine.reader().available ? ". A contract you read from its text is also sent to the Anthropic API." : ".") : k === "browser" ? "What you type stays in this browser tab." : "What you type is not sent anywhere."); }
+
+  /* the contract's text and the reading of it */
+  var src = blankSrc(), strip = $("div", { class: "srcs" }), provEl = $("span", { class: "prov" }), checkNo = 0, checkTimer = null, dlg = null;
+  function blankSrc() { return { text: "", sample: null, linked: false, reading: null, readText: null, edited: false, confirmed: null, check: null }; }
+  function slimSrc() { var keep = src.text.length <= 60000; return { text: keep ? src.text : "", sample: keep ? src.sample : null, linked: keep && src.linked, reading: src.reading, edited: src.edited, confirmed: src.confirmed }; }
+  function unconfirmed() { return !!(src.reading && !src.confirmed); }
+  function hhmm(ms) { var t = new Date(ms); return ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2); }
+  function checkLine(c) {
+    if (!c) return "Checking the terms against the text";
+    if (!c.ok) return "The terms could not be checked against the text";
+    return c.open ? c.open + " finding" + (c.open === 1 ? "" : "s") + " when the terms are checked against the text" : "The terms agree with the text";
+  }
+  /* The no-model checks on the terms as they stand against the text. Runs after every change to either. */
+  function recheck() {
+    clearTimeout(checkTimer);
+    if (!src.text.trim() || !src.linked) { checkNo++; src.check = null; drawStrip(); if (dlg) dlg.draw(); return; }
+    checkTimer = setTimeout(function () {
+      var mine = ++checkNo;
+      Engine.call("check", { terms: I.terms, text: src.text }).then(function (res) { if (mine !== checkNo) return; src.check = res; drawStrip(); if (dlg) dlg.draw(); });
+    }, 220);
+  }
+  function drawStrip() {
+    var has = !!src.text.trim(), r = src.reading, c = src.linked ? src.check : null, un = unconfirmed(), title, sub, label;
+    var open = !!(c && (!c.ok || c.open));
+    if (r) {
+      title = "Read from the contract text by " + modelLabel(r.model) + (src.edited ? ", then edited" : "");
+      sub = (un ? "Not confirmed by a person. " : "Confirmed at " + hhmm(src.confirmed.at) + ". ") + (src.linked ? checkLine(c) + "." : "");
+      label = un ? "Review and confirm" : "Open";
+    } else if (has && src.linked) { title = "Contract text attached"; sub = "These terms were typed in. " + checkLine(c) + "."; label = "Open the text"; }
+    else { title = has ? "Contract text not read yet" : "No contract text"; sub = "These terms were typed in."; label = "Read from contract text"; }
+    strip.className = "srcs" + (un || open ? " hold" : r ? " pass" : "");
+    strip.textContent = "";
+    strip.appendChild($("span", { class: "sti" }, [icon("doc", 15)]));
+    strip.appendChild($("div", { class: "stt" }, [$("b", { text: title }), $("span", { text: sub })]));
+    strip.appendChild($("button", { type: "button", class: "btn sm" + (un ? " primary" : ""), onclick: function () { openReader(); } }, [label]));
+    provEl.textContent = ""; if (un) provEl.appendChild(chip("hold", "Unconfirmed"));
+  }
+
+  /* The reader: contract text on the left, what was read on the right. */
+  function openReader() {
+    if (dlg) return;
+    var el = $("dialog", { class: "rd", "aria-labelledby": "rd-title", "data-pane": "text" });
+    var model = RD.default_model; try { model = localStorage.getItem("proof-gate-model") || model; } catch (e) {}
+    if (!(RD.models || []).some(function (m) { return m.id === model; })) model = RD.default_model;
+    var busy = false, err = null, editing = !src.text.trim() || !src.linked, doc = null, hot = { spans: [], paths: [] };
+    var bar = $("div", { class: "rdbar" }), thead = $("div", { class: "colh" }), tpane = $("div", { class: "rdsc" }), rpane = $("div", { class: "rdsc" }), foot = $("div", { class: "rdfoot" });
+    var tabs2 = segmented(["Contract text", "What was read"], function (i) { el.setAttribute("data-pane", i ? "read" : "text"); }, "Reader panes");
+    function pane(i) { tabs2.set(i); el.setAttribute("data-pane", i ? "read" : "text"); }
+    function close() { el.close(); }
+    function savedFor() { var s = sampleById(src.sample); return s && s.text === src.text && s.readings ? s.readings[model] || null : null; }
+
+    function loadText(text, sample) {
+      src.text = text; src.sample = sample || null; src.linked = false; src.check = null; editing = false; err = null; hot = { spans: [], paths: [] };
+      recheck(); draw(true); tpane.scrollTop = 0;
+    }
+    function read() {
+      var text = src.text, live = Engine.reader().available, saved = savedFor();
+      if (busy || !text.trim() || !(live || saved)) return;
+      err = null;
+      if (!live) return adopt(clone(saved.terms), clone(saved.reading), null, text);
+      busy = true; editing = false; draw(true);
+      Engine.call("read", { text: text, model: model }).then(function (res) {
+        busy = false;
+        if (!res.ok) { err = res; draw(true); return; }
+        adopt(res.terms, res.reading, res.check, text);
+      });
+    }
+    /* Put a reading in as the contract. It stays unconfirmed until a person confirms it. */
+    function adopt(terms, reading, check, text) {
+      var before = canon(I.terms), out = { schema: "terms/1", contract_id: I.terms.contract_id || "NEW-1" };
+      Object.keys(terms).forEach(function (k) { if (k !== "schema" && k !== "contract_id") out[k] = terms[k]; });
+      if (!out.currency) out.currency = "USD";
+      if (!Array.isArray(out.clauses)) out.clauses = [];
+      if (!Array.isArray(out.change_orders)) out.change_orders = [];
+      I.terms = out;
+      reading.same = canon(out) === before;
+      src.reading = reading; src.readText = text; src.confirmed = null; src.linked = true; src.check = check && check.ok ? check : null;
+      editing = false; hot = { spans: [], paths: [] };
+      buildCards(); changed("terms", "Terms read from the contract text"); src.edited = false; drawResult();
+      draw(true); pane(1);
+    }
+    function confirmTerms() { src.confirmed = { at: Date.now(), open: src.check && src.check.ok ? src.check.open : null }; close(); }
+
+    function drawBar() {
+      bar.textContent = "";
+      var live = Engine.reader().available, saved = savedFor(), has = !!src.text.trim(), s = sampleById(src.sample);
+      var pick = $("select", { "aria-label": "Load a sample contract" });
+      pick.appendChild($("option", { value: "", text: "Load a sample contract" }));
+      [["example", "This page's examples"], ["long", "Long-form contracts (made up)"]].forEach(function (g) {
+        var og = $("optgroup", { label: g[1] });
+        (RD.samples || []).forEach(function (x) { if (x.kind === g[0]) og.appendChild($("option", { value: x.id, text: x.title + " (" + (SHAPES[x.shape] || words(x.shape)).toLowerCase() + (x.hint ? ", " + x.hint : "") + ")" })); });
+        if (og.childNodes.length) pick.appendChild(og);
+      });
+      pick.value = s && s.text === src.text ? s.id : "";
+      pick.addEventListener("change", function () { var x = sampleById(pick.value); if (x) loadText(x.text, x.id); });
+      var msel = $("select", { "aria-label": "Model that reads the contract" });
+      (RD.models || []).forEach(function (m) { var o = $("option", { value: m.id, text: m.label }); if (m.id === model) o.selected = true; msel.appendChild(o); });
+      msel.addEventListener("change", function () { model = msel.value; try { localStorage.setItem("proof-gate-model", model); } catch (e) {} drawBar(); drawRead(); });
+      var again = src.reading && src.readText === src.text && src.reading.model === model;
+      var go = $("button", { type: "button", class: "btn primary", onclick: read }, busy ? [$("span", { class: "spin" }), "Reading"] : [icon("doc", 14), !live && saved ? "Show saved reading" : again ? "Read again" : "Read contract"]);
+      go.disabled = busy || !has || !(live || saved);
+      bar.appendChild(pick); bar.appendChild($("span", { class: "sp" })); bar.appendChild($("span", { class: "small", text: "Read with" })); bar.appendChild(msel); bar.appendChild(go);
+    }
+    function drawText() {
+      var keep = tpane.scrollTop, show = src.linked && src.check && src.check.ok && !editing, n = src.text.length;
+      thead.textContent = ""; tpane.textContent = ""; doc = null;
+      thead.appendChild($("span", { class: "eyebrow", text: "Contract text" }));
+      thead.appendChild($("span", { class: "rdtools" }, [$("span", { class: "small", text: n ? n.toLocaleString("en-US") + " characters" : "" }),
+        n && !busy ? $("button", { type: "button", class: "btn link", text: editing ? "Done" : "Edit text", onclick: function () { editing = !editing; draw(true); if (editing) { var t = tpane.querySelector("textarea"); if (t) t.focus(); } } }) : null]));
+      if (editing || !n) {
+        var ta = $("textarea", { class: "rdta", spellcheck: "false", "aria-label": "Contract text", placeholder: "Paste a contract here: the agreement and any change orders to it. Or load a sample above." });
+        ta.value = src.text;
+        ta.addEventListener("input", function () {
+          src.text = ta.value; if (src.text.length > (RD.max_chars || 150000)) src.text = src.text.slice(0, RD.max_chars || 150000);
+          var s = sampleById(src.sample); if (s && s.text !== src.text) src.sample = null;
+          drawBar(); drawFoot(); if (!src.linked) drawRead(); recheck();
+        });
+        tpane.appendChild(ta); editing = true;
+        return;
+      }
+      if (show) {
+        doc = docView(src.text, src.check, function (m, users) {
+          hot = { spans: [[m._a, m._b]], paths: users.map(function (u) { return u.path; }) };
+          doc.show(hot.spans, false); markRows(true); if (users.length) pane(1);
+        });
+        tpane.appendChild(doc.el);
+        var unused = src.check.figures.filter(function (f) { return !f.used; }).length;
+        tpane.appendChild($("div", { class: "legend rdleg" }, [$("span", null, [$("i", { class: "us" }), "used by a term"]), unused ? $("span", null, [$("i", { class: "un" }), "in the text, used by no term"]) : null, $("span", { class: "small", text: "Click a figure to see which term uses it." })]));
+        doc.show(hot.spans, false);
+      } else tpane.appendChild($("div", { class: "doc", text: src.text }));
+      tpane.scrollTop = keep;
+    }
+    function markRows(scroll) {
+      var first = null;
+      Array.prototype.forEach.call(rpane.querySelectorAll("[data-path]"), function (b) { var on = hot.paths.indexOf(b.getAttribute("data-path")) >= 0; b.classList.toggle("on", on); if (on && !first) first = b; });
+      if (first && scroll) first.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    function locate(v) {       // show where the text states this value
+      hot = { spans: v.spans, paths: [v.path] }; markRows(false);
+      if (doc && doc.show(v.spans)) pane(0);
+    }
+    function drawRead() {
+      var keep = rpane.scrollTop, r = src.reading, c = src.linked ? src.check : null, live = Engine.reader().available, T = RD.tested || {};
+      rpane.textContent = "";
+      var prompt = $("details", null, [$("summary", { text: "What the model is told" }), $("p", { class: "small", text: "This prompt and the contract text are all the model sees. It holds the terms format and nothing about how terms are billed or checked." }),
+        $("pre", { class: "smt open rdprompt", text: RD.prompt || "" }), $("div", { class: "small mono", text: "sha256 " + (RD.prompt_sha256 || "") })]);
+      if (busy) {
+        rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Reading the contract with " + modelLabel(model), $("div", { class: "small", text: "One model call on this computer's API key. Then three checks that use no model." })]));
+        rpane.appendChild(prompt); return;
+      }
+      if (err) rpane.appendChild($("div", { class: "banner fail" }, [$("b", { text: "No reading. " }), err.error || "The reader did not answer.", err.raw ? $("details", null, [$("summary", { text: "What the model replied" }), $("pre", { class: "smt open", text: err.raw })]) : null]));
+      if (!src.linked) {
+        var has = !!src.text.trim(), saved = savedFor();
+        rpane.appendChild($("div", { class: "rdintro" }, [$("div", { class: "ot", text: has ? "Not read yet" : "No contract text yet" }),
+          $("ol", null, [$("li", { text: "Paste a contract on the left, or load a sample." }), $("li", { text: "A model reads it into the terms the gate uses: amounts, dates, rates, milestones, change orders." }),
+            $("li", { text: "Three checks that use no model compare the terms with the text. You confirm the terms before the gate runs on them." })])]));
+        if (!live && Engine.state.kind === null && Engine.state.state !== "off") rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Looking for a reader"]));
+        else if (!live) rpane.appendChild($("div", { class: "banner " + (has && !saved ? "hold" : "info") }, [$("b", { text: "This page has no language model. " }),
+          Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") + " Saved readings of the samples still work." : "It can show the saved reading of a sample, made earlier from exactly that text. To read your own text, run the page on your computer with make ui and an API key."]));
+        else rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "Reading sends the text to the Anthropic API. " }), "This demo is for made-up contracts: do not paste a confidential one. The server keeps no copy of the text."]));
+        rpane.appendChild(prompt); return;
+      }
+      if (!live && !savedFor() && (!r || src.readText !== src.text)) rpane.appendChild($("div", { class: "banner info" }, [$("b", { text: "This page has no language model, so it cannot read this text. " }),
+        Engine.state.kind === "local" ? (Engine.reader().why || "Reading is off on this server.") : "It shows saved readings of the samples as they are. The checks below still run on whatever you change."]));
+      /* how these terms got here */
+      if (r) {
+        var u = r.usage || {}, tin = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+        var how = r.saved ? "Saved reading by " + modelLabel(r.model) + ", " + r.saved + (r.at ? " on " + nice(String(r.at).slice(0, 10)) : "") + ". This page has no model, so it shows a reading made earlier of exactly this text."
+          : "Read by " + modelLabel(r.model) + (r.latency_s != null ? " in " + r.latency_s + " seconds" : "") + (tin ? " · " + tin.toLocaleString("en-US") + " tokens in, " + (u.output_tokens || 0).toLocaleString("en-US") + " out" : "") + (r.cost_usd != null ? " · $" + (+r.cost_usd).toFixed(4) : "") + ".";
+        rpane.appendChild($("p", { class: "rvmeta" }, [how, r.same && !src.edited ? " The reading gives the same terms that were here before." : "", src.edited ? " The terms have been edited by hand since." : "", src.readText !== null && src.readText !== src.text ? " The text has been edited since it was read." : ""]));
+      } else rpane.appendChild($("p", { class: "rvmeta", text: "These terms were typed in, not read from this text. The checks below compare them with it." }));
+      /* the checks */
+      if (!c) rpane.appendChild($("div", { class: "banner info" }, [$("span", { class: "spin" }), "Checking the terms against the text"]));
+      else if (!c.ok) rpane.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The checks could not run. " }), c.error]));
+      else {
+        c.checks.forEach(function (k) {
+          var n = k.findings.length, box = $("div", { class: "rdchk" + (n ? " hold" : "") });
+          box.appendChild($("div", { class: "rdck" }, [k.skipped ? glyph("hold") : glyph(n ? "hold" : "pass"), $("span", { class: "rdct", text: k.title }), $("span", { class: "rdcn", text: k.skipped ? "no text" : n ? n + " finding" + (n === 1 ? "" : "s") : "holds" })]));
+          if (n) box.appendChild($("ul", null, k.findings.map(function (f) {
+            var li = $("li"), jump = null;
+            if (k.id === "grounding") jump = function () { hot = { spans: [], paths: [f.path] }; if (doc) doc.show([], false); markRows(true); };
+            if (k.id === "coverage") jump = function () { var sp = c.figures.filter(function (g) { return !g.used && g.show === f.show && g.kind === f.kind; }).map(function (g) { return [g.start, g.end]; }); hot = { spans: sp, paths: [] }; markRows(false); if (doc && doc.show(sp)) pane(0); };
+            li.appendChild(jump ? $("button", { type: "button", class: "rdfind", text: nice(f.text), onclick: jump }) : $("span", { text: nice(f.text) }));
+            if (f.detail) li.appendChild($("div", { class: "small", text: nice(f.detail) }));
+            return li;
+          })));
+          rpane.appendChild(box);
+        });
+        rpane.appendChild($("p", { class: "small rdnote", text: "The checks use no model and no answer key. " + (T.misreadings ? "In this project's test they caught " + T.caught + " of " + T.misreadings + " planted misreadings and raised " + (T.false_alarms ? T.false_alarms : "no") + " false alarm on " + T.correct_readings + " correct readings, all of made-up contracts. " : "") + "They do not catch a wrong choice between two readings the text supports. A real contract also states figures that are not billing terms, and the third check will list those." }));
+      }
+      /* the terms, value by value */
+      var by = {}; if (c && c.ok) c.values.forEach(function (v) { by[v.path] = v; });
+      rpane.appendChild($("div", { class: "colh rdth" }, [$("span", { class: "eyebrow", text: "The terms" }), $("span", { class: "small", text: c && c.ok ? "Click a value to see where the text states it." : "" })]));
+      termGroups(I.terms).forEach(function (g) {
+        var box = $("div", { class: "rvg" }, [$("div", { class: "rvgh", text: g.title })]);
+        (g.lines.length ? g.lines : [{ title: "", vals: [], depth: 0 }]).forEach(function (ln) {
+          var row = $("div", { class: "rvl" + (ln.depth ? " sub" : "") });
+          if (ln.title) row.appendChild($("span", { class: "rvlt", text: ln.title }));
+          if (!ln.vals.length && !ln.title) row.appendChild($("span", { class: "small", text: "No values." }));
+          ln.vals.forEach(function (v) {
+            var hit = by[v.path], can = hit && hit.spans.length, bad = hit && !hit.grounded;
+            var b = $(can ? "button" : "span", { class: "rvv" + (can ? " loc" : "") + (bad ? " bad" : ""), "data-path": v.path }, [$("span", { class: "rvc", text: v.cap + (bad ? " · not in the text" : can && hit.spans.length > 1 ? " · stated " + hit.spans.length + " times" : "") }), $("span", { class: "rvval", text: v.show })]);
+            if (can) { b.setAttribute("type", "button"); b.title = "Show where the text states this"; b.addEventListener("click", function () { locate(hit); }); }
+            row.appendChild(b);
+          });
+          box.appendChild(row);
+        });
+        rpane.appendChild(box);
+      });
+      rpane.appendChild(prompt);
+      markRows(false); rpane.scrollTop = keep;
+    }
+    function drawFoot() {
+      foot.textContent = "";
+      var un = unconfirmed(), c = src.linked ? src.check : null, n = c && c.ok ? c.open : 0;
+      foot.appendChild($("span", { class: "small", text: un ? "A proof is only as good as the terms it is given. Until you confirm these, the gate will not run on them." + (n ? " " + n + " finding" + (n === 1 ? " is" : "s are") + " still open." : "")
+        : src.reading ? "Confirmed at " + hhmm(src.confirmed.at) + ". Changing a term afterwards is your own edit." : "Reading replaces the contract's terms. Facts, postings and the proposed action are left as they are." }));
+      var btns = $("span", { class: "rdbtns" }, [$("button", { type: "button", class: "btn", text: un ? "Close without confirming" : "Close", onclick: close })]);
+      if (un) btns.appendChild($("button", { type: "button", class: "btn primary", onclick: confirmTerms }, [icon("check", 14), "Confirm terms"]));
+      foot.appendChild(btns);
+    }
+    function draw(all) { drawBar(); if (all || !editing) drawText(); drawRead(); drawFoot(); }
+
+    el.appendChild($("div", { class: "rdh" }, [$("div", null, [$("h2", { id: "rd-title", text: "Read a contract" }), $("p", { text: "Contract text in, terms out: one model call, three checks with no model, then your confirmation." })]),
+      $("button", { type: "button", class: "xbtn", title: "Close", "aria-label": "Close", onclick: close }, [icon("cross", 14)])]));
+    el.appendChild(bar); el.appendChild($("div", { class: "rdtabs" }, [tabs2.el]));
+    el.appendChild($("div", { class: "rdbody" }, [$("section", { class: "rdp t" }, [thead, tpane]), $("section", { class: "rdp r" }, [$("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "What was read" })]), rpane])]));
+    el.appendChild(foot);
+    el.addEventListener("close", function () { el.remove(); dlg = null; drawStrip(); refreshHeads(); drawResult(); });
+    el.addEventListener("click", function (e) { if (e.target === el) close(); });
+    document.body.appendChild(el);
+    dlg = { el: el, draw: function () { draw(false); } };
+    tabs2.set(0); draw(true);
+    if (typeof el.showModal === "function") el.showModal(); else el.setAttribute("open", "");
+    if (src.linked) pane(src.reading && !src.confirmed ? 1 : 0);
+  }
+
 
   var CARDS = [
     ["terms", "Contract", "doc", function () { var t = I.terms, c = function (x) { return clauseOf(I, x); }, n;
@@ -444,7 +758,7 @@ function viewWorkbench() {
       var key = c[0], el = $("section", { class: "inp" + (cards[key] && cards[key].closed ? " closed" : "") }), sum = $("span", { class: "is" }), hash = $("span", { class: "phash" }), body = $("div", { class: "ib" });
       var raw = $("button", { type: "button", class: "xbtn", title: "Edit as JSON", "aria-label": "Edit " + c[1].toLowerCase() + " as JSON", "aria-pressed": "false", onclick: function (e) { e.stopPropagation(); cards[key].json = !cards[key].json; cards[key].closed = false; el.classList.remove("closed"); raw.setAttribute("aria-pressed", String(cards[key].json)); drawBody(key); } }, [icon("code", 13)]);
       var head = $("div", { class: "ih" }, [$("button", { type: "button", class: "iht", "aria-expanded": String(!(cards[key] && cards[key].closed)), onclick: function () { cards[key].closed = !cards[key].closed; el.classList.toggle("closed", cards[key].closed); head.firstChild.setAttribute("aria-expanded", String(!cards[key].closed)); } },
-        [$("span", { class: "pi" }, [icon(c[2], 15)]), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "it", text: c[1] }), sum])]), hash, raw]);
+        [$("span", { class: "pi" }, [icon(c[2], 15)]), $("span", { style: "min-width:0;flex:1" }, [$("span", { class: "it", text: c[1] }), sum])]), key === "terms" ? provEl : null, hash, raw]);
       el.appendChild(head); el.appendChild(body); cIn.appendChild(el);
       cards[key] = { el: el, sum: sum, hash: hash, body: body, summary: c[3], closed: cards[key] ? cards[key].closed : false, json: false };
       ctxFor[key] = { inputs: function () { return I; }, edit: function () { changed(key); }, reshape: function (note) { drawBody(key); changed(key, note); } };
@@ -454,6 +768,7 @@ function viewWorkbench() {
   }
   function drawBody(key) {
     var b = cards[key].body, ctx = ctxFor[key], o = I[key]; b.textContent = "";
+    if (key === "terms") { b.appendChild(strip); drawStrip(); }
     if (cards[key].json) {
       var ta = $("textarea", { class: "jsonta", spellcheck: "false", rows: "14", "aria-label": key + " as JSON" }), msg = $("div", { class: "small jmsg" });
       ta.value = JSON.stringify(o, null, 2);
@@ -516,6 +831,7 @@ function viewWorkbench() {
     var was = stale; edited = true; if (verdict && verdict.res) stale = true; flashNote = note || "";
     try { var id = I.terms.contract_id; I.history.contract_id = id; I.action.contract_id = id; I.action.action_id = id + "@" + I.action.as_of; } catch (e) {}
     refreshHeads(); if (stale !== was) { drawResult(); drawRules(false); }
+    if (key === "terms") { if (src.reading) src.edited = true; recheck(); }
     clearTimeout(timer); timer = setTimeout(preview, 180);
   }
   function request() { return { terms: I.terms, history: I.history, ledger: I.ledger, action: I.action, level: level }; }
@@ -585,14 +901,14 @@ function viewWorkbench() {
 
   /* result */
   function run() {
-    if (running) return;
+    if (running || unconfirmed()) return;
     running = true; drawResult();
     var snapshot = clone(request()), t0 = Date.now();
     Engine.call("run", snapshot).then(function (res) {
       running = false;
       if (!res.ok) { verdict = { error: res.error, offline: res.offline }; stale = false; drawResult(); return; }
       runNo++;
-      verdict = { n: runNo, at: Date.now(), took: Date.now() - t0, res: res, inputs: snapshot, title: I.terms.project_name, engine: Engine.label(), post: reach(snapshot.action) };
+      verdict = { n: runNo, at: Date.now(), took: Date.now() - t0, res: res, inputs: snapshot, title: I.terms.project_name, engine: Engine.label(), post: reach(snapshot.action), source: slimSrc() };
       stale = false;
       var slim = clone(verdict); if (slim.res.verdict.certificate) slim.res.verdict.certificate.obligations.forEach(function (o) { delete o.smt2; });
       runs.unshift(slim); runs = runs.slice(0, 12); try { localStorage.setItem(RUNS_KEY, JSON.stringify(runs)); } catch (e) {}
@@ -614,7 +930,9 @@ function viewWorkbench() {
   function drawResult() {
     var el = cOut, st = Engine.state; el.textContent = "";
     el.appendChild($("div", { class: "colh" }, [$("span", { class: "eyebrow", text: "Result" }), pill]));
-    var can = st.state !== "off" && !running;
+    var un = unconfirmed(), can = st.state !== "off" && !running && !un;
+    if (un) el.appendChild($("div", { class: "banner hold" }, [$("b", { text: "The contract terms are not confirmed. " }), "A model read them from the contract text. The gate proves an action against the terms it is given, so check them first.",
+      $("div", { class: "addrow" }, [$("button", { type: "button", class: "btn sm primary", onclick: function () { openReader(); } }, ["Review and confirm"])])]));
     var btn = $("button", { type: "button", class: "btn primary wide runbtn", onclick: run }, running ? [$("span", { class: "spin" }), "Proving"] : [icon("play", 13), verdict && verdict.res && !stale ? "Run again" : "Run gate"]);
     btn.disabled = !can; runTop.disabled = !can; el.appendChild(btn);
     tabV.textContent = "";
@@ -659,26 +977,31 @@ function viewWorkbench() {
   }
 
   /* loading a starting point or an earlier run */
-  function show(inputs, label, run, closeAll) {
-    start = { inputs: clone(inputs), label: label, run: run || null, closeAll: closeAll };
+  function show(inputs, label, run, closeAll, source) {
+    start = { inputs: clone(inputs), label: label, run: run || null, closeAll: closeAll, source: source ? clone(source) : null };
+    src = blankSrc(); if (source) { var given = clone(source); Object.keys(given).forEach(function (k) { src[k] = given[k]; }); }
+    src.check = null; src.readText = src.reading ? src.text : null;
     I = clone(inputs); origin = label; edited = false; rules = null; known = null; verdict = run || null; stale = false; flashNote = "";
     cards = { terms: { closed: closeAll }, history: { closed: closeAll }, ledger: { closed: closeAll } };
-    buildCards(); refreshHeads(); drawRules(false); drawResult(); preview();
+    buildCards(); refreshHeads(); drawRules(false); drawResult(); preview(); recheck();
   }
-  function restore() { if (start) show(start.inputs, start.label, start.run, start.closeAll); }
+  function restore() { if (start) show(start.inputs, start.label, start.run, start.closeAll, start.source); }
   function load(id) {
     var t = tpls.filter(function (x) { return x.id === id; })[0], shape = /^blank:/.test(id || "") ? id.slice(6) : null;
     if (!t && !SHAPES[shape]) { t = tpls[0]; shape = "fixed_price"; }
     level = "curated"; levelPick.set(1);
-    if (t) show({ terms: t.terms, history: t.history, ledger: t.ledger, action: t.action }, "Example: " + t.title.charAt(0).toLowerCase() + t.title.slice(1), null, true);
+    var sample = t ? sampleById(t.sample) : null;       // the example's contract as text
+    if (id === "read") show(blankInputs("fixed_price"), "Contract read from its text", null, false, null);
+    else if (t) show({ terms: t.terms, history: t.history, ledger: t.ledger, action: t.action }, "Example: " + t.title.charAt(0).toLowerCase() + t.title.slice(1), null, true, sample ? { text: sample.text, sample: sample.id, linked: true } : null);
     else show(blankInputs(shape), "Empty " + SHAPES[shape].toLowerCase() + " contract", null, false);
     tabs.set(0); cols.setAttribute("data-tab", "inputs");
+    if (id === "read") openReader();
   }
   function open(r) {
     level = r.inputs.level || "curated"; levelPick.set(["brief", "curated", "exact"].indexOf(level));
-    show({ terms: r.inputs.terms, history: r.inputs.history, ledger: r.inputs.ledger, action: r.inputs.action }, "Run " + r.n, r, true);
+    show({ terms: r.inputs.terms, history: r.inputs.history, ledger: r.inputs.ledger, action: r.inputs.action }, "Run " + r.n, r, true, r.source || null);
   }
-  Engine.on(function () { sayWhere(); if (I && !rules) drawRules(false); if (I) drawResult(); });
+  Engine.on(function () { sayWhere(); if (I && !rules) drawRules(false); if (I) drawResult(); if (dlg) dlg.draw(); });
   load(tpls[0] ? tpls[0].id : "blank:fixed_price");
   return { el: p, load: load, open: function (sub) { if (sub) load(sub); } };
 }

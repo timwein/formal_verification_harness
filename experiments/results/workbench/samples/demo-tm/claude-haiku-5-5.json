@@ -1,0 +1,70 @@
+{
+  "sample": "demo-tm",
+  "model": "claude-haiku-5-5",
+  "text_sha256": "43cc1a770805e5271f13e7d56543844da5a7a216ea486ae14e1e9c7e437b1583",
+  "terms": {
+    "schema": "terms/1",
+    "shape": "time_and_materials",
+    "currency": "USD",
+    "provider": "Castellan Digital, Inc.",
+    "client": "Pinecrest Mutual Insurance Company",
+    "project_name": "CRM Consolidation Program",
+    "agreement_date": "2026-03-02",
+    "start_date": "2026-03-09",
+    "end_date": "2026-09-25",
+    "clauses": [
+      {
+        "type": "rate_card",
+        "rates": [
+          {
+            "role": "Senior Consultant",
+            "rate": 20000
+          },
+          {
+            "role": "Consultant",
+            "rate": 15000
+          }
+        ]
+      },
+      {
+        "type": "billing_cap",
+        "amount": 10000000
+      },
+      {
+        "type": "judgment",
+        "id": "J1",
+        "kind": "reasonable_overrun"
+      }
+    ],
+    "change_orders": [
+      {
+        "id": "CO-1",
+        "signed_date": "2026-06-24",
+        "effective_date": "2026-07-01",
+        "ops": [
+          {
+            "op": "set_rate",
+            "role": "Senior Consultant",
+            "rate": 22000
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "model": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "at": "2026-11-30T20:33:48",
+    "latency_s": 3.28,
+    "cost_usd": 0.000478,
+    "usage": {
+      "input_tokens": 694,
+      "output_tokens": 779,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1946
+    },
+    "stop_reason": "end_turn",
+    "system_sha256": "4cd101d4d7a4fc89dcbc195ebe183a5d913aed652af4a0969a8f91006d965dbe",
+    "text_sha256": "43cc1a770805e5271f13e7d56543844da5a7a216ea486ae14e1e9c7e437b1583"
+  }
+}

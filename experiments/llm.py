@@ -1,8 +1,11 @@
 """Logged model calls for the experiments.
 
-Run under the system python3, which has the `anthropic` package (the project's
-.venv holds only Z3). Every call is appended to a JSONL log with the prompt, the
+Needs the `anthropic` package (in requirements.txt; the experiments were run under the
+system python3). Every call is appended to a JSONL log with the prompt, the
 model id, the output, latency, token usage and cost, as the build brief requires.
+The one exception is the demo page's contract reader, which passes keep_text=False:
+its log lines carry hashes and sizes in place of the text and the reply, because what
+a person pastes into the page should not end up in a file in a public repository.
 
 Requests are not streamed: on a slow link a streamed reply costs many times the
 bytes of the final message. Refusal fallbacks are deliberately off, because a
@@ -67,8 +70,11 @@ class Budget:
 
 def call(client: Any, model: str, system: str, user: str, log_path: str, meta: Dict[str, Any],
          max_tokens: int = 40000, effort: str = "medium", tries: int = 5, timeout: float = 1500.0,
-         budget: Optional[Budget] = None) -> Dict[str, Any]:
-    """One request, with backoff for a poor connection. Returns and logs a record."""
+         budget: Optional[Budget] = None, keep_text: bool = True) -> Dict[str, Any]:
+    """One request, with backoff for a poor connection. Returns and logs a record.
+
+    With keep_text=False the returned record is complete but the logged one has hashes and
+    lengths in place of the prompt text and the reply."""
     import anthropic
     delay, err = 5.0, ""
     for attempt in range(1, tries + 1):
@@ -108,10 +114,15 @@ def call(client: Any, model: str, system: str, user: str, log_path: str, meta: D
             break
         time.sleep(delay + random.random())
         delay = min(delay * 2, 90.0)
+    logged = rec
+    if not keep_text:
+        logged = {k: v for k, v in rec.items() if k not in ("user", "output")}
+        logged.update(user_sha256=io.sha256(user), user_chars=len(user),
+                      output_sha256=io.sha256(rec.get("output") or ""), output_chars=len(rec.get("output") or ""))
     with _LOCK:
         os.makedirs(os.path.dirname(log_path), exist_ok=True)
         with open(log_path, "a") as f:
-            f.write(json.dumps(rec, sort_keys=True) + "\n")
+            f.write(json.dumps(logged, sort_keys=True) + "\n")
     if budget is not None:
         budget.add(rec["cost_usd"])
     return rec

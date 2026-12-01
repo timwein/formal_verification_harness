@@ -12,44 +12,15 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import json
 import os
-import re
 import sys
 
 sys.path.insert(0, ".")
 from core import io                       # noqa: E402
 from experiments import budget, llm       # noqa: E402
+from extract.agent import parse_json, system_prompt   # noqa: E402  (the prompt and the parser live with the agent)
 
 OUT = os.path.join("experiments", "results", "m3")
-
-INSTRUCTIONS = """You are setting up a professional-services contract in a billing system. Read the \
-contract documents you are given (a base agreement and, where there are any, its change orders) and \
-record the commercial terms in the JSON format described below.
-
-Be exact. Transcribe every amount, rate, date, number of hours and percentage from the text; do not round, \
-estimate or compute values the documents do not state. Record each change order separately, with its own \
-signed and effective dates, and do not fold its changes into the base terms. If the format asks for a value \
-the documents do not give, use null."""
-
-
-def system_prompt() -> str:
-    return INSTRUCTIONS + "\n\n" + io.read_text(os.path.join("extract", "schema.md"))
-
-
-def parse_json(text: str):
-    blocks = re.findall(r"```(?:json)?\s*\n(.*?)```", text, flags=re.S)
-    cand = max(blocks, key=len) if blocks else text
-    try:
-        return json.loads(cand), None
-    except Exception as exc:  # noqa: BLE001
-        start, end = cand.find("{"), cand.rfind("}")
-        if start >= 0 and end > start:
-            try:
-                return json.loads(cand[start:end + 1]), None
-            except Exception as exc2:  # noqa: BLE001
-                return None, str(exc2)[:200]
-        return None, str(exc)[:200]
 
 
 def out_path(text: str, model: str, seed: int, cid: str) -> str:

@@ -239,10 +239,40 @@
       "input_tokens": 1941714,
       "output_tokens": 178659,
       "since_h1": true
+    },
+    {
+      "item": "Contracts read in the demo page's workbench",
+      "model": "claude-opus-5-5",
+      "calls": 4,
+      "failed_calls": 0,
+      "cost_usd": 0.059502,
+      "input_tokens": 10030,
+      "output_tokens": 1514,
+      "since_h1": true
+    },
+    {
+      "item": "Contracts read in the demo page's workbench",
+      "model": "claude-sonnet-5-5",
+      "calls": 3,
+      "failed_calls": 0,
+      "cost_usd": 0.017971,
+      "input_tokens": 7556,
+      "output_tokens": 928,
+      "since_h1": true
+    },
+    {
+      "item": "Contracts read in the demo page's workbench",
+      "model": "claude-haiku-5-5",
+      "calls": 4,
+      "failed_calls": 0,
+      "cost_usd": 0.002757,
+      "input_tokens": 14634,
+      "output_tokens": 3093,
+      "since_h1": true
     }
   ],
-  "total_usd": 144.18970099999999,
-  "since_h1_usd": 90.89421999999999,
+  "total_usd": 144.26993099999999,
+  "since_h1_usd": 90.97444999999999,
   "cap_since_h1_usd": 120.0,
   "note": "Two caps were approved for the work after H1: $120 in the main session and $75 in the forked session, which the user then stopped."
 }

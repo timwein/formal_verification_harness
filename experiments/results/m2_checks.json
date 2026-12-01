@@ -43,7 +43,11 @@
   },
   "hand_built_gate_cases": {
     "exit_code": 0,
-    "summary": "36 passed, 0 failed  (prover: Z3 5.4.1)"
+    "summary": "37 passed, 0 failed  (prover: Z3 5.4.1)"
+  },
+  "contract_reader": {
+    "exit_code": 0,
+    "summary": "10 passed, 0 failed"
   },
   "ledger_differential": {
     "brief": {
@@ -63,7 +67,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 6.5
+      "seconds": 6.3
     },
     "curated": {
       "contracts": 120,
@@ -82,7 +86,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 9.0
+      "seconds": 8.6
     },
     "exact": {
       "contracts": 120,
@@ -101,7 +105,7 @@
         }
       },
       "disagreements": 0,
-      "seconds": 10.5
+      "seconds": 10.4
     }
   },
   "forward_differential": {
@@ -114,7 +118,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 68.7
+      "seconds": 68.8
     },
     "exact": {
       "tally": {
@@ -125,7 +129,7 @@
         "tm plan: gate PASS / simulator bills everything": 22
       },
       "disagreements": 0,
-      "seconds": 78.2
+      "seconds": 74.0
     }
   },
   "planted_errors": {
