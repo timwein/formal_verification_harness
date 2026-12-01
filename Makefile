@@ -29,6 +29,7 @@ h1: tasks         ## re-score H1 and H2 from the saved model-written modules (no
 	$(PY) experiments/h1_evaluate.py --partition test
 	$(PY) experiments/h1_report.py
 	$(PY) experiments/h1_analysis.py
+	python3 experiments/h1_charts.py
 
 results: tasks    ## re-score everything after H1 from the saved model outputs (no model calls, no cost)
 	$(PY) experiments/m3_evaluate.py
