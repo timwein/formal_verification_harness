@@ -44,6 +44,6 @@ results: tasks    ## re-score everything after H1 from the saved model outputs (
 f1:               ## score the four no-model checks on correct readings and planted misreadings (no cost, about two minutes)
 	$(PY) experiments/f1_checks.py
 
-ui:               ## rebuild the demo page's data and serve it at http://localhost:8765
+ui:               ## rebuild the demo page's data, then serve the page and the gate behind its workbench at http://localhost:8765
 	$(PY) ui/build_data.py
-	python3 -m http.server 8765 --bind 127.0.0.1 --directory ui
+	$(PY) ui/serve.py --port 8765

@@ -1,6 +1,6 @@
 # Build log: everything done so far
 
-Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` on the same branch. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
+Certinia proof gate, sessions of 21, 28, 29 and 30 Nov 2026. Milestones 1 and 2 are committed as `a18d9cf` on branch `milestones-1-2`, and H1 and H2 as `ea546b2` on branch `h1-h2`. Milestones 3, 4, 6 and 7 (described under "After the stop rule" below) are committed as `66becc5` on branch `m3-h5`, with the README quick start and a fresh-clone fix as `d1e8686`. The F1 checks are `8a6c369` and the control-panel demo page is `3fd5f74`, both on the same branch, and the workbench described near the end is the commit after that. All three branches are on GitHub. This file is the record of what was done, by whom, what was checked, and what was not done.
 
 ## Status at a glance
 
@@ -214,7 +214,42 @@ Old links ending `#1` to `#6` still open the matching screen. A light and dark s
 
 **Checked in a browser:** every screen at 1280, 589 (the app's side pane) and 375 pixels wide, in light and dark; the change order run as original (blocked) and revised (certified); the invoice with no decision, $2,000 and $10,000; the terms confirmed with the right reading and with the wrong one. No console errors, no sideways scrolling at 375.
 
-**Not checked:** Safari and Firefox; a screen reader; the page as served by Vercel, which still shows the old version until this is pushed.
+**Not checked:** Safari and Firefox; a screen reader. The page was pushed as `3fd5f74` the same day; the two files Vercel then served were byte-identical to the local ones, but the public page was not opened in a browser.
+
+## 30 Nov, later: a workbench for new runs, with the gate behind it
+
+What was asked: the page looked "like a dashboard only". It should look like an app, with a clear surface for starting new runs and adding inputs, and it should show the Z3 rule as inputs are added.
+
+Until now the page only displayed results computed when its data was built. It now opens on a workbench that calls the gate itself.
+
+| Part | What it does |
+|---|---|
+| Inputs | the four things the gate takes (terms, facts so far, ledger, proposed action) as forms, each with its hash. Rows are added from menus: clauses, milestones, rates, approvals, decisions, timecards, billing items, revenue lines, schedule entries, a change order. Any input can also be edited as JSON |
+| Z3 rules | every obligation the library builds for the inputs as they stand: its statement, formula, unknowns, and the SMT-LIB script. Refreshed about a fifth of a second after each edit, with rules marked new or changed |
+| Result | the gate's verdict, counterexamples or certificate, which rules were proved, and the runs made so far (kept in the browser's local storage) |
+
+**How new runs are computed.** Nothing is decided in the page's JavaScript. `gate/api.py` is the gate with JSON in and out: `run` is `gate.check`, and `rules` lists the obligations `gate.check` would go on to decide, without solving them. The page reaches it one of two ways:
+
+- Under `make ui`, `ui/serve.py` serves the page and answers `/api/rules` and `/api/run` by calling `gate/api.py` on this computer (Z3 5.4.1). It listens on 127.0.0.1 only, refuses requests not addressed to localhost and bodies that are not JSON, and keeps nothing.
+- On a static host there is no server, so `ui/gate_worker.js` loads Python and Z3 compiled to WebAssembly (Pyodide 314.0.8, `z3-solver` 5.3.3.0) into a worker in the browser tab, writes the gate's own source files into it and imports them unchanged. The files come from `ui/gate_src.json`, which `ui/build_data.py` writes from `core/`, `gate/` and `invariants/`. The library fingerprint in a certificate made in the browser equals the one made natively (`f6417c4ace1d…`), which confirms the same rule files ran.
+
+The page tells the two apart by fetching `ui/engine.json`: the static file says no gate is here, and the local server answers the same address with its versions.
+
+**Checked.**
+
+- `tests/test_gate_cases.py` has a new case: on six hand-built actions (blocked, certified, needs a person, no rule, malformed), `api.run` returns the same result, obligations, counterexamples and certificate id as `gate.check`, and `api.rules` lists the same obligations with the script hashes the certificate names. 37 of 37 cases pass.
+- In a browser, against both the local server and the in-browser gate: the four examples give FAIL (14 rules, 13 proved), PASS (7), UNKNOWN on a judgment (7) and PASS (6), the same as the native gate, with the same counterexample text. Changing schedule entry S2 from a fixed date to "on approval" marks 4 rules changed and the re-run certifies. An empty fixed-price contract built up by hand (fee, one milestone, an approval, a billing item, a revenue line) goes from 1 rule to 3 to 7 and certifies; adding an upfront-deposit clause, which the library has no rule for, gives UNKNOWN. Recording a $10,000 overrun decision on the time-and-materials example turns UNKNOWN into PASS. Also checked: editing as JSON (invalid text is refused, valid text applies), reopening an earlier run, Reset, the queue's "Open these inputs in the workbench" button, the other four screens, old links `#1` to `#6`, and the layout at 1320 pixels wide (dark and light), 589 (dark) and 375 (light).
+- In the browser the gate loads in about 5 seconds on this machine and a run takes 10 to 130 ms.
+
+**Limits and things to know.**
+
+- The in-browser gate needs the network once per visit: about 20 MB from jsDelivr (Pyodide) and PyPI (Z3). The versions are pinned, but the page trusts those two hosts for that code. The local server needs no network.
+- Z3 in the browser is 5.3.3 and native is 5.4.1, because 5.3.3.0 is the newest release with a WebAssembly build. Verdicts agreed on everything tried; certificates record which prover made them.
+- A proof that runs longer than 45 seconds in the browser is stopped by ending the worker. This was not exercised: nothing tried took more than 130 ms.
+- An action with nothing in it passes with zero obligations (the gate's existing behaviour). The page words that as "Nothing to prove" rather than "Every rule proved".
+- The numbers inside a formula are cents, day numbers or month numbers. The page shows the possible readings when a number is hovered; it does not know which one applies.
+- Opened straight from disk, the page cannot start either gate and says so.
+- Not checked: Safari and Firefox (the in-browser gate needs module workers and WebAssembly); a screen reader; the page as served by Vercel, since this is not pushed.
 
 ## Not done
 
@@ -226,6 +261,7 @@ Old links ending `#1` to `#6` still open the matching screen. A light and dark s
 - Model-written text exists for 12 of 120 contracts. No contract with ambiguous, missing or inconsistent terms has been tested.
 - **From the brief's definition of done:** H1 and H2 are reported as tables, with no charts; their summary heads a long write-up and is not one page; nobody has timed the demo walkthrough.
 - **F1 follow-ups:** fresh misreadings planted after the checks were fixed; the same checks on real contract text; the checks are not yet wired into the confirm step or the demo page.
+- **The workbench takes terms as fields, not as contract text.** Reading a contract into terms is still the extraction agent's job (milestone 3) and is not called from the page.
 
 ## How to rerun
 

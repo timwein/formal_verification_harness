@@ -723,6 +723,51 @@ def test_brief_level_drops_the_added_guards():
     assert {o["id"].split("[")[0] for o in v["certificate"]["obligations"]} >= {"EX-FP-1", "EX-FP-2", "FP-1"}
 
 
+# ---------------------------------------------------------------------------
+# The demo page's entry points
+# ---------------------------------------------------------------------------
+
+def test_page_api_adds_nothing_to_the_gate():
+    """gate/api.py is what the demo page's workbench calls. `run` must be `gate.check`, and
+    `rules` must list exactly the obligations `gate.check` goes on to decide, with the scripts
+    a certificate then names."""
+    import json
+    from gate import api
+    unsafe = safe_schedule()
+    unsafe[1]["when"] = {"on": "date", "date": "2026-07-31"}
+    cases = [
+        (fp_terms(), fp_history(*M12), FP_PRIOR, action("2026-06-15", kind="change_request", change_order=demo_change_order(), schedule=unsafe)),
+        (fp_terms(), fp_history(*M12), FP_PRIOR, action("2026-06-15", kind="change_request", change_order=demo_change_order(), schedule=safe_schedule())),
+        (tm_terms(judgment=True), tm_history(), tm_prior(already=90 * K), action("2026-07-31", *july_run())),
+        (rt_terms(), rt_history(), RT_PRIOR, march(80)),
+        (rt_terms(extra=[{"type": "annual_escalator", "percent_bp": 400}]), rt_history(), RT_PRIOR, march(80)),
+        (fp_terms(), fp_history(*M12), FP_PRIOR, action("2026-07-31", [ev("BE-1", "2026-07-22", ms_item("BEI-9", "M3", 40 * K))])),   # an id already used
+    ]
+    for terms, history, ledger, act in cases:
+        req = json.dumps({"terms": terms, "history": history, "ledger": ledger, "action": act})
+        direct = G.check(terms, history, ledger, act)
+        ran, listed = json.loads(api.handle("run", req)), json.loads(api.handle("rules", req))
+        assert ran["ok"] and listed["ok"], (ran, listed)
+        v = ran["verdict"]
+        assert (v["result"], v["reason"]) == (direct["result"], direct["reason"])
+        assert v["obligations"] == direct["obligations"] and v["counterexamples"] == direct["counterexamples"]
+        assert v["unknown"] == direct["unknown"]
+        if direct["result"] == "FAIL" and direct["reason"] == "malformed":
+            assert listed["stage"] == "malformed" and listed["problems"] == [c["text"] for c in direct["counterexamples"]]
+        elif direct["reason"] == "uncovered":
+            assert listed["stage"] == "uncovered" and listed["uncovered"] == direct["unknown"]["uncovered"]
+        else:
+            assert listed["stage"] == "ready"
+            assert [o["id"] for o in listed["obligations"]] == [o["id"] for o in direct["obligations"]]
+        if direct["certificate"]:
+            assert v["certificate"]["certificate_id"] == direct["certificate"]["certificate_id"]
+            scripts = {o["id"]: o["smt2_sha256"] for o in listed["obligations"]}
+            assert all(scripts[r["id"]] == r["smt2_sha256"] for r in direct["certificate"]["obligations"])
+    for bad in ("{}", "not json", "[]", json.dumps({"terms": {"shape": "fixed_price"}, "action": {}})):
+        assert json.loads(api.handle("rules", bad))["ok"] is False and json.loads(api.handle("run", bad))["ok"] is False
+    assert json.loads(api.handle("info", ""))["gate_version"] == G.GATE_VERSION
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

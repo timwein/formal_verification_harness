@@ -15,21 +15,27 @@ git clone https://github.com/timwein/formal_verification_harness.git
 cd formal_verification_harness
 make setup     # creates .venv and installs the packages in requirements.txt (under a minute)
 make test      # simulator tests, gate cases and differential tests (about three minutes)
-make ui        # builds the demo page and serves it at http://localhost:8765 (Ctrl-C to stop)
+make ui        # builds the demo page, then serves it and the gate behind it at http://localhost:8765 (Ctrl-C to stop)
 ```
 
 The clone opens on the `m3-h5` branch, which holds all the work. `milestones-1-2` and `h1-h2` are the two earlier stages it was built on.
 
-The demo page is two static files (`ui/index.html` and `ui/data.js`), so it can also be opened straight from disk or served by any static host. It is laid out as a control panel with four screens:
+The demo page opens on a workbench where you build a run and check it:
+
+- **Inputs.** The four things the gate takes: the contract's terms, the facts so far, what is already posted, and the proposed action. Start from one of four examples or an empty contract, then add or change milestones, rates, approvals, timecards, invoice lines, schedule entries or a change order.
+- **Z3 rules.** Every rule the library would have to prove for the inputs as they stand, with its formula and the SMT-LIB script any solver can re-run. The list updates as you type and marks rules as new or changed. If the contract has a term the library has no rule for, it says so.
+- **Result.** Run the gate to get its verdict, the counterexample or certificate, and which rules were proved. Runs are kept in the browser so you can reopen them.
+
+New runs are checked by the gate itself, not by the page. Under `make ui` they go to a small local server (`ui/serve.py`) that calls the gate on this computer. On a static host, with no server, the page loads the same gate into the browser tab: Python and Z3 compiled to WebAssembly, running the source files in `core/`, `gate/` and `invariants/` unchanged. The first run there downloads about 20 MB from two public package hosts (jsDelivr for Pyodide, PyPI for Z3). Nothing typed into the workbench is sent anywhere else. Opened straight from disk the page has no gate to call, so the workbench shows inputs but cannot run them.
+
+The other four screens show saved results, computed by the gate when `make ui` or `make results` last ran:
 
 | Screen | What it shows |
 |---|---|
-| Overview | the certification rate, what was sent to a person and why, and how the rate moves as rules are added |
 | Review queue | three agent actions, each drawn as inputs, gate and output: terms read from a contract, a change order (original and revised), and an invoice over the cap that needs a person's decision |
 | Gate log | all 147 gate runs behind the certification rate, one row each, with filters |
+| Overview | the certification rate, what was sent to a person and why, and how the rate moves as rules are added |
 | Evidence | the experiment results (H1 to H5, extraction, the proposing agent, model spend) |
-
-It shows results the real gate computed when `make ui` or `make results` last ran; it does not take a contract or a posting typed into the page.
 
 ## Run it
 
@@ -51,7 +57,7 @@ That regenerates `data/v1` and runs every check, writing `experiments/results/m2
 | `make h1` | re-scores the reconstruction test (H1) and model-swap slope (H2) from the saved model-written modules; no model calls |
 | `make results` | re-scores extraction, the proposing agent, H3, H4 and H5 from the saved model outputs and rebuilds the demo data; no model calls |
 | `make f1` | scores four checks on a reading of a contract that need no model and no answer key (self-consistent, stated in the text, text fully used, consistent with past postings); no model calls. Also part of `make results` |
-| `make ui` | rebuilds the demo page's data and serves the page at `http://localhost:8765` |
+| `make ui` | rebuilds the demo page's data, then serves the page and the gate behind its workbench at `http://localhost:8765` |
 
 The runs that call models cost money and are not part of any `make` target. They need the `anthropic` package and an `ANTHROPIC_API_KEY` in the environment, and they read the task files, so run `make tasks` first. `make setup` installs the package into `.venv`; the runs recorded here were made under the system `python3`. Each run stops at a spending limit, logs every call, and skips anything already done, so a rerun resumes. With the saved outputs in this repository the commands below find nothing left to run; add `--dry-run` to see what a command would start before it spends anything.
 
@@ -91,12 +97,12 @@ The library has three nested levels, so results can be reported side by side:
 | `core/` | dates, units, canonical JSON and hashing, Certinia vocabulary |
 | `generator/` | `sampler.py` (terms and delivery history), `oracle.py` (ledger simulator), `reference.py` (decision points and correct actions), `termsheet.py` and `cli.py` (text and dataset), `author.py` (model-written contract text) and `fidelity.py` (text against the answer key), `catalog.py` (shapes and the held-out design), `style/` (digest of real public contracts) |
 | `invariants/` | the spec library: `smt.py` (formula layer), `base.py` (terms in effect on a date), one module per contract shape, `shared.py`, `change_request.py`, `exactness.py`, `library.py` (levels and coverage) |
-| `gate/` | `gate.py`: verdicts, counterexamples, certificates |
+| `gate/` | `gate.py`: verdicts, counterexamples, certificates. `api.py`: the same gate with JSON in and out, for the demo page (rules for a set of inputs, and a run) |
 | `tests/` | hand-built cases, differential tests, planted-error scorer |
 | `extract/` | the terms format given to the extraction agent (`schema.md`), the field-by-field comparison behind the confirm step (`diff.py`), and the checks on a reading that need no model (`checks.py`) |
 | `agent/` | the proposing agent's prompt and parser |
 | `experiments/` | check runner; H1 and H2 scripts (`h1_*.py`, `llm.py`), their pre-registration and prompts (`h1/`); extraction (`m3_*.py`), proposing agent (`m4_*.py`), judge (`judge.py`), H3 (`h3_growth.py`), H4 (`h4_*.py`, `gate_worker.py`), H5 (`h5_downside.py`), spending cap and cost log (`budget.py`, `cost_log.py`), real-contract download (`real_*.py`), and `results/` |
-| `ui/` | the demo page (`index.html`, works offline) and the script that builds its data from the real gate and the saved results (`build_data.py`) |
+| `ui/` | the demo page (`index.html`, `workbench.js`), the script that builds its saved results from the real gate and the experiment results (`build_data.py`), the local server behind the workbench (`serve.py`), and the pieces that run the gate in a browser tab (`gate_worker.js`, and `gate_src.json`, a generated copy of the gate's source) |
 | `docs/` | `SEMANTICS.md` (what every term means, and all data formats), `ACTIONS.md` (action and verdict formats), `DISAGREEMENTS.md`, `M1_M2_RESULTS.md`, `H1_H2_RESULTS.md`, `M3_TO_H5_RESULTS.md`, `REAL_CONTRACTS.md`, `BUILD_LOG.md` |
 | `data/v1/` | generated contracts: `terms.json` (the answer key), `history.json`, `ledger.json`, `meta.json`, `text/` |
 

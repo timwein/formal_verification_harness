@@ -1,0 +1,1 @@
+{"local": false, "note": "No gate server here. The page runs the gate in the browser tab instead. ui/serve.py answers this address itself when it is running."}
