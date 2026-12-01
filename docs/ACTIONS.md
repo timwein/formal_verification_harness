@@ -107,6 +107,6 @@ The name is whatever the caller supplies. The gate records it and does not authe
 | `UNKNOWN` | `judgment` | the answer depends on a decision only a person can make; `unknown.judgment` gives the question |
 | `UNKNOWN` | `solver` | the prover could not decide |
 
-The checks run in this order: malformed, unconfirmed, unsigned, uncovered, then the proofs.
+The checks run in this order: malformed, unconfirmed, unsigned, uncovered, then the proofs. Every date the gate orders by (the as-of date, a change order's signed and effective dates, a schedule entry's date) must be a calendar date written `YYYY-MM-DD`; anything else is malformed. A change order in the terms with no such signed date is never read as signed.
 
 A certificate (`certificate/2`) lists each obligation with the hash of a self-contained SMT-LIB script that is unsatisfiable exactly when the obligation holds, the library fingerprint, hashes of all four inputs, the assumptions, where the terms came from and who confirmed them (`terms`), and whether it is conditional on a change order being signed (`kind`, `conditions`). Pass `keep_smt2=True` to `gate.check` to get the scripts themselves, which any SMT solver can re-run.

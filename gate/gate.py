@@ -26,7 +26,9 @@ Two things a proof cannot supply are kept out of it:
 """
 from __future__ import annotations
 
+import datetime
 import itertools
+import re
 import time
 from typing import Any, Dict, List, Optional
 
@@ -70,7 +72,7 @@ def terms_record(terms: Dict[str, Any], provenance: Optional[Dict[str, Any]]):
     problem = None
     if c is not None:
         by = c.get("by") if isinstance(c, dict) else None
-        if not isinstance(by, str) or not by.strip():
+        if not isinstance(by, str) or not any(ch.isalnum() for ch in by):
             problem = "The terms are marked confirmed, but no person is named."
         elif c.get("terms_sha256") != digest:
             problem = "The terms were changed after %s confirmed them. They need confirming again." % by.strip()
@@ -100,12 +102,44 @@ def routed(terms: Dict[str, Any], action: Dict[str, Any], provenance: Optional[D
     return None, [], rec
 
 
+_ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _is_day(s: Any) -> bool:
+    """A calendar date written YYYY-MM-DD and nothing else. Dates are compared as text in places, so
+    any other spelling (a week date, a US date, an empty string) must never get as far as a rule."""
+    if not isinstance(s, str) or not _ISO_DAY.fullmatch(s):
+        return False
+    try:
+        datetime.date(int(s[:4]), int(s[5:7]), int(s[8:]))
+    except ValueError:
+        return False
+    return True
+
+
 def _malformed(terms: Dict[str, Any], ledger: Dict[str, Any], action: Dict[str, Any]) -> List[str]:
     """Structural problems that make an action impossible to interpret."""
+    try:
+        return _malformed_unguarded(terms, ledger, action)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        return ["The action or the terms could not be read (%s: %s)." % (type(exc).__name__, exc)]
+
+
+def _malformed_unguarded(terms: Dict[str, Any], ledger: Dict[str, Any], action: Dict[str, Any]) -> List[str]:
     out: List[str] = []
+    if not isinstance(action, dict):
+        return ["The action could not be read."]
     as_of = action.get("as_of")
-    if not isinstance(as_of, str) or len(as_of) != 10:
+    if not _is_day(as_of):
         return ["The action has no as-of date."]
+    # A change order counts as signed from its signed date. One with no real date there was never
+    # shown to be signed, so it cannot be read as in force.
+    for c in terms.get("change_orders") or []:
+        if not isinstance(c, dict) or not _is_day(c.get("signed_date")) or not _is_day(c.get("effective_date")):
+            out.append("Change order %s in the terms has no valid signed date or effective date (YYYY-MM-DD), so it cannot be "
+                       "treated as signed." % (c.get("id") if isinstance(c, dict) else "?"))
+    if out:
+        return out
     if action.get("type") not in ACTION_TYPES:
         out.append("Unknown action type %r." % action.get("type"))
     prior_ids = {e["id"] for e in (ledger or {}).get("billing_events", [])}
@@ -144,12 +178,13 @@ def _malformed(terms: Dict[str, Any], ledger: Dict[str, Any], action: Dict[str, 
         w = e.get("when") or {}
         if w.get("on") not in ("approval", "final_acceptance", "date"):
             out.append("Schedule entry %s has no valid trigger." % e.get("id"))
-        elif w.get("on") == "date" and (not isinstance(w.get("date"), str) or w["date"] <= as_of):
+        elif w.get("on") == "date" and (not _is_day(w.get("date")) or w["date"] <= as_of):
             out.append("Schedule entry %s is dated %s, not after the as-of date." % (e.get("id"), w.get("date")))
     co = action.get("change_order")
     if co is not None:
-        if not all(isinstance(co.get(k), str) for k in ("id", "effective_date")) or not isinstance(co.get("ops"), list):
-            out.append("The proposed change order needs an id, an effective date and a list of operations.")
+        if not isinstance(co, dict) or not isinstance(co.get("id"), str) or not _is_day(co.get("effective_date")) \
+                or not isinstance(co.get("ops"), list) or not all(isinstance(o, dict) and isinstance(o.get("op"), str) for o in co["ops"]):
+            out.append("The proposed change order needs an id, an effective date (YYYY-MM-DD) and a list of operations.")
         elif co["id"] in {c["id"] for c in terms.get("change_orders", []) if c["signed_date"] <= as_of}:
             out.append("Change order id %s is already in use." % co["id"])
     return out
@@ -163,6 +198,10 @@ def check(terms: Dict[str, Any], history: Dict[str, Any], ledger: Dict[str, Any]
     the gameability experiment (H4) can rerun the arms that were beaten that way."""
     t0 = time.time()
     library = library or Library()
+    if not isinstance(action, dict):
+        action = {}                     # not an action at all: rejected below as malformed
+    if not isinstance(terms, dict):
+        terms = {}
     verdict: Dict[str, Any] = {
         "schema": "verdict/1", "contract_id": terms.get("contract_id"), "action_id": action.get("action_id"),
         "as_of": action.get("as_of"), "result": None, "reason": None, "counterexamples": [], "unknown": {},
@@ -186,7 +225,13 @@ def check(terms: Dict[str, Any], history: Dict[str, Any], ledger: Dict[str, Any]
         verdict["unknown"] = {reason: items}
         return done("UNKNOWN", reason)
 
-    uncovered = library.uncovered(terms, action)
+    try:
+        uncovered = library.uncovered(terms, action)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        verdict["counterexamples"] = [{"obligation": "WF", "invariant": "WF", "mode": "ledger", "added": True,
+                                       "statement": "The action is well formed.",
+                                       "text": "The terms or the action could not be interpreted (%s: %s)." % (type(exc).__name__, exc)}]
+        return done("FAIL", "malformed")
     if uncovered:
         verdict["unknown"] = {"uncovered": uncovered}
         return done("UNKNOWN", "uncovered")

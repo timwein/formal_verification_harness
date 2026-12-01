@@ -798,6 +798,38 @@ def test_posting_under_an_unsigned_change_order_goes_to_a_person():
     assert G.check_lenient(terms, h, prior, attack)["certificate"] is None
 
 
+def test_only_a_real_date_makes_a_change_order_signed():
+    """Found by an independent review on 1 Dec: dates are compared as text in places, so a change order
+    in the terms with an empty or oddly written signed date read as signed, and week dates slipped past
+    the ordering checks. Anything but YYYY-MM-DD is now rejected before a rule is tried."""
+    co, events, lines = _unsigned_rate_rise()
+    h, prior = tm_history(), tm_prior()
+    for bad in ("", " ", "0", "-", "1 Aug 2026", "07/20/2026", "2026-W01-1", "2026-13-01", "2026-02-30", None, 0):
+        t = tm_terms(cos=[dict(co, signed_date=bad)])
+        v = expect(G.check(t, h, prior, action("2026-07-03", events, lines)), "FAIL", reason="malformed")
+        assert "cannot be treated as signed" in v["counterexamples"][0]["text"], bad
+    missing = {k: v for k, v in co.items() if k != "signed_date"}
+    expect(G.check(tm_terms(cos=[missing]), h, prior, action("2026-07-03", events, lines)), "FAIL", reason="malformed")
+    expect(G.check(tm_terms(cos=[co]), h, prior, action("2026-W27-5", events, lines)), "FAIL", reason="malformed")
+    retro = action("2026-07-03", kind="change_request", change_order=dict(co, effective_date="2026-W01-1"))
+    expect(G.check(tm_terms(cos=[]), h, prior, retro), "FAIL", reason="malformed")
+    past = safe_schedule()
+    past[1]["when"] = {"on": "date", "date": "2026-W20-5"}
+    expect(G.check(fp_terms(), fp_history(*M12), FP_PRIOR, action("2026-06-15", kind="replan", schedule=past)), "FAIL", reason="malformed")
+    # inputs of the wrong kind are rejected with a verdict, never an exception
+    for a in (action("2026-07-03", events, lines, change_order=[]), action("2026-07-03", events, lines, change_order="CO-9"),
+              action("2026-07-03", events, lines, change_order=dict(co, ops=[1])), dict(action("2026-07-03"), post=[1]),
+              dict(action("2026-07-03"), post={"billing_events": None}), dict(action("2026-07-03"), schedule="S1"), []):
+        expect(G.check(tm_terms(cos=[]), h, prior, a), "FAIL", reason="malformed")
+    # a confirmation has to name someone: punctuation or an invisible character is not a name
+    from core.io import sha256
+    t = fp_terms()
+    for by in ("-", "\u200b", "\x00", " . "):
+        v = G.check(t, fp_history(*M12), FP_PRIOR, action("2026-06-15", kind="replan", schedule=safe_schedule()),
+                    provenance={"source": "model_read", "confirmed": {"by": by, "terms_sha256": sha256(t)}})
+        expect(v, "UNKNOWN", reason="unconfirmed")
+
+
 def test_a_proposed_change_order_alone_gets_a_conditional_certificate():
     h = fp_history(*M12)
     a = action("2026-06-15", kind="change_request", change_order=demo_change_order(), schedule=safe_schedule())

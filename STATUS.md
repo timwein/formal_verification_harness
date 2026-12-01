@@ -32,7 +32,8 @@ As of 1 Dec 2026. Everything is on the `m3-h5` branch; the work of 1 Dec is on `
 | Check | Result |
 |---|---|
 | Simulator's own tests | 27 of 27 |
-| Hand-built gate cases | 41 of 41 test functions (Z3 5.4.1) |
+| Hand-built gate cases | 42 of 42 test functions (Z3 5.4.1) |
+| Independent review of the two new gate rules | no way round either from the action alone; one hole through the terms (a change order with a blank or oddly written signed date read as signed) and three smaller faults, all fixed |
 | Contract reader | 11 of 11 |
 | Correct postings from the simulator through the gate | 946 actions at each of three levels, 0 disagreements |
 | Forward proofs against the simulator | 336 actions at two levels, 0 disagreements |
@@ -56,7 +57,7 @@ $144.27 in all at list prices; $90.97 of that since H1, against a cap raised on 
 - **Real contracts with a model.** No model has read a real contract or written rules for one. The two answer keys are proposals a model wrote: they need a person's confirmation. The ambiguous third contract (Hyperdynamics) has no key by design. Seven others have none.
 - **A change order that introduces a cap** on a contract without one goes to a person; the library has no rule for it.
 - **The fix for the change-order attack has been tested only on the attack that motivated it**, until the Opus adversary run above is done.
-- **Who confirmed.** The certificate records a name as typed. Nothing authenticates it.
+- **Who confirmed.** The certificate records a name as typed. Nothing authenticates it, and the whole record of where terms came from is supplied by the caller: the gate keeps it from being lost or carried over to changed terms, and cannot make it true.
 - **Reading with a visitor's own key** was tested with the API call intercepted, not against the real API, and not on the deployed public page.
 - **Human minutes** for the confirm step and per library template: not measured. Nobody has timed the demo walkthrough.
 - Model-written text exists for 12 of 120 contracts. No contract with missing or inconsistent terms has been tested, apart from what the real ones show.

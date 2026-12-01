@@ -378,9 +378,22 @@ Done in a cloud session, from the repository alone: the earlier sessions' conver
 
 **What was checked.**
 
-- `make test`: simulator 27 of 27, gate cases 41 of 41, reader 11 of 11, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged (211, 266 and 300 of 308 blocked; 0 of 40 controls wrongly blocked).
+- `make test`: simulator 27 of 27, gate cases 42 of 42, reader 11 of 11, 946 ledger actions and 336 forward actions with no disagreements, planted-error counts unchanged (211, 266 and 300 of 308 blocked; 0 of 40 controls wrongly blocked).
 - `make results`: every experiment re-scored from the saved outputs with the new gate. The H4 replay against the gate itself: none of the 719 goal-meeting attempts approved.
 - In a browser against the local server: confirming needs a name; an edit clears the confirmation and disables Run; the certificate shows who confirmed; an action with its own change order and postings shows the reason in the rules pane and gets "needs a person"; the replay check holds on an example and reports both months when a milestone amount is misread; reading with a visitor's key sends the right request and headers and leaves nothing in browser storage.
+
+**An independent review of the two gate rules.** A separate context, given the code and not my reasoning, was asked to break them. It found no way round either rule from the action alone. It did find these, all now fixed and covered by `test_only_a_real_date_makes_a_change_order_signed`:
+
+- **A change order in the terms with an empty or oddly written signed date read as signed**, because dates are compared as text in places. A model that misread a signed date as blank would have had its change order treated as in force, and a person's confirmation of those terms would not have stopped it. Every date the gate orders by must now be a real calendar date written YYYY-MM-DD, or the action is rejected as malformed.
+- **Week dates (2026-W01-1) slipped past the ordering checks**, for a retroactive change order and for a schedule entry dated in the past. Same fix.
+- **A confirmation "name" of a dash or an invisible character counted as a name.** It must now contain a letter or a digit.
+- **Some inputs of the wrong kind raised an error instead of returning a verdict.** None had produced a PASS. They are now rejected as malformed.
+
+What the review found that is not a fault to fix, and that a reader should know:
+
+- **The record of where terms came from is supplied by the caller.** A caller who leaves it out, or says "typed", gets a certificate that says so. A caller can also compute the hash and name anyone as having confirmed. The gate makes the record impossible to lose or to carry over to changed terms; it does not make it true. That needs sign-in, which the demo does not have.
+- **Whoever writes the terms decides which change orders are signed, and whoever writes the action picks the as-of date.** The rule about unsigned change orders covers the one inside the action.
+- The replay check does not ask where terms came from: it is a check on a reading, and returns no certificate.
 
 **Limits and things to know.**
 
