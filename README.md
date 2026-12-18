@@ -50,7 +50,7 @@ make test      # simulator tests, gate cases, contract-reader tests and differen
 make ui        # builds the demo page, then serves it and the gate behind it at http://localhost:8765 (Ctrl-C to stop)
 ```
 
-A hosted copy of the demo page is at https://proof-gate-demo.vercel.app. It runs the gate in your browser tab, and it can be built from an earlier version than this repository; `make ui` always serves the current one.
+A hosted copy of the demo page is at https://proof-gate-demo.vercel.app. It is built from this repository's `main` branch and runs the gate in your browser tab.
 
 **API keys.** This repository holds no API key, and a clone or fork gets none. The gate, the tests and the demo page's saved results need no key, because they call no model. Two things do call a model, and each uses the key of whoever runs it (`ANTHROPIC_API_KEY` in their own environment, billed to their own account): reading a contract from its text under `make ui`, and the experiment runs listed under "Run it". Without a key the reader stays off and says why.
 

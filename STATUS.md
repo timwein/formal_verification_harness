@@ -131,7 +131,7 @@ Surprising: the brief's invariants are one-sided, so 95 of 308 planted errors pa
 - **Reading with a visitor's own key** was tested with the API call intercepted, not against the real API.
 - **Browsers.** On 17 Dec the in-browser gate (Pyodide 314.0.8, Z3 5.3.3 compiled to WebAssembly, gate 0.2) was loaded in headless Chrome from a static copy of `ui/`: it certified a correct posting, rejected the same posting with one amount changed, and replayed five posted months with the same split (5 certified, then 5 rejected after one amount in the ledger was changed). Not checked: Safari, Firefox, a screen reader.
 - **Two solver versions.** Z3 in the browser is 5.3.3 and native is 5.4.1, because 5.3.3.0 was the newest release with a WebAssembly build. Verdicts agreed on everything tried; every certificate records which prover made it.
-- **A hosted copy of the page** can be built from an earlier version than this repository. `make ui` always serves the current one.
+- **The hosted copy of the page** (https://proof-gate-demo.vercel.app) is built from this repository's `main` branch. On 17 Dec it was checked in headless Chrome the same way as the static copy above, with the same result.
 
 ## Appendix A. Sample contract FP-0026 and its ground-truth terms
 > **Statement of Work (Fixed Fee).** Project: Customer Portal Redesign. Provider: Brightwater Advisory Partners, Inc. Client: Granite Basin Water District. Agreement Date: January 21, 2026.
