@@ -1,0 +1,54 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0026",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "Granite Basin Water District",
+  "project_name": "Customer Portal Redesign",
+  "agreement_date": "2026-01-21",
+  "start_date": "2026-01-26",
+  "end_date": "2026-09-14",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 87300000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 12450000,
+          "target_date": "2026-02-24"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 12450000,
+          "target_date": "2026-04-06"
+        },
+        {
+          "id": "M3",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 16650000,
+          "target_date": "2026-05-20"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 24950000,
+          "target_date": "2026-07-10"
+        },
+        {
+          "id": "M5",
+          "name": "Hypercare Complete",
+          "amount": 20800000,
+          "target_date": "2026-08-28"
+        }
+      ]
+    }
+  ],
+  "change_orders": []
+}

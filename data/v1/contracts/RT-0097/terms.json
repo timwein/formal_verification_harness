@@ -1,0 +1,31 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0097",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Platform Administration Services",
+  "agreement_date": "2026-04-21",
+  "start_date": "2026-06-01",
+  "end_date": "2027-08-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 2820000,
+      "included_hours_q": 480,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "none",
+      "expires_at_quarter_end": false
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 26500
+    }
+  ],
+  "change_orders": []
+}

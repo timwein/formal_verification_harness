@@ -1,0 +1,60 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0049",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2026-05-20",
+  "start_date": "2026-06-08",
+  "end_date": "2027-03-11",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 78000000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 16250000,
+          "target_date": "2026-07-31"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 9750000,
+          "target_date": "2026-08-28"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 9750000,
+          "target_date": "2026-10-19"
+        },
+        {
+          "id": "M4",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 13000000,
+          "target_date": "2026-12-08"
+        },
+        {
+          "id": "M5",
+          "name": "System Integration Testing Complete",
+          "amount": 9750000,
+          "target_date": "2027-01-08"
+        },
+        {
+          "id": "M6",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 19500000,
+          "target_date": "2027-02-25"
+        }
+      ]
+    }
+  ],
+  "change_orders": []
+}

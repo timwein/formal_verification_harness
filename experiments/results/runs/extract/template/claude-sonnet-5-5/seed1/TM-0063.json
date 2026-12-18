@@ -1,0 +1,54 @@
+{
+  "shape": "time_and_materials",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Integration Platform Build-out",
+  "agreement_date": "2026-06-12",
+  "start_date": "2026-07-06",
+  "end_date": "2027-02-26",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 29500
+        },
+        {
+          "role": "Engagement Manager",
+          "rate": 28000
+        },
+        {
+          "role": "Developer",
+          "rate": 20500
+        },
+        {
+          "role": "Consultant",
+          "rate": 15500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 12000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 83200000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2027-01-15",
+      "effective_date": "2027-01-16",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 22000
+        }
+      ]
+    }
+  ]
+}

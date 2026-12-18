@@ -1,0 +1,32 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0084",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Orchard Valley Health System",
+  "project_name": "Managed Analytics Support",
+  "agreement_date": "2026-03-03",
+  "start_date": "2026-04-01",
+  "end_date": "2026-09-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 920000,
+      "included_hours_q": 160,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 80
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 24500
+    }
+  ],
+  "change_orders": []
+}

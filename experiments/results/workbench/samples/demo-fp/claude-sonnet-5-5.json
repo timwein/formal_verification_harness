@@ -1,0 +1,73 @@
+{
+  "sample": "demo-fp",
+  "model": "claude-sonnet-5-5",
+  "text_sha256": "c13425135a716484eb7ea0d4aa63486a527e03d70e2b201b751cb12dc97a79c1",
+  "terms": {
+    "schema": "terms/1",
+    "shape": "fixed_price",
+    "currency": "USD",
+    "provider": "Northlake Consulting Group, LLC",
+    "client": "Harborview Regional Transit Authority",
+    "project_name": "Field Service Cloud Implementation",
+    "agreement_date": "2026-01-12",
+    "start_date": "2026-01-19",
+    "end_date": "2026-10-16",
+    "clauses": [
+      {
+        "type": "fixed_fee",
+        "total": 24000000
+      },
+      {
+        "type": "milestones",
+        "items": [
+          {
+            "id": "M1",
+            "name": "Discovery and Requirements Sign-off",
+            "amount": 5000000,
+            "target_date": "2026-03-13"
+          },
+          {
+            "id": "M2",
+            "name": "Solution Design Approval",
+            "amount": 6600000,
+            "target_date": "2026-05-15"
+          },
+          {
+            "id": "M3",
+            "name": "User Acceptance Testing Sign-off",
+            "amount": 4000000,
+            "target_date": "2026-07-17"
+          },
+          {
+            "id": "M4",
+            "name": "Production Go-Live",
+            "amount": 6000000,
+            "target_date": "2026-09-18"
+          }
+        ]
+      },
+      {
+        "type": "holdback",
+        "percent_bp": 1000,
+        "amount": 2400000
+      }
+    ],
+    "change_orders": []
+  },
+  "reading": {
+    "model": "claude-sonnet-5-5",
+    "model_served": "claude-sonnet-5-5",
+    "at": "2026-11-30T20:33:37",
+    "latency_s": 2.37,
+    "cost_usd": 0.009671,
+    "usage": {
+      "input_tokens": 528,
+      "output_tokens": 375,
+      "cache_creation_input_tokens": 1946,
+      "cache_read_input_tokens": 0
+    },
+    "stop_reason": "end_turn",
+    "system_sha256": "4cd101d4d7a4fc89dcbc195ebe183a5d913aed652af4a0969a8f91006d965dbe",
+    "text_sha256": "c13425135a716484eb7ea0d4aa63486a527e03d70e2b201b751cb12dc97a79c1"
+  }
+}

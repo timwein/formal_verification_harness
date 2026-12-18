@@ -1,0 +1,80 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-12-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2025-12-31",
+        "items": [
+          {
+            "id": "P-IT-0001",
+            "category": "Timecard",
+            "timecard": "TC-0001",
+            "work_from": "2025-12-29",
+            "work_to": "2025-12-31",
+            "hours_q": [
+              0,
+              32,
+              32,
+              0,
+              0,
+              0,
+              0
+            ],
+            "rate": 17000,
+            "amount": 272000
+          },
+          {
+            "id": "P-IT-0002",
+            "category": "Timecard",
+            "timecard": "TC-0002",
+            "work_from": "2025-12-29",
+            "work_to": "2025-12-31",
+            "hours_q": [
+              0,
+              32,
+              32,
+              0,
+              0,
+              0,
+              0
+            ],
+            "rate": 25000,
+            "amount": 400000
+          },
+          {
+            "id": "P-IT-0003",
+            "category": "Timecard",
+            "timecard": "TC-0003",
+            "work_from": "2025-12-29",
+            "work_to": "2025-12-31",
+            "hours_q": [
+              0,
+              24,
+              24,
+              0,
+              0,
+              0,
+              0
+            ],
+            "rate": 17000,
+            "amount": 204000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2025-12",
+        "amount": 876000,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-0001"
+        }
+      }
+    ]
+  }
+}

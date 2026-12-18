@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "certification-gate-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "ui"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "certification-gate-live",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "ui/serve.py",
+        "--port",
+        "8766"
+      ],
+      "port": 8766
+    }
+  ]
+}

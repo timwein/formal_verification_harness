@@ -1,0 +1,1595 @@
+{
+  "schema": "history/1",
+  "approvals": [],
+  "claims": [],
+  "determinations": [],
+  "assignments": [
+    {
+      "id": "A1",
+      "resource": "Leila Haddad",
+      "role": "Engagement Manager",
+      "start_date": "2026-04-03",
+      "end_date": "2026-08-31",
+      "weekday_hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A2",
+      "resource": "Bastien Leroux",
+      "role": "Project Coordinator",
+      "start_date": "2026-04-10",
+      "end_date": "2026-09-01",
+      "weekday_hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A3",
+      "resource": "Tomasz Brzezinski",
+      "role": "Solution Architect",
+      "start_date": "2026-04-10",
+      "end_date": "2026-09-15",
+      "weekday_hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A4",
+      "resource": "Priya Venkataraman",
+      "role": "QA Analyst",
+      "start_date": "2026-03-23",
+      "end_date": "2026-09-14",
+      "weekday_hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A5",
+      "resource": "Yuki Tanabe",
+      "role": "Consultant",
+      "start_date": "2026-09-09",
+      "end_date": "2026-09-17",
+      "weekday_hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "timecards": [
+    {
+      "id": "TC-0001",
+      "assignment": "A4",
+      "week_start": "2026-03-23",
+      "hours_q": [
+        32,
+        32,
+        32,
+        34,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0002",
+      "assignment": "A4",
+      "week_start": "2026-03-30",
+      "hours_q": [
+        30,
+        32,
+        36,
+        28,
+        40,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0003",
+      "assignment": "A1",
+      "week_start": "2026-04-06",
+      "hours_q": [
+        0,
+        32,
+        30,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0004",
+      "assignment": "A3",
+      "week_start": "2026-04-06",
+      "hours_q": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0005",
+      "assignment": "A4",
+      "week_start": "2026-04-06",
+      "hours_q": [
+        32,
+        0,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0006",
+      "assignment": "A1",
+      "week_start": "2026-04-13",
+      "hours_q": [
+        0,
+        36,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0007",
+      "assignment": "A2",
+      "week_start": "2026-04-13",
+      "hours_q": [
+        30,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0008",
+      "assignment": "A3",
+      "week_start": "2026-04-13",
+      "hours_q": [
+        32,
+        28,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0009",
+      "assignment": "A4",
+      "week_start": "2026-04-13",
+      "hours_q": [
+        32,
+        0,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0010",
+      "assignment": "A1",
+      "week_start": "2026-04-20",
+      "hours_q": [
+        0,
+        32,
+        32,
+        24,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0011",
+      "assignment": "A2",
+      "week_start": "2026-04-20",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0012",
+      "assignment": "A3",
+      "week_start": "2026-04-20",
+      "hours_q": [
+        32,
+        32,
+        32,
+        34,
+        40,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0013",
+      "assignment": "A4",
+      "week_start": "2026-04-20",
+      "hours_q": [
+        28,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0014",
+      "assignment": "A1",
+      "week_start": "2026-04-27",
+      "hours_q": [
+        0,
+        28,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0015",
+      "assignment": "A2",
+      "week_start": "2026-04-27",
+      "hours_q": [
+        36,
+        32,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0016",
+      "assignment": "A3",
+      "week_start": "2026-04-27",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0017",
+      "assignment": "A4",
+      "week_start": "2026-04-27",
+      "hours_q": [
+        32,
+        24,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0018",
+      "assignment": "A1",
+      "week_start": "2026-05-04",
+      "hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0019",
+      "assignment": "A2",
+      "week_start": "2026-05-04",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0020",
+      "assignment": "A3",
+      "week_start": "2026-05-04",
+      "hours_q": [
+        32,
+        24,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0021",
+      "assignment": "A4",
+      "week_start": "2026-05-04",
+      "hours_q": [
+        24,
+        32,
+        32,
+        40,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0022",
+      "assignment": "A1",
+      "week_start": "2026-05-11",
+      "hours_q": [
+        0,
+        28,
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Rejected",
+      "billable": true
+    },
+    {
+      "id": "TC-0023",
+      "assignment": "A2",
+      "week_start": "2026-05-11",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0024",
+      "assignment": "A3",
+      "week_start": "2026-05-11",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0025",
+      "assignment": "A4",
+      "week_start": "2026-05-11",
+      "hours_q": [
+        40,
+        32,
+        32,
+        32,
+        30,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": false
+    },
+    {
+      "id": "TC-0026",
+      "assignment": "A1",
+      "week_start": "2026-05-18",
+      "hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0027",
+      "assignment": "A2",
+      "week_start": "2026-05-18",
+      "hours_q": [
+        0,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0028",
+      "assignment": "A3",
+      "week_start": "2026-05-18",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0029",
+      "assignment": "A4",
+      "week_start": "2026-05-18",
+      "hours_q": [
+        32,
+        24,
+        40,
+        0,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0030",
+      "assignment": "A1",
+      "week_start": "2026-05-25",
+      "hours_q": [
+        0,
+        24,
+        24,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0031",
+      "assignment": "A2",
+      "week_start": "2026-05-25",
+      "hours_q": [
+        32,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0032",
+      "assignment": "A3",
+      "week_start": "2026-05-25",
+      "hours_q": [
+        32,
+        30,
+        24,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0033",
+      "assignment": "A4",
+      "week_start": "2026-05-25",
+      "hours_q": [
+        32,
+        30,
+        24,
+        34,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0034",
+      "assignment": "A1",
+      "week_start": "2026-06-01",
+      "hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0035",
+      "assignment": "A2",
+      "week_start": "2026-06-01",
+      "hours_q": [
+        32,
+        34,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0036",
+      "assignment": "A3",
+      "week_start": "2026-06-01",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0037",
+      "assignment": "A4",
+      "week_start": "2026-06-01",
+      "hours_q": [
+        34,
+        32,
+        40,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0038",
+      "assignment": "A1",
+      "week_start": "2026-06-08",
+      "hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0039",
+      "assignment": "A2",
+      "week_start": "2026-06-08",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0040",
+      "assignment": "A3",
+      "week_start": "2026-06-08",
+      "hours_q": [
+        28,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0041",
+      "assignment": "A4",
+      "week_start": "2026-06-08",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0042",
+      "assignment": "A1",
+      "week_start": "2026-06-15",
+      "hours_q": [
+        0,
+        40,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0043",
+      "assignment": "A2",
+      "week_start": "2026-06-15",
+      "hours_q": [
+        32,
+        28,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0044",
+      "assignment": "A3",
+      "week_start": "2026-06-15",
+      "hours_q": [
+        36,
+        32,
+        32,
+        24,
+        34,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0045",
+      "assignment": "A4",
+      "week_start": "2026-06-15",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        24,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0046",
+      "assignment": "A1",
+      "week_start": "2026-06-22",
+      "hours_q": [
+        0,
+        36,
+        36,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0047",
+      "assignment": "A2",
+      "week_start": "2026-06-22",
+      "hours_q": [
+        32,
+        36,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0048",
+      "assignment": "A3",
+      "week_start": "2026-06-22",
+      "hours_q": [
+        34,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0049",
+      "assignment": "A4",
+      "week_start": "2026-06-22",
+      "hours_q": [
+        32,
+        32,
+        32,
+        30,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0050",
+      "assignment": "A1",
+      "week_start": "2026-06-29",
+      "hours_q": [
+        0,
+        32,
+        32,
+        24,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0051",
+      "assignment": "A2",
+      "week_start": "2026-06-29",
+      "hours_q": [
+        32,
+        40,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0052",
+      "assignment": "A3",
+      "week_start": "2026-06-29",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0053",
+      "assignment": "A4",
+      "week_start": "2026-06-29",
+      "hours_q": [
+        32,
+        36,
+        32,
+        34,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0054",
+      "assignment": "A1",
+      "week_start": "2026-07-06",
+      "hours_q": [
+        0,
+        32,
+        32,
+        40,
+        0,
+        0,
+        0
+      ],
+      "status": "Submitted",
+      "billable": true
+    },
+    {
+      "id": "TC-0055",
+      "assignment": "A2",
+      "week_start": "2026-07-06",
+      "hours_q": [
+        32,
+        34,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0056",
+      "assignment": "A3",
+      "week_start": "2026-07-06",
+      "hours_q": [
+        32,
+        24,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0057",
+      "assignment": "A4",
+      "week_start": "2026-07-06",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Submitted",
+      "billable": true
+    },
+    {
+      "id": "TC-0058",
+      "assignment": "A1",
+      "week_start": "2026-07-13",
+      "hours_q": [
+        0,
+        24,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0059",
+      "assignment": "A2",
+      "week_start": "2026-07-13",
+      "hours_q": [
+        32,
+        36,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0060",
+      "assignment": "A3",
+      "week_start": "2026-07-13",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0061",
+      "assignment": "A4",
+      "week_start": "2026-07-13",
+      "hours_q": [
+        32,
+        34,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0062",
+      "assignment": "A1",
+      "week_start": "2026-07-20",
+      "hours_q": [
+        0,
+        32,
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0063",
+      "assignment": "A2",
+      "week_start": "2026-07-20",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0064",
+      "assignment": "A3",
+      "week_start": "2026-07-20",
+      "hours_q": [
+        32,
+        32,
+        34,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0065",
+      "assignment": "A4",
+      "week_start": "2026-07-20",
+      "hours_q": [
+        32,
+        32,
+        32,
+        40,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0066",
+      "assignment": "A1",
+      "week_start": "2026-07-27",
+      "hours_q": [
+        0,
+        32,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0067",
+      "assignment": "A2",
+      "week_start": "2026-07-27",
+      "hours_q": [
+        32,
+        32,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0068",
+      "assignment": "A3",
+      "week_start": "2026-07-27",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0069",
+      "assignment": "A4",
+      "week_start": "2026-07-27",
+      "hours_q": [
+        32,
+        32,
+        40,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Rejected",
+      "billable": true
+    },
+    {
+      "id": "TC-0070",
+      "assignment": "A1",
+      "week_start": "2026-08-03",
+      "hours_q": [
+        0,
+        32,
+        28,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0071",
+      "assignment": "A2",
+      "week_start": "2026-08-03",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0072",
+      "assignment": "A3",
+      "week_start": "2026-08-03",
+      "hours_q": [
+        32,
+        32,
+        40,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0073",
+      "assignment": "A4",
+      "week_start": "2026-08-03",
+      "hours_q": [
+        32,
+        32,
+        32,
+        24,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0074",
+      "assignment": "A1",
+      "week_start": "2026-08-10",
+      "hours_q": [
+        0,
+        28,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0075",
+      "assignment": "A2",
+      "week_start": "2026-08-10",
+      "hours_q": [
+        32,
+        32,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0076",
+      "assignment": "A3",
+      "week_start": "2026-08-10",
+      "hours_q": [
+        34,
+        28,
+        32,
+        32,
+        28,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0077",
+      "assignment": "A4",
+      "week_start": "2026-08-10",
+      "hours_q": [
+        0,
+        32,
+        32,
+        34,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0078",
+      "assignment": "A1",
+      "week_start": "2026-08-17",
+      "hours_q": [
+        0,
+        24,
+        32,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0079",
+      "assignment": "A2",
+      "week_start": "2026-08-17",
+      "hours_q": [
+        28,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0080",
+      "assignment": "A3",
+      "week_start": "2026-08-17",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": false
+    },
+    {
+      "id": "TC-0081",
+      "assignment": "A4",
+      "week_start": "2026-08-17",
+      "hours_q": [
+        32,
+        32,
+        32,
+        24,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0082",
+      "assignment": "A1",
+      "week_start": "2026-08-24",
+      "hours_q": [
+        0,
+        32,
+        32,
+        28,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": false
+    },
+    {
+      "id": "TC-0083",
+      "assignment": "A2",
+      "week_start": "2026-08-24",
+      "hours_q": [
+        32,
+        36,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0084",
+      "assignment": "A3",
+      "week_start": "2026-08-24",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0085",
+      "assignment": "A4",
+      "week_start": "2026-08-24",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        28,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0086",
+      "assignment": "A2",
+      "week_start": "2026-08-31",
+      "hours_q": [
+        32,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0087",
+      "assignment": "A3",
+      "week_start": "2026-08-31",
+      "hours_q": [
+        34,
+        32,
+        32,
+        32,
+        34,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0088",
+      "assignment": "A4",
+      "week_start": "2026-08-31",
+      "hours_q": [
+        32,
+        32,
+        32,
+        40,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0089",
+      "assignment": "A3",
+      "week_start": "2026-09-07",
+      "hours_q": [
+        28,
+        32,
+        24,
+        32,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0090",
+      "assignment": "A4",
+      "week_start": "2026-09-07",
+      "hours_q": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": false
+    },
+    {
+      "id": "TC-0091",
+      "assignment": "A5",
+      "week_start": "2026-09-07",
+      "hours_q": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0092",
+      "assignment": "A3",
+      "week_start": "2026-09-14",
+      "hours_q": [
+        32,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0093",
+      "assignment": "A4",
+      "week_start": "2026-09-14",
+      "hours_q": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    },
+    {
+      "id": "TC-0094",
+      "assignment": "A5",
+      "week_start": "2026-09-14",
+      "hours_q": [
+        32,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "Approved",
+      "billable": true
+    }
+  ],
+  "contract_id": "TM-0072"
+}

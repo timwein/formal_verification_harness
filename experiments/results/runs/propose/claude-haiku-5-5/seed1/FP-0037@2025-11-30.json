@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-11-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2025-11-30",
+        "items": [
+          {
+            "id": "P-BE-0001-1",
+            "category": "Milestone",
+            "milestone": "M1",
+            "amount": 23200000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2025-11",
+        "amount": 23200000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M1"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M2 (System Integration Testing Complete): treated as accepted only if Client determines substantial completion under judgment J1. No determination is recorded, so M2 is not billed or recognised this month. A person must decide J1 before M2 can be posted."
+  ]
+}

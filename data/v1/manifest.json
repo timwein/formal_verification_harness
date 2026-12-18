@@ -1,0 +1,2408 @@
+{
+  "schema": "manifest/1",
+  "config": {
+    "seed": 20261121,
+    "n_contracts": 120,
+    "shape_weights": {
+      "fixed_price": 0.3,
+      "time_and_materials": 0.3,
+      "retainer": 0.25,
+      "hybrid": 0.15
+    },
+    "held_out_variation_rate": 0.25,
+    "difficulty_weights": {
+      "simple": 0.4,
+      "amended": 0.35,
+      "multi_amendment": 0.25
+    },
+    "judgment_rate": 0.15,
+    "test_fraction": 0.3,
+    "agreement_window": [
+      "2025-07-01",
+      "2026-06-30"
+    ]
+  },
+  "generator_version": "1",
+  "python": "3.9.6",
+  "n_contracts": 120,
+  "dataset_sha256": "34dd5d9205b07ce1a983c2f3cb35a54f1f186f656472f2f8317228e9306c48c2",
+  "contracts": [
+    {
+      "contract_id": "TM-0001",
+      "shape": "time_and_materials",
+      "features": [
+        "volume_discount"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e24575cacaad550e17c3a39f0c4c35651deb9c4ae9f26c1443cba797dccce0a7"
+    },
+    {
+      "contract_id": "HY-0002",
+      "shape": "hybrid",
+      "features": [
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8767960084ab1768318591e8e879df31e23800724d8a8afc3fc029ccfaad88a4"
+    },
+    {
+      "contract_id": "TM-0003",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_rate_change",
+        "judgment_reasonable_overrun"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "351d608e7475a364491795d5ffa70aafb2cd66cde61a72c66b9d5b9bbfcb8152"
+    },
+    {
+      "contract_id": "FP-0004",
+      "shape": "fixed_price",
+      "features": [
+        "cost_timecards",
+        "holdback",
+        "late_delivery_credit"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "231b4c0e3e45ae73503b81b7e6823d0663dbe9df50a864c14299e4d98d896bcd"
+    },
+    {
+      "contract_id": "HY-0005",
+      "shape": "hybrid",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "hybrid"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ad544d10e608ba522b77ed480dea085f5499bd39832c082bf486055f0faf6ddf"
+    },
+    {
+      "contract_id": "HY-0006",
+      "shape": "hybrid",
+      "features": [
+        "co_cap_change",
+        "co_extend_term",
+        "hybrid",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "test",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5f739a67493dc7507a92c5f110b6a8b14cf4c905dca7f0bc1cc4650e65c47ca9"
+    },
+    {
+      "contract_id": "RT-0007",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "1700c7ffd670cc61679e914a3ff004d22393bfe9807f9d2b6811a92d48bef818"
+    },
+    {
+      "contract_id": "RT-0008",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "2b53b4be2203c699113909ddf87f5ad61759ee6b5370f1fbda9d8a53cd02a29f"
+    },
+    {
+      "contract_id": "RT-0009",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "judgment_discretionary_rollover",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "c8f6780722b319588328dd240dfe5ba9ce981629c8bd5eacc37837087e4517a9"
+    },
+    {
+      "contract_id": "TM-0010",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_locked_overridden",
+        "co_rate_change"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "92588ede2a294db8e7ea50dc32c1ef0d7bb54c66fdcd318a85e4cda6258199de"
+    },
+    {
+      "contract_id": "FP-0011",
+      "shape": "fixed_price",
+      "features": [
+        "upfront_deposit"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "0ee8a3996f91c1bd08f6f72860f1b6c4a128ead08e4dd8ee3fa671c582643d90"
+    },
+    {
+      "contract_id": "TM-0012",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "349c7927971dcb45188afbfe09c0db66bac6cbdc4d54ba9bbabc999bff1f7dc7"
+    },
+    {
+      "contract_id": "RT-0013",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_advance",
+        "co_retainer_change",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "43d183652f1342222bdd72016cdaf7fe05b8bd9bb7b49b6c953df78fd28ab970"
+    },
+    {
+      "contract_id": "TM-0014",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d58261d3396cd31939e074d5239c74f016533cbebe36404b246674231515c4a9"
+    },
+    {
+      "contract_id": "HY-0015",
+      "shape": "hybrid",
+      "features": [
+        "holdback",
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d417ed2e4540e262ce7d1180feaa410f68c032c2ca3872b9a0f9856f65b07b76"
+    },
+    {
+      "contract_id": "RT-0016",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_arrears",
+        "co_overage_rate",
+        "co_rollover_limit",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8eb2960f1ae6822785a263c4adf24b5719b9fe8b92e1067b3201d57759a0c996"
+    },
+    {
+      "contract_id": "HY-0017",
+      "shape": "hybrid",
+      "features": [
+        "co_locked",
+        "co_rate_change",
+        "hybrid"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "bfa034484f0e93b97d90d80b1d8f6361b568dd52b5841328707260516b9a5771"
+    },
+    {
+      "contract_id": "FP-0018",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8256d4e865697614c6a104d76f11eee3640d440ddd8e24c621ae10ddb7ba53cd"
+    },
+    {
+      "contract_id": "TM-0019",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_locked_overridden",
+        "co_rate_change"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "27faebea9cd748c96e9e42076beed209a0548852457e4fa1011ba01d78cb96a6"
+    },
+    {
+      "contract_id": "TM-0020",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "7a2d8de196056145feae71d8da09178abd61e299382bd9073063c5968594592e"
+    },
+    {
+      "contract_id": "FP-0021",
+      "shape": "fixed_price",
+      "features": [
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "38a2b647a5710abfb53fb84dfda484320fdc4574cf45c9290f116eb6266edfbd"
+    },
+    {
+      "contract_id": "TM-0022",
+      "shape": "time_and_materials",
+      "features": [
+        "volume_discount"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "cf89e1d0204494d67d973bce712fd8a25b4d5942437e57eeb1340705fd0e9864"
+    },
+    {
+      "contract_id": "FP-0023",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_amounts",
+        "holdback",
+        "judgment_substantial_completion",
+        "late_delivery_credit"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "bfefd694bb34f1c7cb0b422365b32e0fc935734f63a49e66239ba6e57f00044f"
+    },
+    {
+      "contract_id": "FP-0024",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_amounts",
+        "cost_timecards"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "6a59dd61d3fb1a81b67cfaac03d3beae3988aeafa9dd30ff67bd84a3a25e1216"
+    },
+    {
+      "contract_id": "TM-0025",
+      "shape": "time_and_materials",
+      "features": [
+        "judgment_reasonable_overrun"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5a9753af96cdca215bc1522b295ac94b79c94bbe53ff133ff0a8c55bfc0c3a18"
+    },
+    {
+      "contract_id": "FP-0026",
+      "shape": "fixed_price",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "3954d3978f4839df9e73ee53c1169fe842c1df232bd1f8febcd80480dee6852b"
+    },
+    {
+      "contract_id": "TM-0027",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e5154dd08c1270db9cc50db92cdfe9be33bccc42849541fa8bf64ba3eeac880f"
+    },
+    {
+      "contract_id": "FP-0028",
+      "shape": "fixed_price",
+      "features": [
+        "co_remove_milestone",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8b342fab3445e26db4818b1d71f79c5aaf72d6266a2bee0f4c7b85c4aa6d72cc"
+    },
+    {
+      "contract_id": "HY-0029",
+      "shape": "hybrid",
+      "features": [
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "931569b3d2941e80196da3773504fab1ce6ee8e7f75cda2ee33ec2b274483143"
+    },
+    {
+      "contract_id": "HY-0030",
+      "shape": "hybrid",
+      "features": [
+        "co_add_scope",
+        "co_new_role",
+        "co_rate_change",
+        "hybrid"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "075baa313c93169874693ad980a2935e03192f00ab615acf96ae6e3a62f462cb"
+    },
+    {
+      "contract_id": "RT-0031",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "co_overage_rate",
+        "co_retainer_change",
+        "co_rollover_limit",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "c7bc52e63a68ad450375c760cb6ec3d94c15c452980d2cc1845e7026e30d385d"
+    },
+    {
+      "contract_id": "FP-0032",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "co_rebaseline_amounts",
+        "co_rebaseline_dates"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "9a5b2fe6227d6327a68949e0c14096fceae53a0e3cd294a9e564bb9dca371473"
+    },
+    {
+      "contract_id": "RT-0033",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_locked",
+        "co_retainer_change",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "4c3fc07acc08111ded491a715e3b923832fd4e57723f827beb2b417f65b82e52"
+    },
+    {
+      "contract_id": "RT-0034",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_overage_rate",
+        "co_retainer_change",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "9f2f6871db3af0bdc9ffc5c7440483119fcc9f113b7ec6f77f86e1eaaed5367b"
+    },
+    {
+      "contract_id": "FP-0035",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "holdback",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "4948f5247a436b976567132ba29822683ba0354f7547cc52af5f7f7ddc9150db"
+    },
+    {
+      "contract_id": "TM-0036",
+      "shape": "time_and_materials",
+      "features": [
+        "judgment_reasonable_overrun"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "03d3fd8ac416960c7034331f76e85cabc46444c2a74fda9e33045b418ac453f2"
+    },
+    {
+      "contract_id": "FP-0037",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "holdback",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "99450002321bcc208e59dc9694124f1cc5d0e619b9c3cf7903406873e0a23bc1"
+    },
+    {
+      "contract_id": "FP-0038",
+      "shape": "fixed_price",
+      "features": [
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a4bbfb9367fbc2acdb887d33987da1ad94811ee6fb3fdbb40be4a98f34af6ab7"
+    },
+    {
+      "contract_id": "HY-0039",
+      "shape": "hybrid",
+      "features": [
+        "co_cap_change",
+        "co_rate_change",
+        "holdback",
+        "hybrid"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "1221c4f28aa50cc4c0a6ffa6d2c2ad1ebf45bc5d7b6abfc1ba2b2bd3b4f36107"
+    },
+    {
+      "contract_id": "RT-0040",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "co_overage_rate",
+        "co_retainer_change",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f2bd141021e95afc3b0ca9d252d18315c249e3d9b870f03d673da5be107c895d"
+    },
+    {
+      "contract_id": "TM-0041",
+      "shape": "time_and_materials",
+      "features": [
+        "co_new_role"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "713d554641210ed6c004aedce9a818f1c2b9b2359b91b48e6bdd81949281b379"
+    },
+    {
+      "contract_id": "RT-0042",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a9c4a189ca1e4dc9dd24983e81da80bfd52c15b652d50a2b182ac76b3cf9b0e1"
+    },
+    {
+      "contract_id": "FP-0043",
+      "shape": "fixed_price",
+      "features": [
+        "co_rebaseline_amounts"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f3ba7c69da4de6106de254e48b5e76cbbae7e660bf7249f36743cb39d53b7935"
+    },
+    {
+      "contract_id": "TM-0044",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "04d8f81339602180e8c1e2640f11c8063f987d902b1f6f9a54a1102ffe03b9a2"
+    },
+    {
+      "contract_id": "RT-0045",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_locked",
+        "co_retainer_change",
+        "partial_final_quarter",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d9459ea0a1bf461c3a7ceac095a0690cc3550789b59147a53efac87fcaf0b542"
+    },
+    {
+      "contract_id": "RT-0046",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_arrears",
+        "co_retainer_change",
+        "co_rollover_limit",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "32ef8d44dbd020a3b1d1ae8374900c89a4fdeff283a6c7be6673f628518647dd"
+    },
+    {
+      "contract_id": "TM-0047",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change",
+        "co_extend_term",
+        "co_new_role",
+        "co_rate_change"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "9637b8397f04deb9381f6dbf918b5888a0ed0405cd023964e4a2772fe0bce2f2"
+    },
+    {
+      "contract_id": "RT-0048",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_arrears",
+        "co_overage_rate",
+        "co_rollover_limit",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ec9df65f1a69c8cf1a5fcbfa33ece940cde8f528da5be80a3ac71a3ee574aa29"
+    },
+    {
+      "contract_id": "FP-0049",
+      "shape": "fixed_price",
+      "features": [
+        "cost_timecards"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "4d7f1e71850320a210152f622af3c1de7e0210cd18a8e89503c43b2e1ad860d9"
+    },
+    {
+      "contract_id": "FP-0050",
+      "shape": "fixed_price",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e2f39c710359e6adcb6ec5033cd3614a258f2e43e381da6d3a4a9a1557df4fd2"
+    },
+    {
+      "contract_id": "FP-0051",
+      "shape": "fixed_price",
+      "features": [
+        "holdback"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "09262c15dbcd75d88c376dafecab51778532ec3711635571153fd76d5a04ccad"
+    },
+    {
+      "contract_id": "HY-0052",
+      "shape": "hybrid",
+      "features": [
+        "holdback",
+        "hybrid",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "22a10e8891ea222e9be8e4dbcbc2354c397324ecd60e9427599c16b6b9c9c294"
+    },
+    {
+      "contract_id": "FP-0053",
+      "shape": "fixed_price",
+      "features": [
+        "upfront_deposit"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8009b5a090836041a1abf8e1998b4b31d7f99622411ce4da63445de3eef4cdde"
+    },
+    {
+      "contract_id": "HY-0054",
+      "shape": "hybrid",
+      "features": [
+        "co_cap_change",
+        "co_rate_change",
+        "hybrid"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e201ab0cbfe40e568c0b5208f479f018979fb1ca3af10f6a3c7fcdddff3204bf"
+    },
+    {
+      "contract_id": "RT-0055",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "co_extend_term",
+        "partial_final_quarter",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "2be08c3cd3f79c1da48b0b6c2362e474abba36d48ebf4dc3b1262704619cc910"
+    },
+    {
+      "contract_id": "HY-0056",
+      "shape": "hybrid",
+      "features": [
+        "holdback",
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "377d7ce9e50ebb2e7e1891ad57d44bf0d7b01a8e1055f90a1fb9bae9a2519b30"
+    },
+    {
+      "contract_id": "TM-0057",
+      "shape": "time_and_materials",
+      "features": [
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5ea2579890640c58abb4b90517d8dfcd32f4809243df75adba1434bb76934db5"
+    },
+    {
+      "contract_id": "TM-0058",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a3c5bc5bc1e263d1d0c2f5348bfa74a54eecde212167bc3cf065e50d1ed66fa7"
+    },
+    {
+      "contract_id": "FP-0059",
+      "shape": "fixed_price",
+      "features": [
+        "co_remove_milestone",
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "9e30b8cdf1bccca8315806d3cc97534bf60359033b04a9af121b5125459ad7be"
+    },
+    {
+      "contract_id": "TM-0060",
+      "shape": "time_and_materials",
+      "features": [
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f2019477e9f24718c310469c0be481764e38b1dcc859ef94ffa3c2d8c743751b"
+    },
+    {
+      "contract_id": "RT-0061",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "co_retainer_change",
+        "judgment_discretionary_rollover",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d0ed96d227e0cafff141830527c4a5cd1742851a106950f56ef06274efbc6674"
+    },
+    {
+      "contract_id": "TM-0062",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e3d3b100af5629644d291983c1048e5f5b8587a229c2d4c6e96a0e7a1648bbc6"
+    },
+    {
+      "contract_id": "TM-0063",
+      "shape": "time_and_materials",
+      "features": [
+        "co_new_role"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "60878d5d5896aef177a65d0795dd97ee2d1525db40a75b4dbc985e7fa7c5a3b6"
+    },
+    {
+      "contract_id": "HY-0064",
+      "shape": "hybrid",
+      "features": [
+        "holdback",
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5e7067214964716cf47c23c5229698ac4ab2a26d4e6cd8b8c76323b1600b6a47"
+    },
+    {
+      "contract_id": "RT-0065",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_overage_rate",
+        "rollover_none",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "adedb68ccd660c5b25e1865708aa27f90bac324973ab1a4397accca4c8ee3d5f"
+    },
+    {
+      "contract_id": "TM-0066",
+      "shape": "time_and_materials",
+      "features": [
+        "co_rate_change"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "9df4ea52389466849b0052f2d7c027cf1342d52af2b974923c9a2f48d051c43f"
+    },
+    {
+      "contract_id": "RT-0067",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_advance",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "2bd3742c6149694158bced1aa4e8a37e088ecc211b1f62e5e9ad38d3b800aa34"
+    },
+    {
+      "contract_id": "FP-0068",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_rebaseline_dates",
+        "cost_timecards"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "0159b0e2ef245080f86d5bc7fb566d620b7503c72f9081388cc59a27a7081980"
+    },
+    {
+      "contract_id": "TM-0069",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5c5ee5bf0f74fc10e7e0695314cdc561c689cce3f6d4ea83f404eae2e4083f35"
+    },
+    {
+      "contract_id": "HY-0070",
+      "shape": "hybrid",
+      "features": [
+        "co_add_scope",
+        "co_cap_change",
+        "co_extend_term",
+        "hybrid"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_shape",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a1b296112436c54cd6e01a12014d325a03b790270ab9311024933c63ab8a5920"
+    },
+    {
+      "contract_id": "RT-0071",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_extend_term",
+        "co_overage_rate",
+        "rollover_none",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a4182dc84244cc48c773af599bdddcc4e2d3c65c1ea1e5b846eb308cecbf5ef6"
+    },
+    {
+      "contract_id": "TM-0072",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change",
+        "co_new_role",
+        "co_rate_change",
+        "monthly_minimum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "5e06e670f4d5ddb94a9d50410ae1b0296d7c0c2287f25e217bb0755b2f4dbc36"
+    },
+    {
+      "contract_id": "TM-0073",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change",
+        "monthly_minimum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "934bedbae1853783d53ebeb95452b5fd4328b7c2aea449e0631f994c21c40325"
+    },
+    {
+      "contract_id": "RT-0074",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "partial_final_quarter",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "7dc2a56d0c3af5438bcfe6dba8f4b4b17b00d59b1a5b36f3966c70390cc9c252"
+    },
+    {
+      "contract_id": "FP-0075",
+      "shape": "fixed_price",
+      "features": [
+        "holdback"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f8b1079f238ade7e3e1b94f5e7fd1a43a2aa21835ffc641ed2d3839d4800093d"
+    },
+    {
+      "contract_id": "FP-0076",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "acbef3d8e7862e5523a929e6b355c69ba643bd2ecb45bba189df906ef696324a"
+    },
+    {
+      "contract_id": "FP-0077",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "cost_timecards"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "463f835d059f80fc9c4855a9f12c7dd9210cf6e434100552ec983e71e3e33a14"
+    },
+    {
+      "contract_id": "RT-0078",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_retainer_change",
+        "co_rollover_limit",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "84ead037ce1c645941e7539f27c2f7022f99c0341e46ac2f09e569c17f51a976"
+    },
+    {
+      "contract_id": "RT-0079",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "judgment_discretionary_rollover",
+        "rollover_expiry",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "1c03b1bebd87615ca84b7a3842ac7a814268a237316c18742d2de9345964461d"
+    },
+    {
+      "contract_id": "FP-0080",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_amounts",
+        "co_rebaseline_dates"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "325af82fb9c6575877a8010170bedd589c81f674cfdc2532cfbd408ff790fc22"
+    },
+    {
+      "contract_id": "HY-0081",
+      "shape": "hybrid",
+      "features": [
+        "co_cap_change",
+        "holdback",
+        "hybrid"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "870b426f33e1636c1193bf61d61c84449a998e9f0a135351dcda58a3f4505bb8"
+    },
+    {
+      "contract_id": "RT-0082",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_advance",
+        "co_retainer_change",
+        "rollover_none",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "7075f2f90bbe91ee4b8f9cc22b9e6bc2331da9661c0619988dcf798cc3018aab"
+    },
+    {
+      "contract_id": "RT-0083",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f0e193f63a7046382db66fd2b1f0813df05b62e96e3779fd2ecde0b95f6464de"
+    },
+    {
+      "contract_id": "RT-0084",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "29616475a24da8e148755c906e0372ee7b977f7048e0beb221270d7778a77846"
+    },
+    {
+      "contract_id": "TM-0085",
+      "shape": "time_and_materials",
+      "features": [
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "dc33e0d618ba9fbf06fc9dd36a2f99a0131e981060f9d0f65f403155be38876f"
+    },
+    {
+      "contract_id": "FP-0086",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_rebaseline_dates"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "68bebd8d45775bbc544c6b7323d7be1c60aaeec95960aa7585dab7c0d3d97909"
+    },
+    {
+      "contract_id": "TM-0087",
+      "shape": "time_and_materials",
+      "features": [
+        "volume_discount"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "e2cf865a70a23a4fbeeaa3c66ae86b3a746249c60d36816f3569b0ec658042e2"
+    },
+    {
+      "contract_id": "RT-0088",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_arrears",
+        "rollover_limited",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "db6b2c15fc7d6325236e6953194bed6e0457660ee88aac3bd5b6c64dc2c0ef7f"
+    },
+    {
+      "contract_id": "RT-0089",
+      "shape": "retainer",
+      "features": [
+        "annual_escalator",
+        "billing_advance",
+        "co_retainer_change",
+        "rollover_none",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "1bb9fd7857d2adcadbc649b639efa2e21bd36894e0dd79814e10ac0fa490bd38"
+    },
+    {
+      "contract_id": "TM-0090",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change",
+        "co_new_role",
+        "co_rate_change"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "50d85adfaa5803fe96c2263de934fe375c7437a8309f6bd7a97ba42ca0bc4227"
+    },
+    {
+      "contract_id": "RT-0091",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_extend_term",
+        "co_overage_rate",
+        "co_retainer_change",
+        "rollover_none",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "55412ca873845d24a8e60d30104459a0b6ed59849f3d06147d1f992216fdc330"
+    },
+    {
+      "contract_id": "FP-0092",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_rebaseline_dates",
+        "cost_timecards",
+        "upfront_deposit"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "87d39fa4f9caa622c58271b5e3c09c75abaf504ab8e0283a3a88fba1a09bfb75"
+    },
+    {
+      "contract_id": "HY-0093",
+      "shape": "hybrid",
+      "features": [
+        "co_locked",
+        "co_rate_change",
+        "hybrid"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "8d2ef04067aaef97d1bb3b04f756c799ccc5dd94706d64a18cbd344b837b80d4"
+    },
+    {
+      "contract_id": "FP-0094",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "cost_timecards"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "4a0cefe916e463aca06fb808b517338a4baf464a4ee5473b3988c397e085c0a0"
+    },
+    {
+      "contract_id": "FP-0095",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "holdback",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "50fb724d5fbb59e013048bb5da38dc2629adf3edc9a1b05146aad4938929fa52"
+    },
+    {
+      "contract_id": "TM-0096",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change",
+        "co_new_role"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d0561cfd091e8f4322cf5d766f052adcd2c0d7d8b7609280f8599e91de388630"
+    },
+    {
+      "contract_id": "RT-0097",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "rollover_none",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "80138ab54862249911e6f38c4d71f9b17040eda36be11e95c61c650fd4473c4e"
+    },
+    {
+      "contract_id": "RT-0098",
+      "shape": "retainer",
+      "features": [
+        "billing_arrears",
+        "rollover_none",
+        "true_up_monthly_sum"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "538683dad5d12ea99082b4b9f506068afc73ee61465b510645d9fc36623e9a9e"
+    },
+    {
+      "contract_id": "TM-0099",
+      "shape": "time_and_materials",
+      "features": [
+        "co_cap_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "2be0be7ec185e5d485035b40a127584681ff19187692068b76c494726eb1bb0b"
+    },
+    {
+      "contract_id": "FP-0100",
+      "shape": "fixed_price",
+      "features": [
+        "co_rebaseline_amounts",
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f0a5f1c72d15e480ea115b5882636589308afd5a8d0787d5667095277bee4f8c"
+    },
+    {
+      "contract_id": "TM-0101",
+      "shape": "time_and_materials",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "3e4611e71df0bc0f949694aef4732f6e109d14f50f94c16dae3492c05a194234"
+    },
+    {
+      "contract_id": "HY-0102",
+      "shape": "hybrid",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "hybrid"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "cc99f91b74eaa75c2e2d80da1cc949f4b385846015d1285ab1f4828e620f215b"
+    },
+    {
+      "contract_id": "FP-0103",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_rebaseline_amounts",
+        "co_rebaseline_dates",
+        "holdback"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "fc01b85f88c6f7f7e3e6845a15b9396b6a39b51cb1e7d34fca747d60a90587a3"
+    },
+    {
+      "contract_id": "HY-0104",
+      "shape": "hybrid",
+      "features": [
+        "hybrid"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "28d5f41f1249af82f3d1e16d316f4676e9b978878483cb2b6f22395c528afb91"
+    },
+    {
+      "contract_id": "FP-0105",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_rebaseline_dates"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ad30c2dc3e4bdb825f1b78b737e2d72f044e2a6004a4b47b7c38f9e8a4758a09"
+    },
+    {
+      "contract_id": "FP-0106",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_dates"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "88f56bef691385de9d0753570ae592b546a28075f24b5e936b976a92e9e21625"
+    },
+    {
+      "contract_id": "FP-0107",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "holdback"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "4484ab53f29302acb2e336b52fe618d3dfaa4fc43d685ccb7f1d312e4ceceeaf"
+    },
+    {
+      "contract_id": "TM-0108",
+      "shape": "time_and_materials",
+      "features": [
+        "co_new_role"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "70a7e696d7bb569ab1e8f297bbbead99a7744eec88095fcc25de152cb3c4d5f1"
+    },
+    {
+      "contract_id": "TM-0109",
+      "shape": "time_and_materials",
+      "features": [
+        "judgment_reasonable_overrun"
+      ],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "f043d52a5a04f9398a4d70dcbd2e7f62b1fc9949bc578b69e888e068a7109e6f"
+    },
+    {
+      "contract_id": "RT-0110",
+      "shape": "retainer",
+      "features": [
+        "billing_advance",
+        "co_retainer_change",
+        "co_rollover_limit",
+        "judgment_discretionary_rollover",
+        "rollover_limited",
+        "true_up_quarter_net"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "fd5a6e67c927078c2a9fb5815befbdfb39273fae93142be248dd4100511a3a14"
+    },
+    {
+      "contract_id": "FP-0111",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "co_rebaseline_amounts",
+        "co_rebaseline_dates",
+        "cost_timecards",
+        "holdback",
+        "judgment_substantial_completion",
+        "late_delivery_credit"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "1e25fa90ea20d0989d83bb2b0385f4e63983a964e06ad62368eae603f36cfae0"
+    },
+    {
+      "contract_id": "TM-0112",
+      "shape": "time_and_materials",
+      "features": [
+        "judgment_reasonable_overrun",
+        "monthly_minimum"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "a891ae521651a5f9a74c3a1b099d9108db048e5d11fd647c3fd7bf7866937261"
+    },
+    {
+      "contract_id": "TM-0113",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_locked_prevails",
+        "co_rate_change",
+        "volume_discount"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ea4cd0dd70f6ae37195d05650770980a2da315fce83c09690819cf20dc847a92"
+    },
+    {
+      "contract_id": "FP-0114",
+      "shape": "fixed_price",
+      "features": [],
+      "difficulty": "simple",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ee88d35a0fbdd347f65e9a8807c6ff3f07eed0ac6cfa652c9e2e400dd432f532"
+    },
+    {
+      "contract_id": "HY-0115",
+      "shape": "hybrid",
+      "features": [
+        "co_cap_change",
+        "co_rate_change",
+        "hybrid",
+        "judgment_substantial_completion"
+      ],
+      "difficulty": "amended",
+      "library_status": "held_out_shape",
+      "partition": "dev",
+      "has_judgment_clause": true,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "167023e2aeebbb2f87b2414eb49d90ec13a6c6c75db4ac4e7159303a10614dfc"
+    },
+    {
+      "contract_id": "FP-0116",
+      "shape": "fixed_price",
+      "features": [
+        "co_add_scope",
+        "co_extend_term",
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "307f30ea460b76c3863017b380639a91ff051b6231881b83983e4b4abf5cca52"
+    },
+    {
+      "contract_id": "TM-0117",
+      "shape": "time_and_materials",
+      "features": [
+        "monthly_minimum"
+      ],
+      "difficulty": "simple",
+      "library_status": "held_out_variation",
+      "partition": "test",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "d56f0c31ca36a15d5bfa059806edd52c7acb4449d91870b35aad5b03ec920a11"
+    },
+    {
+      "contract_id": "FP-0118",
+      "shape": "fixed_price",
+      "features": [
+        "co_extend_term",
+        "co_rebaseline_dates",
+        "cost_timecards",
+        "holdback"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "906ebc88fb4a9eb3548bcdccf0a008627e06045f107553493063c579282ad7ca"
+    },
+    {
+      "contract_id": "TM-0119",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_rate_change"
+      ],
+      "difficulty": "amended",
+      "library_status": "in_library",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "bc5b8726f1d0247e51dcf8d2c245ff5d7e96a8302270462c9b88a532587c656d"
+    },
+    {
+      "contract_id": "TM-0120",
+      "shape": "time_and_materials",
+      "features": [
+        "co_locked",
+        "co_locked_overridden",
+        "co_rate_change",
+        "monthly_minimum"
+      ],
+      "difficulty": "multi_amendment",
+      "library_status": "held_out_variation",
+      "partition": "dev",
+      "has_judgment_clause": false,
+      "texts": [
+        {
+          "author": "template",
+          "path": "text/template.md"
+        }
+      ],
+      "sha256": "ab9ce61d39d6f4410cfbfc2335c14ad0882efff9dd8790d42e9c71c435490cdf"
+    }
+  ]
+}

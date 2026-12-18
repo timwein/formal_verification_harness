@@ -1,0 +1,153 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-05-11",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 2300000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-06-12",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 6900000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-07-23",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 4600000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-09-07",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 2300000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-11-05",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Milestone",
+          "milestone": "M5",
+          "amount": 6850000
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "id": "BEI-0006",
+          "category": "Milestone",
+          "milestone": "M6",
+          "amount": 5015000
+        }
+      ]
+    },
+    {
+      "id": "BE-0007",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "id": "BEI-0007",
+          "category": "Miscellaneous Adjustment",
+          "component": "holdback_release",
+          "amount": 4935000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-05",
+      "amount": 2300000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-06",
+      "amount": 6900000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-07",
+      "amount": 4600000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-09",
+      "amount": 2300000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-11",
+      "amount": 6850000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M5"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-12",
+      "amount": 5015000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M6"
+      }
+    },
+    {
+      "id": "RT-0007",
+      "period": "2026-12",
+      "amount": 4935000,
+      "source": {
+        "type": "holdback"
+      }
+    }
+  ]
+}

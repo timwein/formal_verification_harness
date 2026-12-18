@@ -1,0 +1,36 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-0001",
+        "date": "2026-07-21",
+        "items": [
+          {
+            "id": "P-0002",
+            "category": "Milestone",
+            "milestone": "M7",
+            "amount": 6205000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-0003",
+        "period": "2026-07",
+        "amount": 6205000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M7"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M6 (Production Go-Live, $6,510,000) is not accepted and no substantial-completion determination under judgment J1 is recorded. Client must decide reasonably whether M6 is substantially complete; a provider statement is not acceptance. Not posted.",
+    "Holdback (4,740,000 + 1,095,000 = 5,835,000) is not due: Final Acceptance requires every milestone to be accepted, including M6. Not posted."
+  ]
+}

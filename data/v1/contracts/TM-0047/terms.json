@@ -1,0 +1,80 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0047",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Service Desk Platform Migration",
+  "agreement_date": "2026-01-05",
+  "start_date": "2026-01-12",
+  "end_date": "2026-10-15",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 28000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 13000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 12000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 61200000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-03-16",
+      "effective_date": "2026-03-16",
+      "ops": [
+        {
+          "op": "set_cap",
+          "amount": 86000000
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-05-05",
+      "effective_date": "2026-05-14",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Consultant",
+          "rate": 15000
+        },
+        {
+          "op": "set_rate",
+          "role": "Business Analyst",
+          "rate": 13500
+        }
+      ]
+    },
+    {
+      "id": "CO-3",
+      "signed_date": "2026-06-25",
+      "effective_date": "2026-06-26",
+      "ops": [
+        {
+          "op": "extend_term",
+          "end_date": "2027-03-11"
+        }
+      ]
+    }
+  ]
+}

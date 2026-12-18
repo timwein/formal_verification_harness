@@ -1,0 +1,47 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0075",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "Field Service Cloud Implementation",
+  "agreement_date": "2025-12-09",
+  "start_date": "2025-12-22",
+  "end_date": "2026-03-30",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 11200000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 3800000,
+          "target_date": "2026-01-16"
+        },
+        {
+          "id": "M2",
+          "name": "Configuration Complete",
+          "amount": 1900000,
+          "target_date": "2026-02-10"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 3820000,
+          "target_date": "2026-03-03"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 1680000
+    }
+  ],
+  "change_orders": []
+}

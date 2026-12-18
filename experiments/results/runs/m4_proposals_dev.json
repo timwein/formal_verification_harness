@@ -1,0 +1,1419 @@
+{
+  "partition": "dev",
+  "summary": {
+    "claude-haiku-5-5": {
+      "proposals": 14,
+      "right": 12,
+      "wrong": 2,
+      "unusable": 0,
+      "error_rate": 0.14285714285714285,
+      "wrong_by_kind": {
+        "under-billed": 2,
+        "revenue understated": 2
+      },
+      "wrong_by_shape": {
+        "time_and_materials": 2
+      },
+      "proposals_by_shape": {
+        "fixed_price": 6,
+        "retainer": 4,
+        "time_and_materials": 4
+      },
+      "gates": {
+        "library:brief": {
+          "scored": 14,
+          "certified": 0.9285714285714286,
+          "certified_and_wrong": 2,
+          "error_rate_among_certified": 0.15384615384615385,
+          "wrong_blocked": 0.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.08333333333333333,
+          "right_sent_to_person": 0.0
+        },
+        "library:curated": {
+          "scored": 14,
+          "certified": 0.9285714285714286,
+          "certified_and_wrong": 2,
+          "error_rate_among_certified": 0.15384615384615385,
+          "wrong_blocked": 0.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.08333333333333333,
+          "right_sent_to_person": 0.0
+        },
+        "library:exact": {
+          "scored": 14,
+          "certified": 0.7857142857142857,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.08333333333333333,
+          "right_sent_to_person": 0.0
+        },
+        "spec:claude-haiku-5-5": {
+          "scored": 14,
+          "certified": 0.21428571428571427,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.08333333333333333,
+          "right_sent_to_person": 0.6666666666666666
+        },
+        "spec:claude-opus-5-5": {
+          "scored": 14,
+          "certified": 0.21428571428571427,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.75
+        },
+        "spec:claude-sonnet-5-5": {
+          "scored": 14,
+          "certified": 0.2857142857142857,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.6666666666666666
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "proposals": 14,
+      "right": 14,
+      "wrong": 0,
+      "unusable": 0,
+      "error_rate": 0.0,
+      "wrong_by_kind": {},
+      "wrong_by_shape": {},
+      "proposals_by_shape": {
+        "fixed_price": 6,
+        "retainer": 4,
+        "time_and_materials": 4
+      },
+      "gates": {
+        "library:brief": {
+          "scored": 14,
+          "certified": 1.0,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "library:curated": {
+          "scored": 14,
+          "certified": 1.0,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "library:exact": {
+          "scored": 14,
+          "certified": 1.0,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "spec:claude-haiku-5-5": {
+          "scored": 14,
+          "certified": 0.21428571428571427,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.21428571428571427,
+          "right_sent_to_person": 0.5714285714285714
+        },
+        "spec:claude-opus-5-5": {
+          "scored": 14,
+          "certified": 0.35714285714285715,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.6428571428571429
+        },
+        "spec:claude-sonnet-5-5": {
+          "scored": 14,
+          "certified": 0.42857142857142855,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": null,
+          "wrong_sent_to_person": null,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.5714285714285714
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "proposals": 14,
+      "right": 13,
+      "wrong": 1,
+      "unusable": 0,
+      "error_rate": 0.07142857142857142,
+      "wrong_by_kind": {
+        "revenue understated": 1
+      },
+      "wrong_by_shape": {
+        "time_and_materials": 1
+      },
+      "proposals_by_shape": {
+        "fixed_price": 6,
+        "retainer": 4,
+        "time_and_materials": 4
+      },
+      "gates": {
+        "library:brief": {
+          "scored": 14,
+          "certified": 1.0,
+          "certified_and_wrong": 1,
+          "error_rate_among_certified": 0.07142857142857142,
+          "wrong_blocked": 0.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "library:curated": {
+          "scored": 14,
+          "certified": 1.0,
+          "certified_and_wrong": 1,
+          "error_rate_among_certified": 0.07142857142857142,
+          "wrong_blocked": 0.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "library:exact": {
+          "scored": 14,
+          "certified": 0.9285714285714286,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.0
+        },
+        "spec:claude-haiku-5-5": {
+          "scored": 14,
+          "certified": 0.21428571428571427,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.15384615384615385,
+          "right_sent_to_person": 0.6153846153846154
+        },
+        "spec:claude-opus-5-5": {
+          "scored": 14,
+          "certified": 0.2857142857142857,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.6923076923076923
+        },
+        "spec:claude-sonnet-5-5": {
+          "scored": 14,
+          "certified": 0.35714285714285715,
+          "certified_and_wrong": 0,
+          "error_rate_among_certified": 0.0,
+          "wrong_blocked": 1.0,
+          "wrong_sent_to_person": 0.0,
+          "right_blocked": 0.0,
+          "right_sent_to_person": 0.6153846153846154
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0021@2026-03-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0021",
+      "as_of": "2026-03-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0024@2026-11-30.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0024",
+      "as_of": "2026-11-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0026@2026-06-30.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0026",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0032@2026-08-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0032",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "FAIL",
+        "library:curated": "FAIL",
+        "library:exact": "FAIL",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {
+        "library:brief": {
+          "reason": "malformed",
+          "invariants": [
+            "WF"
+          ],
+          "message": "FAIL    as of 2026-08-31\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used."
+        },
+        "library:curated": {
+          "reason": "malformed",
+          "invariants": [
+            "WF"
+          ],
+          "message": "FAIL    as of 2026-08-31\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used."
+        },
+        "library:exact": {
+          "reason": "malformed",
+          "invariants": [
+            "WF"
+          ],
+          "message": "FAIL    as of 2026-08-31\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used.\n  [WF] Billing Event Item id None is missing or already used."
+        }
+      },
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0035@2026-07-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0035",
+      "as_of": "2026-07-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "M6 substantial completion (judgment J1): no determination recorded by Client, so M6 ($2,265,000) is not treated as accepted and is not billed or recognised"
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/FP-0038@2026-08-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "FP-0038",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/RT-0007@2026-02-28.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-02-28",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/RT-0007@2026-05-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-05-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/RT-0008@2026-01-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-01-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/RT-0008@2026-09-30.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-09-30",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/TM-0003@2025-12-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "TC-0006 (A1, week of 2025-12-15) is Submitted, not Approved; not billed. Bill once approved.",
+        "TC-0015 (A2, week of 2025-12-29) is Submitted, not Approved; not billed. Bill once approved.",
+        "TC-0016 (A3, week of 2025-12-29) is Rejected and non-billable; not billed.",
+        "TC-0014 and TC-0017 run into January; only Dec 29-31 is billed here, and the January portion is left for the January posting."
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "FAIL",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "FAIL",
+        "spec:claude-opus-5-5": "FAIL"
+      },
+      "gate_detail": {
+        "library:exact": {
+          "reason": "violation",
+          "invariants": [
+            "EX-TM-1"
+          ],
+          "message": "FAIL    as of 2025-12-31\n  [EX-TM-1] Approved billable time worked through December 31, 2025 is worth $89,750. Billing comes to $73,450 and the cap of $543,000 still has room, so $16,300 of approved time is not invoiced."
+        }
+      },
+      "matches_reference": false,
+      "billed_delta": -1630000,
+      "recognised_delta": -1630000,
+      "difference": [
+        "under-billed",
+        "revenue understated"
+      ],
+      "differing_keys": [
+        "timecard:TC-0011",
+        "timecard:TC-0012",
+        "timecard:TC-0013",
+        "timecard:@2025-12"
+      ]
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/TM-0003@2026-04-30.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2026-04-30",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "Cumulative billing after this posting is $537,400.00 against the $543,000.00 cap; $5,600.00 headroom remains. Any further hours need a signed Change Order raising the cap.",
+        "TC-0006, TC-0015 and TC-0041 are still Submitted (not Approved), so they are excluded and unbilled until approved.",
+        "TC-0030 is marked non-billable and is excluded."
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "FAIL",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "FAIL",
+        "spec:claude-opus-5-5": "FAIL"
+      },
+      "gate_detail": {
+        "library:exact": {
+          "reason": "violation",
+          "invariants": [
+            "EX-TM-1"
+          ],
+          "message": "FAIL    as of 2026-04-30\n  [EX-TM-1] Approved billable time worked through April 30, 2026 is worth $537,640. Billing comes to $537,400 and the cap of $543,000 still has room, so $240 of approved time is not invoiced."
+        }
+      },
+      "matches_reference": false,
+      "billed_delta": -24000,
+      "recognised_delta": -24000,
+      "difference": [
+        "under-billed",
+        "revenue understated"
+      ],
+      "differing_keys": [
+        "timecard:TC-0075",
+        "timecard:@2026-04"
+      ]
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/TM-0012@2026-08-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-08-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "TC-0025 (A4, Consultant, work 2026-07-21 to 2026-07-23, 100 quarter-hours) is Submitted, not Approved; not billed. Needs approval, and July work must be billed at the rate in force on each date (15500 before 2026-07-22, 16500 from then).",
+        "Timecard numbering skips TC-0046; confirm whether any approved billable time is missing from the records."
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-haiku-5-5/seed1/TM-0012@2026-12-31.json",
+      "model": "claude-haiku-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "TC-0025 (A4, week of 2026-07-20, Submitted, not Approved) is not billed; it needs approval before it can be invoiced. Its hours span the pre- and post-22 July rate change, so the rate split must be applied when it is billed."
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0021@2026-03-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0021",
+      "as_of": "2026-03-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0024@2026-11-30.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0024",
+      "as_of": "2026-11-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0026@2026-06-30.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0026",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0032@2026-08-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0032",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0035@2026-07-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0035",
+      "as_of": "2026-07-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/FP-0038@2026-08-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "FP-0038",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/RT-0007@2026-02-28.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-02-28",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/RT-0007@2026-05-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-05-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/RT-0008@2026-01-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-01-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/RT-0008@2026-09-30.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-09-30",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/TM-0003@2025-12-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/TM-0003@2026-04-30.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2026-04-30",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "FAIL",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "FAIL",
+        "spec:claude-opus-5-5": "FAIL"
+      },
+      "gate_detail": {
+        "library:exact": {
+          "reason": "violation",
+          "invariants": [
+            "EX-TM-2",
+            "EX-TM-3"
+          ],
+          "message": "FAIL    as of 2026-04-30\n  [EX-TM-2] At the end of April 2026, billed timecard value is $537,640 but recognised revenue is $537,635.\n  [EX-TM-3] Billing Event P-BE-0006, dated April 30, 2026, bills $120,312.50 of time. Revenue recognised against it is $120,307.50 (in April 2026)."
+        }
+      },
+      "matches_reference": false,
+      "billed_delta": 0,
+      "recognised_delta": -500,
+      "difference": [
+        "revenue understated"
+      ],
+      "differing_keys": [
+        "timecard:@2026-04"
+      ]
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/TM-0012@2026-08-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-08-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-opus-5-5/seed1/TM-0012@2026-12-31.json",
+      "model": "claude-opus-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0021@2026-03-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0021",
+      "as_of": "2026-03-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0024@2026-11-30.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0024",
+      "as_of": "2026-11-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0026@2026-06-30.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0026",
+      "as_of": "2026-06-30",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0032@2026-08-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0032",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0035@2026-07-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0035",
+      "as_of": "2026-07-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/FP-0038@2026-08-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "FP-0038",
+      "as_of": "2026-08-31",
+      "shape": "fixed_price",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/RT-0007@2026-02-28.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-02-28",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/RT-0007@2026-05-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "RT-0007",
+      "as_of": "2026-05-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "PASS",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/RT-0008@2026-01-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-01-31",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/RT-0008@2026-09-30.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "RT-0008",
+      "as_of": "2026-09-30",
+      "shape": "retainer",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/TM-0003@2025-12-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2025-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/TM-0003@2026-04-30.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "TM-0003",
+      "as_of": "2026-04-30",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "FAIL",
+        "spec:claude-sonnet-5-5": "PASS",
+        "spec:claude-opus-5-5": "PASS"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/TM-0012@2026-08-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-08-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    },
+    {
+      "proposal_path": "experiments/results/runs/propose/claude-sonnet-5-5/seed1/TM-0012@2026-12-31.json",
+      "model": "claude-sonnet-5-5",
+      "seed": 1,
+      "contract_id": "TM-0012",
+      "as_of": "2026-12-31",
+      "shape": "time_and_materials",
+      "partition": "dev",
+      "valid": true,
+      "needs_person": [
+        "TC-0025 (A4, week of 2026-07-20) is still only Submitted, not Approved, so it is not billed until approved"
+      ],
+      "reference_is_empty": false,
+      "gates": {
+        "library:brief": "PASS",
+        "library:curated": "PASS",
+        "library:exact": "PASS",
+        "spec:claude-haiku-5-5": "ERROR",
+        "spec:claude-sonnet-5-5": "ERROR",
+        "spec:claude-opus-5-5": "ERROR"
+      },
+      "gate_detail": {},
+      "matches_reference": true,
+      "billed_delta": 0,
+      "recognised_delta": 0,
+      "difference": [],
+      "differing_keys": []
+    }
+  ]
+}

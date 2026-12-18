@@ -1,0 +1,36 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0088",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Castellan Digital, Inc.",
+  "client": "Stonehaven Energy Cooperative",
+  "project_name": "Fractional Solution Architecture",
+  "agreement_date": "2025-12-15",
+  "start_date": "2026-01-01",
+  "end_date": "2027-03-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 1740000,
+      "included_hours_q": 480,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 120
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 17500
+    },
+    {
+      "type": "annual_escalator",
+      "percent_bp": 400
+    }
+  ],
+  "change_orders": []
+}

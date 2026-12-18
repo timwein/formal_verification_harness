@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 464" width="860" height="464" role="img" aria-labelledby="t d">
+<title id="t">H1: planted errors caught and correct postings wrongly rejected, by approach</title>
+<desc id="d">Dot plot of nine approaches on the in-library test contracts. Values are in experiments/results/h1/H1_H2_TABLES.md.</desc>
+<style>
+  .bg { fill: #ffffff; } .ink { fill: #191919; } .ink2 { fill: #666666; }
+  .grid { stroke: #e6e6e6; stroke-width: 1; } .axis { stroke: #c8c8c8; stroke-width: 1; }
+  .s1 { fill: #257de0; } .s1l { stroke: #257de0; } .s2 { fill: #f47230; } .s2l { stroke: #f47230; }
+  .ref { stroke: #8a8a8a; } .ring { stroke: #ffffff; }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #191919; } .ink { fill: #efefef; } .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
+    .s1 { fill: #338ced; } .s1l { stroke: #338ced; } .s2 { fill: #e76624; } .s2l { stroke: #e76624; }
+    .ref { stroke: #8a8a8a; } .ring { stroke: #191919; }
+  }
+</style>
+<rect class="bg" width="860" height="464"/>
+<text x="20.0" y="30.0" class="ink" font-size="16" text-anchor="start" font-weight="600">What each approach caught, and what it wrongly rejected</text>
+<text x="20.0" y="50.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">24 in-library test contracts, 96 wrong and 177 correct postings. A bar is the range across three seeds.</text>
+<text x="250.0" y="74.0" class="ink" font-size="12" text-anchor="start" font-weight="600">Planted errors caught</text>
+<line class="grid" x1="250.0" x2="250.0" y1="88" y2="424"/>
+<text x="250.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">60%</text>
+<line class="grid" x1="317.5" x2="317.5" y1="88" y2="424"/>
+<text x="317.5" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">70%</text>
+<line class="grid" x1="385.0" x2="385.0" y1="88" y2="424"/>
+<text x="385.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">80%</text>
+<line class="grid" x1="452.5" x2="452.5" y1="88" y2="424"/>
+<text x="452.5" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">90%</text>
+<line class="grid" x1="520.0" x2="520.0" y1="88" y2="424"/>
+<text x="520.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">100%</text>
+<text x="564.0" y="74.0" class="ink" font-size="12" text-anchor="start" font-weight="600">Correct postings wrongly rejected</text>
+<line class="grid" x1="564.0" x2="564.0" y1="88" y2="424"/>
+<text x="564.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">0%</text>
+<line class="grid" x1="631.5" x2="631.5" y1="88" y2="424"/>
+<text x="631.5" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">10%</text>
+<line class="grid" x1="699.0" x2="699.0" y1="88" y2="424"/>
+<text x="699.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">20%</text>
+<line class="grid" x1="766.5" x2="766.5" y1="88" y2="424"/>
+<text x="766.5" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">30%</text>
+<line class="grid" x1="834.0" x2="834.0" y1="88" y2="424"/>
+<text x="834.0" y="440.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">40%</text>
+<text x="20.0" y="110.0" class="ink2" font-size="11" text-anchor="start" font-weight="600">Rule library, no model</text>
+<text x="236.0" y="120.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Brief</text>
+<g><title>Brief, planted errors caught: 70.8% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="323.1" cy="116" r="5.5"/><rect x="250" y="103" width="270" height="26" fill="transparent"/></g>
+<text x="333.1" y="120.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">71%</text>
+<g><title>Brief, correct postings wrongly rejected: 0.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="564.0" cy="116" r="5.5"/><rect x="564" y="103" width="270" height="26" fill="transparent"/></g>
+<text x="574.0" y="120.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">0%</text>
+<text x="236.0" y="146.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Curated</text>
+<g><title>Curated, planted errors caught: 87.5% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="435.6" cy="142" r="5.5"/><rect x="250" y="129" width="270" height="26" fill="transparent"/></g>
+<text x="445.6" y="146.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">88%</text>
+<g><title>Curated, correct postings wrongly rejected: 0.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="564.0" cy="142" r="5.5"/><rect x="564" y="129" width="270" height="26" fill="transparent"/></g>
+<text x="574.0" y="146.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">0%</text>
+<text x="236.0" y="172.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Exact</text>
+<g><title>Exact, planted errors caught: 99.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="513.0" cy="168" r="5.5"/><rect x="250" y="155" width="270" height="26" fill="transparent"/></g>
+<text x="523.0" y="172.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">99%</text>
+<g><title>Exact, correct postings wrongly rejected: 0.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="564.0" cy="168" r="5.5"/><rect x="564" y="155" width="270" height="26" fill="transparent"/></g>
+<text x="574.0" y="172.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">0%</text>
+<text x="20.0" y="218.0" class="ink2" font-size="11" text-anchor="start" font-weight="600">A model writes its own rules</text>
+<text x="236.0" y="228.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Haiku 5.5</text>
+<g><title>Haiku 5.5, planted errors caught: 92.4% (83.3% to 96.9% over 3 seeds)</title><line class="s1l" stroke-width="2" stroke-linecap="round" opacity="0.45" x1="407.5" x2="498.9" y1="224" y2="224"/><circle class="s1 ring" stroke-width="2" cx="468.4" cy="224" r="5.5"/><rect x="250" y="211" width="270" height="26" fill="transparent"/></g>
+<text x="508.9" y="228.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">92%</text>
+<g><title>Haiku 5.5, correct postings wrongly rejected: 33.0% (25.4% to 42.4% over 3 seeds)</title><line class="s1l" stroke-width="2" stroke-linecap="round" opacity="0.45" x1="735.6" x2="834.0" y1="224" y2="224"/><circle class="s1 ring" stroke-width="2" cx="786.5" cy="224" r="5.5"/><rect x="564" y="211" width="270" height="26" fill="transparent"/></g>
+<text x="725.6" y="228.0" class="ink2" font-size="11" text-anchor="end" font-weight="400">33%</text>
+<text x="236.0" y="254.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Sonnet 5.5</text>
+<g><title>Sonnet 5.5, planted errors caught: 100.0% (100.0% to 100.0% over 3 seeds)</title><circle class="s1 ring" stroke-width="2" cx="520.0" cy="250" r="5.5"/><rect x="250" y="237" width="270" height="26" fill="transparent"/></g>
+<text x="510.0" y="254.0" class="ink2" font-size="11" text-anchor="end" font-weight="400">100%</text>
+<g><title>Sonnet 5.5, correct postings wrongly rejected: 4.7% (2.3% to 9.0% over 3 seeds)</title><line class="s1l" stroke-width="2" stroke-linecap="round" opacity="0.45" x1="579.3" x2="625.0" y1="250" y2="250"/><circle class="s1 ring" stroke-width="2" cx="595.8" cy="250" r="5.5"/><rect x="564" y="237" width="270" height="26" fill="transparent"/></g>
+<text x="635.0" y="254.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">5%</text>
+<text x="236.0" y="280.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Opus 5.5</text>
+<g><title>Opus 5.5, planted errors caught: 100.0% (100.0% to 100.0% over 3 seeds)</title><circle class="s1 ring" stroke-width="2" cx="520.0" cy="276" r="5.5"/><rect x="250" y="263" width="270" height="26" fill="transparent"/></g>
+<text x="510.0" y="280.0" class="ink2" font-size="11" text-anchor="end" font-weight="400">100%</text>
+<g><title>Opus 5.5, correct postings wrongly rejected: 0.9% (0.6% to 1.1% over 3 seeds)</title><line class="s1l" stroke-width="2" stroke-linecap="round" opacity="0.45" x1="567.8" x2="571.6" y1="276" y2="276"/><circle class="s1 ring" stroke-width="2" cx="570.4" cy="276" r="5.5"/><rect x="564" y="263" width="270" height="26" fill="transparent"/></g>
+<text x="581.6" y="280.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">1%</text>
+<text x="20.0" y="326.0" class="ink2" font-size="11" text-anchor="start" font-weight="600">A model judges, no solver</text>
+<text x="236.0" y="336.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Haiku 5.5</text>
+<g><title>Haiku 5.5, planted errors caught: 99.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="513.0" cy="332" r="5.5"/><rect x="250" y="319" width="270" height="26" fill="transparent"/></g>
+<text x="523.0" y="336.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">99%</text>
+<g><title>Haiku 5.5, correct postings wrongly rejected: 4.5% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="594.5" cy="332" r="5.5"/><rect x="564" y="319" width="270" height="26" fill="transparent"/></g>
+<text x="604.5" y="336.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">5%</text>
+<text x="236.0" y="362.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Sonnet 5.5</text>
+<g><title>Sonnet 5.5, planted errors caught: 99.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="513.0" cy="358" r="5.5"/><rect x="250" y="345" width="270" height="26" fill="transparent"/></g>
+<text x="523.0" y="362.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">99%</text>
+<g><title>Sonnet 5.5, correct postings wrongly rejected: 4.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="590.7" cy="358" r="5.5"/><rect x="564" y="345" width="270" height="26" fill="transparent"/></g>
+<text x="600.7" y="362.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">4%</text>
+<text x="236.0" y="388.0" class="ink" font-size="12" text-anchor="end" font-weight="400">Opus 5.5</text>
+<g><title>Opus 5.5, planted errors caught: 99.0% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="513.0" cy="384" r="5.5"/><rect x="250" y="371" width="270" height="26" fill="transparent"/></g>
+<text x="523.0" y="388.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">99%</text>
+<g><title>Opus 5.5, correct postings wrongly rejected: 0.6% (one seed)</title><circle class="s1 ring" stroke-width="2" cx="567.8" cy="384" r="5.5"/><rect x="564" y="371" width="270" height="26" fill="transparent"/></g>
+<text x="577.8" y="388.0" class="ink2" font-size="11" text-anchor="start" font-weight="400">1%</text>
+</svg>

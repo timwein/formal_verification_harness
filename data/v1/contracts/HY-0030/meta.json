@@ -1,0 +1,19 @@
+{
+  "contract_id": "HY-0030",
+  "seed": 20261121,
+  "index": 30,
+  "shape": "hybrid",
+  "features": [
+    "co_add_scope",
+    "co_new_role",
+    "co_rate_change",
+    "hybrid"
+  ],
+  "difficulty": "multi_amendment",
+  "planned_difficulty": "multi_amendment",
+  "n_change_orders": 3,
+  "library_status": "held_out_shape",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

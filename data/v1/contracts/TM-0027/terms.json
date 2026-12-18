@@ -1,0 +1,36 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0027",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "CRM Consolidation Program",
+  "agreement_date": "2026-06-03",
+  "start_date": "2026-06-08",
+  "end_date": "2027-02-05",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Business Analyst",
+          "rate": 17500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 11500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 37300000
+    }
+  ],
+  "change_orders": []
+}

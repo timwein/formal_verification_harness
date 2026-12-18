@@ -1,0 +1,99 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0076",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Field Service Cloud Implementation",
+  "agreement_date": "2025-10-22",
+  "start_date": "2025-11-10",
+  "end_date": "2026-06-03",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 12600000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Configuration Complete",
+          "amount": 2850000,
+          "target_date": "2025-12-22"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 2250000,
+          "target_date": "2026-01-22"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 3400000,
+          "target_date": "2026-02-26"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 1150000,
+          "target_date": "2026-04-08"
+        },
+        {
+          "id": "M5",
+          "name": "Hypercare Complete",
+          "amount": 1690000,
+          "target_date": "2026-05-20"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 1260000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2025-12-15",
+      "effective_date": "2025-12-15",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M6",
+            "name": "Historical Data Load (Additional Years)",
+            "amount": 1710000,
+            "target_date": "2026-02-03"
+          },
+          "fee_increase": 1900000,
+          "holdback_increase": 190000
+        },
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M3",
+              "target_date": "2026-04-20"
+            },
+            {
+              "id": "M4",
+              "target_date": "2026-05-29"
+            },
+            {
+              "id": "M5",
+              "target_date": "2026-07-10"
+            }
+          ]
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-08-14"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "provenance/1",
+  "contract_id": "TM-0003",
+  "author": "model",
+  "model": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "date": "2026-11-21",
+  "attempt": 1,
+  "prompt_sha256": "546390083eb32ee5a6a3368c0842a9ba1e6372368bcc5dd39ad38931c9ffab9f",
+  "style_digest_sha256": "a51f5db869d8753b433f82dbb569c741b56de0ee72bc69b289a7e5c406770995",
+  "terms_sha256": "47f2184bb938fb3d9beb1b170b7a7bf34f490e7740cba97d9ad780f8b6dfff3a",
+  "cost_usd": 0.438304,
+  "fidelity": {
+    "schema": "fidelity/1",
+    "contract_id": "TM-0003",
+    "pass": true,
+    "missing": [],
+    "unexpected": [],
+    "warnings": [],
+    "counts": {
+      "expected": 20,
+      "missing": 0,
+      "unexpected_money": 0,
+      "warnings": 0
+    }
+  }
+}

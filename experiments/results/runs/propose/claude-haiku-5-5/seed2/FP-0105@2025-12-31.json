@@ -1,0 +1,32 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-12-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-0001",
+        "date": "2025-12-30",
+        "items": [
+          {
+            "id": "P-0002",
+            "category": "Milestone",
+            "milestone": "M4",
+            "amount": 8400000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-0003",
+        "period": "2025-12",
+        "amount": 8400000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M4"
+        }
+      }
+    ]
+  }
+}

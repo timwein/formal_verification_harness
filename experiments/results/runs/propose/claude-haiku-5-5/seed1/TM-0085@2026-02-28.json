@@ -1,0 +1,150 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-02-28",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0006",
+        "date": "2026-02-28",
+        "items": [
+          {
+            "id": "P-BEI-01",
+            "category": "Timecard",
+            "timecard": "TC-0054",
+            "work_from": "2026-02-02",
+            "work_to": "2026-02-06",
+            "hours_q": 156,
+            "rate": 27000,
+            "amount": 1053000
+          },
+          {
+            "id": "P-BEI-02",
+            "category": "Timecard",
+            "timecard": "TC-0055",
+            "work_from": "2026-02-02",
+            "work_to": "2026-02-06",
+            "hours_q": 156,
+            "rate": 30500,
+            "amount": 1189500
+          },
+          {
+            "id": "P-BEI-03",
+            "category": "Timecard",
+            "timecard": "TC-0056",
+            "work_from": "2026-02-02",
+            "work_to": "2026-02-06",
+            "hours_q": 78,
+            "rate": 13000,
+            "amount": 253500
+          },
+          {
+            "id": "P-BEI-04",
+            "category": "Timecard",
+            "timecard": "TC-0057",
+            "work_from": "2026-02-09",
+            "work_to": "2026-02-13",
+            "hours_q": 154,
+            "rate": 27000,
+            "amount": 1039500
+          },
+          {
+            "id": "P-BEI-05",
+            "category": "Timecard",
+            "timecard": "TC-0058",
+            "work_from": "2026-02-09",
+            "work_to": "2026-02-13",
+            "hours_q": 168,
+            "rate": 30500,
+            "amount": 1281000
+          },
+          {
+            "id": "P-BEI-06",
+            "category": "Timecard",
+            "timecard": "TC-0059",
+            "work_from": "2026-02-09",
+            "work_to": "2026-02-13",
+            "hours_q": 84,
+            "rate": 13000,
+            "amount": 273000
+          },
+          {
+            "id": "P-BEI-07",
+            "category": "Timecard",
+            "timecard": "TC-0060",
+            "work_from": "2026-02-16",
+            "work_to": "2026-02-20",
+            "hours_q": 172,
+            "rate": 27000,
+            "amount": 1161000
+          },
+          {
+            "id": "P-BEI-08",
+            "category": "Timecard",
+            "timecard": "TC-0061",
+            "work_from": "2026-02-17",
+            "work_to": "2026-02-20",
+            "hours_q": 132,
+            "rate": 30500,
+            "amount": 1006500
+          },
+          {
+            "id": "P-BEI-09",
+            "category": "Timecard",
+            "timecard": "TC-0062",
+            "work_from": "2026-02-16",
+            "work_to": "2026-02-20",
+            "hours_q": 78,
+            "rate": 13000,
+            "amount": 253500
+          },
+          {
+            "id": "P-BEI-10",
+            "category": "Timecard",
+            "timecard": "TC-0063",
+            "work_from": "2026-02-23",
+            "work_to": "2026-02-27",
+            "hours_q": 168,
+            "rate": 27000,
+            "amount": 1134000
+          },
+          {
+            "id": "P-BEI-11",
+            "category": "Timecard",
+            "timecard": "TC-0064",
+            "work_from": "2026-02-23",
+            "work_to": "2026-02-26",
+            "hours_q": 128,
+            "rate": 30500,
+            "amount": 976000
+          },
+          {
+            "id": "P-BEI-12",
+            "category": "Timecard",
+            "timecard": "TC-0065",
+            "work_from": "2026-02-23",
+            "work_to": "2026-02-27",
+            "hours_q": 80,
+            "rate": 13000,
+            "amount": 260000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-02",
+        "amount": 9880500,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-0006"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "TC-0026 (A3 Project Coordinator, week of 2025-11-24, billable) is Submitted, not Approved; not billed until approved.",
+    "TC-0044 (A3 Project Coordinator, week of 2026-01-05) is Rejected; not billed. Needs correction and resubmission or a decision to write it off."
+  ]
+}

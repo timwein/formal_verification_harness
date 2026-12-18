@@ -1,0 +1,20 @@
+{
+  "contract_id": "FP-0023",
+  "seed": 20261121,
+  "index": 23,
+  "shape": "fixed_price",
+  "features": [
+    "co_extend_term",
+    "co_rebaseline_amounts",
+    "holdback",
+    "judgment_substantial_completion",
+    "late_delivery_credit"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "held_out_variation",
+  "partition": "dev",
+  "has_judgment_clause": true,
+  "generator_version": "1"
+}

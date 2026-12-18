@@ -1,0 +1,43 @@
+{
+  "shape": "retainer",
+  "provider": "Ironbridge Professional Services, LLC",
+  "client": "Coppermine Logistics, Inc.",
+  "project_name": "Fractional Solution Architecture",
+  "agreement_date": "2025-11-12",
+  "start_date": "2025-12-01",
+  "end_date": "2026-08-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 560000,
+      "included_hours_q": 160,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "none"
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 17500
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-05-15",
+      "effective_date": "2026-06-01",
+      "ops": [
+        {
+          "op": "extend_term",
+          "end_date": "2026-11-30"
+        },
+        {
+          "op": "set_overage_rate",
+          "overage_rate": 19000
+        }
+      ]
+    }
+  ]
+}

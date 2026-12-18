@@ -1,0 +1,38 @@
+{
+  "schema": "history/1",
+  "approvals": [
+    {
+      "milestone": "M1",
+      "actual_date": "2025-10-13"
+    },
+    {
+      "milestone": "M2",
+      "actual_date": "2025-11-12"
+    },
+    {
+      "milestone": "M7",
+      "actual_date": "2025-11-14"
+    },
+    {
+      "milestone": "M4",
+      "actual_date": "2025-12-30"
+    },
+    {
+      "milestone": "M3",
+      "actual_date": "2026-01-26"
+    },
+    {
+      "milestone": "M5",
+      "actual_date": "2026-03-27"
+    },
+    {
+      "milestone": "M6",
+      "actual_date": "2026-05-04"
+    }
+  ],
+  "claims": [],
+  "determinations": [],
+  "assignments": [],
+  "timecards": [],
+  "contract_id": "FP-0105"
+}

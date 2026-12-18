@@ -1,0 +1,65 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0038",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Alder & Finch Consulting, LLP",
+  "client": "Stonehaven Energy Cooperative",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2026-01-13",
+  "start_date": "2026-02-02",
+  "end_date": "2026-09-30",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 89100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 22100000,
+          "target_date": "2026-03-30"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 14700000,
+          "target_date": "2026-04-27"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 11050000,
+          "target_date": "2026-05-25"
+        },
+        {
+          "id": "M4",
+          "name": "System Integration Testing Complete",
+          "amount": 22100000,
+          "target_date": "2026-06-30"
+        },
+        {
+          "id": "M5",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 7350000,
+          "target_date": "2026-08-05"
+        },
+        {
+          "id": "M6",
+          "name": "Hypercare Complete",
+          "amount": 7345000,
+          "target_date": "2026-09-03"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 500,
+      "amount": 4455000
+    }
+  ],
+  "change_orders": []
+}

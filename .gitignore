@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/real/
+experiments/results/h1/tasks/
+*.verdicts.json
+experiments/results/*.zip
+# a working copy of the brief; the published one is docs/BRIEF.md
+/certification-gate-brief.md

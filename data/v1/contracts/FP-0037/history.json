@@ -1,0 +1,30 @@
+{
+  "schema": "history/1",
+  "approvals": [
+    {
+      "milestone": "M1",
+      "actual_date": "2025-11-14"
+    },
+    {
+      "milestone": "M3",
+      "actual_date": "2026-02-09"
+    }
+  ],
+  "claims": [
+    {
+      "milestone": "M2",
+      "claimed_date": "2025-12-02",
+      "judgment": "J1"
+    }
+  ],
+  "determinations": [
+    {
+      "judgment": "J1",
+      "date": "2025-12-08",
+      "granted": true
+    }
+  ],
+  "assignments": [],
+  "timecards": [],
+  "contract_id": "FP-0037"
+}

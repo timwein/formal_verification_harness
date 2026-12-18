@@ -1,0 +1,32 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-03-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2026-03-27",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Milestone",
+            "milestone": "M5",
+            "amount": 5600000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-03",
+        "amount": 5600000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M5"
+        }
+      }
+    ]
+  }
+}

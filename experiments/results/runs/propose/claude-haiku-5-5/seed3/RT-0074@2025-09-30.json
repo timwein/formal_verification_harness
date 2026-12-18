@@ -1,0 +1,33 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-09-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0002",
+        "date": "2025-09-01",
+        "items": [
+          {
+            "id": "P-BEI-0002",
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "amount": 460000,
+            "month": "2025-09"
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0002",
+        "period": "2025-09",
+        "amount": 460000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2025-09"
+        }
+      }
+    ]
+  }
+}

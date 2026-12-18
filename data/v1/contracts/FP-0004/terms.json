@@ -1,0 +1,59 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0004",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Ironbridge Professional Services, LLC",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2025-12-04",
+  "start_date": "2025-12-29",
+  "end_date": "2026-06-22",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 84300000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 21100000,
+          "target_date": "2026-02-20"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 12650000,
+          "target_date": "2026-03-27"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 21100000,
+          "target_date": "2026-04-27"
+        },
+        {
+          "id": "M4",
+          "name": "Hypercare Complete",
+          "amount": 25235000,
+          "target_date": "2026-06-08"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 500,
+      "amount": 4215000
+    },
+    {
+      "type": "late_delivery_credit",
+      "per_week_bp": 50,
+      "cap_bp": 1000,
+      "grace_days": 10
+    }
+  ],
+  "change_orders": []
+}

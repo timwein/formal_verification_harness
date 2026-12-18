@@ -1,0 +1,65 @@
+{
+  "shape": "fixed_price",
+  "provider": "Alder & Finch Consulting, LLP",
+  "client": "Coppermine Logistics, Inc.",
+  "project_name": "Customer Portal Redesign",
+  "agreement_date": "2025-12-05",
+  "start_date": "2025-12-22",
+  "end_date": "2026-05-28",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 56100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 21650000,
+          "target_date": "2026-01-23"
+        },
+        {
+          "id": "M2",
+          "name": "Production Go-Live",
+          "amount": 7200000,
+          "target_date": "2026-03-19"
+        },
+        {
+          "id": "M3",
+          "name": "Hypercare Complete",
+          "amount": 21640000,
+          "target_date": "2026-05-07"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1000,
+      "amount": 5610000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-02-18",
+      "effective_date": "2026-02-20",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M2",
+              "amount": 10750000
+            },
+            {
+              "id": "M3",
+              "amount": 18090000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

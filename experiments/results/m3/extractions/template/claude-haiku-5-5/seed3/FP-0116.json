@@ -1,0 +1,85 @@
+{
+  "terms": {
+    "schema": "terms/1",
+    "shape": "fixed_price",
+    "currency": "USD",
+    "provider": "Sablewood Analytics, Inc.",
+    "client": "Harborview Regional Transit Authority",
+    "project_name": "ERP Financials Migration",
+    "agreement_date": "2026-04-01",
+    "start_date": "2026-04-06",
+    "end_date": "2026-12-04",
+    "clauses": [
+      {
+        "type": "fixed_fee",
+        "total": 27000000
+      },
+      {
+        "type": "milestones",
+        "items": [
+          {
+            "id": "M1",
+            "name": "Discovery and Requirements Sign-off",
+            "amount": 2300000,
+            "target_date": "2026-05-01"
+          },
+          {
+            "id": "M2",
+            "name": "Configuration Complete",
+            "amount": 6900000,
+            "target_date": "2026-06-10"
+          },
+          {
+            "id": "M3",
+            "name": "System Integration Testing Complete",
+            "amount": 4600000,
+            "target_date": "2026-07-21"
+          },
+          {
+            "id": "M4",
+            "name": "User Acceptance Testing Sign-off",
+            "amount": 2300000,
+            "target_date": "2026-09-08"
+          },
+          {
+            "id": "M5",
+            "name": "Production Go-Live",
+            "amount": 6850000,
+            "target_date": "2026-10-30"
+          }
+        ]
+      },
+      {
+        "type": "holdback",
+        "percent_bp": 1500,
+        "amount": 4050000
+      }
+    ],
+    "change_orders": [
+      {
+        "id": "CO-1",
+        "signed_date": "2026-10-02",
+        "effective_date": "2026-10-02",
+        "ops": [
+          {
+            "op": "add_scope_fixed",
+            "milestone": {
+              "id": "M6",
+              "name": "Reporting Pack Extension",
+              "amount": 5015000,
+              "target_date": "2026-11-30"
+            },
+            "fee_increase": 5900000,
+            "holdback_increase": 885000
+          },
+          {
+            "op": "extend_term",
+            "end_date": "2026-12-14"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": null,
+  "stop_reason": "end_turn"
+}

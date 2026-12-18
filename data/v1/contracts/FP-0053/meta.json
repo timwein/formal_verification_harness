@@ -1,0 +1,16 @@
+{
+  "contract_id": "FP-0053",
+  "seed": 20261121,
+  "index": 53,
+  "shape": "fixed_price",
+  "features": [
+    "upfront_deposit"
+  ],
+  "difficulty": "simple",
+  "planned_difficulty": "simple",
+  "n_change_orders": 0,
+  "library_status": "held_out_variation",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

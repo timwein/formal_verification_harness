@@ -1,0 +1,108 @@
+{
+  "shape": "hybrid",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Harborview Regional Transit Authority",
+  "project_name": "Subscription Billing Launch and Run Support",
+  "agreement_date": "2026-02-24",
+  "start_date": "2026-03-09",
+  "end_date": "2026-10-23",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 10800000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 1650000,
+          "target_date": "2026-04-02"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 2500000,
+          "target_date": "2026-05-01"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 3300000,
+          "target_date": "2026-06-08"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 3350000,
+          "target_date": "2026-07-16"
+        }
+      ]
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-07-27"
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 26000
+        },
+        {
+          "role": "Developer",
+          "rate": 15500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 10500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 17400000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-06-22",
+      "effective_date": "2026-06-22",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M5",
+            "name": "Second Business Unit Rollout",
+            "amount": 2600000,
+            "target_date": "2026-09-01"
+          },
+          "fee_increase": 2600000,
+          "holdback_increase": 0
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-09-01",
+      "effective_date": "2026-09-10",
+      "ops": [
+        {
+          "op": "extend_term",
+          "end_date": "2027-01-08"
+        },
+        {
+          "op": "set_cap",
+          "amount": 22100000
+        }
+      ]
+    }
+  ]
+}

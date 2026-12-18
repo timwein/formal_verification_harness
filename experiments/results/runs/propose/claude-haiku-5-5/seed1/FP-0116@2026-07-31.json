@@ -1,0 +1,32 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-0001",
+        "date": "2026-07-23",
+        "items": [
+          {
+            "id": "P-0002",
+            "category": "Milestone",
+            "milestone": "M3",
+            "amount": 4600000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-0003",
+        "period": "2026-07",
+        "amount": 4600000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M3"
+        }
+      }
+    ]
+  }
+}

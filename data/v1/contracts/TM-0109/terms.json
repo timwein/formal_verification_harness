@@ -1,0 +1,45 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0109",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Quorum Peak Technologies, Inc.",
+  "client": "Granite Basin Water District",
+  "project_name": "Reporting and Analytics Uplift",
+  "agreement_date": "2025-12-02",
+  "start_date": "2025-12-08",
+  "end_date": "2026-07-10",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 29000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 13000
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 12500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 9500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 48100000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "reasonable_overrun"
+    }
+  ],
+  "change_orders": []
+}

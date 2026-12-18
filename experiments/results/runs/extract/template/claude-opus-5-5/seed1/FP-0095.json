@@ -1,0 +1,87 @@
+{
+  "shape": "fixed_price",
+  "provider": "Brightwater Advisory Partners, Inc.",
+  "client": "Granite Basin Water District",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2025-11-11",
+  "start_date": "2025-11-24",
+  "end_date": "2026-08-04",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 31600000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 5350000,
+          "target_date": "2026-01-13"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 3200000,
+          "target_date": "2026-02-27"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 4300000,
+          "target_date": "2026-03-27"
+        },
+        {
+          "id": "M4",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 4300000,
+          "target_date": "2026-05-06"
+        },
+        {
+          "id": "M5",
+          "name": "System Integration Testing Complete",
+          "amount": 3200000,
+          "target_date": "2026-06-11"
+        },
+        {
+          "id": "M6",
+          "name": "Production Go-Live",
+          "amount": 6510000,
+          "target_date": "2026-07-14"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 4740000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "substantial_completion",
+      "milestone": "M6"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-04-16",
+      "effective_date": "2026-04-27",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M7",
+            "name": "Additional Integration: Payment Gateway",
+            "amount": 6205000,
+            "target_date": "2026-06-29"
+          },
+          "fee_increase": 7300000,
+          "holdback_increase": 1095000
+        }
+      ]
+    }
+  ]
+}

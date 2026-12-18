@@ -1,0 +1,74 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0056",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Order Management Implementation and Stabilization",
+  "agreement_date": "2026-05-01",
+  "start_date": "2026-05-18",
+  "end_date": "2027-04-29",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 15100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 1600000,
+          "target_date": "2026-07-06"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 4800000,
+          "target_date": "2026-08-10"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 3200000,
+          "target_date": "2026-09-11"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 3235000,
+          "target_date": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 2265000
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Consultant",
+          "rate": 18500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 12500000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-11-02"
+    }
+  ],
+  "change_orders": []
+}

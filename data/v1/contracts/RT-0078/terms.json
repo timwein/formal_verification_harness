@@ -1,0 +1,60 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0078",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Ironbridge Professional Services, LLC",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Revenue Operations Advisory",
+  "agreement_date": "2026-02-10",
+  "start_date": "2026-04-01",
+  "end_date": "2027-06-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 1800000,
+      "included_hours_q": 480,
+      "billing_timing": "advance"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": true,
+      "limit_hours_q": 240
+    },
+    {
+      "type": "true_up",
+      "basis": "quarter_net",
+      "overage_rate": 16000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-09-24",
+      "effective_date": "2026-10-01",
+      "ops": [
+        {
+          "op": "set_rollover_limit",
+          "limit_hours_q": 120
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-11-25",
+      "effective_date": "2026-12-01",
+      "ops": [
+        {
+          "op": "set_retainer",
+          "monthly_fee": 1350000,
+          "included_hours_q": 360
+        },
+        {
+          "op": "set_rollover_limit",
+          "limit_hours_q": 90
+        }
+      ]
+    }
+  ]
+}

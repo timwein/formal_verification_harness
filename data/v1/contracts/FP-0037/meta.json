@@ -1,0 +1,19 @@
+{
+  "contract_id": "FP-0037",
+  "seed": 20261121,
+  "index": 37,
+  "shape": "fixed_price",
+  "features": [
+    "co_extend_term",
+    "co_rebaseline_dates",
+    "holdback",
+    "judgment_substantial_completion"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": true,
+  "generator_version": "1"
+}

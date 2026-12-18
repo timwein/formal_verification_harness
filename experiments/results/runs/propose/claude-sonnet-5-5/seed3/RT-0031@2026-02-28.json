@@ -1,0 +1,33 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-02-28",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2026-02-28",
+        "items": [
+          {
+            "id": "P-IT-0001",
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "month": "2026-02",
+            "amount": 1760000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-02",
+        "amount": 1760000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2026-02"
+        }
+      }
+    ]
+  }
+}

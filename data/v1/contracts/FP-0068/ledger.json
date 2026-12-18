@@ -1,0 +1,154 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-05-22",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 8600000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-06-22",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 8600000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-08-12",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M7",
+          "amount": 6700000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-08-14",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 8600000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-10-29",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 8600000
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-11-20",
+      "items": [
+        {
+          "id": "BEI-0006",
+          "category": "Milestone",
+          "milestone": "M5",
+          "amount": 11450000
+        }
+      ]
+    },
+    {
+      "id": "BE-0007",
+      "date": "2026-12-28",
+      "items": [
+        {
+          "id": "BEI-0007",
+          "category": "Milestone",
+          "milestone": "M6",
+          "amount": 14250000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-05",
+      "amount": 8600000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-06",
+      "amount": 8600000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-08",
+      "amount": 6700000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M7"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-08",
+      "amount": 8600000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-10",
+      "amount": 8600000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-11",
+      "amount": 11450000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M5"
+      }
+    },
+    {
+      "id": "RT-0007",
+      "period": "2026-12",
+      "amount": 14250000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M6"
+      }
+    }
+  ]
+}

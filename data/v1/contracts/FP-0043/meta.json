@@ -1,0 +1,16 @@
+{
+  "contract_id": "FP-0043",
+  "seed": 20261121,
+  "index": 43,
+  "shape": "fixed_price",
+  "features": [
+    "co_rebaseline_amounts"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

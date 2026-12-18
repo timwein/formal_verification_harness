@@ -1,0 +1,187 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-01-31",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-01"
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-02-28",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-02"
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-03-31",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-03"
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-03-31",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Miscellaneous Adjustment",
+          "component": "true_up",
+          "amount": 2156250,
+          "quarter_end": "2026-03-31",
+          "hours_q": 345,
+          "rate": 25000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-04-30",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-04"
+        }
+      ]
+    },
+    {
+      "id": "BE-0006",
+      "date": "2026-05-31",
+      "items": [
+        {
+          "id": "BEI-0006",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-05"
+        }
+      ]
+    },
+    {
+      "id": "BE-0007",
+      "date": "2026-06-30",
+      "items": [
+        {
+          "id": "BEI-0007",
+          "category": "Miscellaneous Adjustment",
+          "component": "retainer_fee",
+          "amount": 1680000,
+          "month": "2026-06"
+        }
+      ]
+    },
+    {
+      "id": "BE-0008",
+      "date": "2026-06-30",
+      "items": [
+        {
+          "id": "BEI-0008",
+          "category": "Miscellaneous Adjustment",
+          "component": "true_up",
+          "amount": 593750,
+          "quarter_end": "2026-06-30",
+          "hours_q": 95,
+          "rate": 25000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-01",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-01"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-02",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-02"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-03",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-03"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-03",
+      "amount": 2156250,
+      "source": {
+        "type": "true_up",
+        "quarter_end": "2026-03-31"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-04",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-04"
+      }
+    },
+    {
+      "id": "RT-0006",
+      "period": "2026-05",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-05"
+      }
+    },
+    {
+      "id": "RT-0007",
+      "period": "2026-06",
+      "amount": 1680000,
+      "source": {
+        "type": "retainer_fee",
+        "month": "2026-06"
+      }
+    },
+    {
+      "id": "RT-0008",
+      "period": "2026-06",
+      "amount": 593750,
+      "source": {
+        "type": "true_up",
+        "quarter_end": "2026-06-30"
+      }
+    }
+  ]
+}

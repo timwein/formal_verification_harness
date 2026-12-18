@@ -1,0 +1,20 @@
+{
+  "contract_id": "RT-0071",
+  "seed": 20261121,
+  "index": 71,
+  "shape": "retainer",
+  "features": [
+    "billing_advance",
+    "co_extend_term",
+    "co_overage_rate",
+    "rollover_none",
+    "true_up_quarter_net"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "test",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

@@ -1,0 +1,71 @@
+{
+  "shape": "fixed_price",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Wexford Hollow University",
+  "project_name": "Data Warehouse Modernization",
+  "agreement_date": "2025-09-09",
+  "start_date": "2025-09-29",
+  "end_date": "2026-01-19",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 61000000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 23200000,
+          "target_date": "2025-10-22"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 17400000,
+          "target_date": "2025-11-28"
+        },
+        {
+          "id": "M3",
+          "name": "Production Go-Live",
+          "amount": 17350000,
+          "target_date": "2025-12-29"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 500,
+      "amount": 3050000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "substantial_completion",
+      "milestone": "M2"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2025-12-05",
+      "effective_date": "2025-12-05",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M3",
+              "target_date": "2026-01-30"
+            }
+          ]
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-03-05"
+        }
+      ]
+    }
+  ]
+}

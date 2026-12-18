@@ -1,0 +1,36 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-02-28",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0003",
+        "date": "2026-02-01",
+        "items": [
+          {
+            "id": "P-BEI-0003",
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "amount": 560000,
+            "month": "2026-02"
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0003",
+        "period": "2026-02",
+        "amount": 560000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2026-02"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "Quarter 1 (Dec 2025 to Feb 2026) true-up is not posted. Billable hours total 468 quarter-hours against 480 included, so there is no overage. TC-0001 (week of 2025-12-01, 20 quarter-hours) is marked non-billable and is excluded. If a person decides that non-billable time counts as hours used, the overage would be 8 quarter-hours (2 hours) at $190/hour, or $380, and this would need to be posted by a person."
+  ]
+}

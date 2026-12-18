@@ -1,0 +1,62 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0060",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "CRM Consolidation Program",
+  "agreement_date": "2026-02-18",
+  "start_date": "2026-03-09",
+  "end_date": "2026-11-10",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 22000
+        },
+        {
+          "role": "Developer",
+          "rate": 17000
+        },
+        {
+          "role": "Consultant",
+          "rate": 16000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 12500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 12000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 100600000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-04-15",
+      "effective_date": "2026-04-15",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 24000
+        },
+        {
+          "op": "set_rate",
+          "role": "QA Analyst",
+          "rate": 12500
+        }
+      ]
+    }
+  ]
+}

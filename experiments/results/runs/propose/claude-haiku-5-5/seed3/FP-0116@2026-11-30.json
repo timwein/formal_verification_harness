@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-11-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0005",
+        "date": "2026-11-05",
+        "items": [
+          {
+            "id": "P-BEI-0005",
+            "category": "Milestone",
+            "milestone": "M5",
+            "amount": 6850000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0005",
+        "period": "2026-11",
+        "amount": 6850000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M5"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M6 (Reporting Pack Extension, $50,150) has no recorded written acceptance, so it is not billed or recognised. The holdback, including the $8,850 added by CO-1, is not due because Final Acceptance requires M6 to be accepted."
+  ]
+}

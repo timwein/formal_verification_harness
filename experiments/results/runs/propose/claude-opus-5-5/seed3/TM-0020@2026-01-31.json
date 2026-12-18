@@ -1,0 +1,106 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-01-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0004",
+        "date": "2026-01-31",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Timecard",
+            "timecard": "TC-0019",
+            "work_from": "2026-01-01",
+            "work_to": "2026-01-02",
+            "hours_q": 36,
+            "rate": 19000,
+            "amount": 171000
+          },
+          {
+            "id": "P-BEI-0002",
+            "category": "Timecard",
+            "timecard": "TC-0021",
+            "work_from": "2026-01-05",
+            "work_to": "2026-01-09",
+            "hours_q": 80,
+            "rate": 19000,
+            "amount": 380000
+          },
+          {
+            "id": "P-BEI-0003",
+            "category": "Timecard",
+            "timecard": "TC-0022",
+            "work_from": "2026-01-05",
+            "work_to": "2026-01-07",
+            "hours_q": 94,
+            "rate": 31500,
+            "amount": 740250
+          },
+          {
+            "id": "P-BEI-0004",
+            "category": "Timecard",
+            "timecard": "TC-0024",
+            "work_from": "2026-01-12",
+            "work_to": "2026-01-14",
+            "hours_q": 96,
+            "rate": 31500,
+            "amount": 756000
+          },
+          {
+            "id": "P-BEI-0005",
+            "category": "Timecard",
+            "timecard": "TC-0025",
+            "work_from": "2026-01-19",
+            "work_to": "2026-01-23",
+            "hours_q": 80,
+            "rate": 19000,
+            "amount": 380000
+          },
+          {
+            "id": "P-BEI-0006",
+            "category": "Timecard",
+            "timecard": "TC-0026",
+            "work_from": "2026-01-19",
+            "work_to": "2026-01-21",
+            "hours_q": 96,
+            "rate": 31500,
+            "amount": 756000
+          },
+          {
+            "id": "P-BEI-0007",
+            "category": "Timecard",
+            "timecard": "TC-0027",
+            "work_from": "2026-01-26",
+            "work_to": "2026-01-30",
+            "hours_q": 78,
+            "rate": 19000,
+            "amount": 370500
+          },
+          {
+            "id": "P-BEI-0008",
+            "category": "Timecard",
+            "timecard": "TC-0028",
+            "work_from": "2026-01-26",
+            "work_to": "2026-01-28",
+            "hours_q": 96,
+            "rate": 31500,
+            "amount": 756000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-01",
+        "amount": 4309750,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-0004"
+        }
+      }
+    ]
+  }
+}

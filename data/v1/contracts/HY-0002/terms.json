@@ -1,0 +1,63 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0002",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Case Management Replacement Program",
+  "agreement_date": "2026-04-06",
+  "start_date": "2026-04-20",
+  "end_date": "2027-01-01",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 30900000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Configuration Complete",
+          "amount": 11250000,
+          "target_date": "2026-06-15"
+        },
+        {
+          "id": "M2",
+          "name": "System Integration Testing Complete",
+          "amount": 8450000,
+          "target_date": "2026-07-16"
+        },
+        {
+          "id": "M3",
+          "name": "Hypercare Complete",
+          "amount": 11200000,
+          "target_date": "2026-08-18"
+        }
+      ]
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Consultant",
+          "rate": 16500
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 11000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 31200000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-08-31"
+    }
+  ],
+  "change_orders": []
+}

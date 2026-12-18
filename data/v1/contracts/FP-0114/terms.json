@@ -1,0 +1,54 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0114",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Meridian Ridge Solutions, LLC",
+  "client": "Pinecrest Mutual Insurance Company",
+  "project_name": "Data Warehouse Modernization",
+  "agreement_date": "2025-09-29",
+  "start_date": "2025-10-13",
+  "end_date": "2026-04-02",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 84400000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 26650000,
+          "target_date": "2025-11-06"
+        },
+        {
+          "id": "M2",
+          "name": "Configuration Complete",
+          "amount": 22200000,
+          "target_date": "2025-11-28"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 8900000,
+          "target_date": "2025-12-26"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 8900000,
+          "target_date": "2026-01-27"
+        },
+        {
+          "id": "M5",
+          "name": "Hypercare Complete",
+          "amount": 17750000,
+          "target_date": "2026-03-17"
+        }
+      ]
+    }
+  ],
+  "change_orders": []
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0120",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "Legacy Data Remediation",
+  "agreement_date": "2026-06-16",
+  "start_date": "2026-06-22",
+  "end_date": "2027-02-22",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Senior Consultant",
+          "rate": 23500
+        },
+        {
+          "role": "Developer",
+          "rate": 21000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 12500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 92100000
+    },
+    {
+      "type": "monthly_minimum",
+      "amount": 7850000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-11-12",
+      "effective_date": "2026-11-26",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 26000,
+          "locked": true
+        },
+        {
+          "op": "set_rate",
+          "role": "Developer",
+          "rate": 23000
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2027-01-04",
+      "effective_date": "2027-01-05",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Senior Consultant",
+          "rate": 27500,
+          "overrides": "CO-1"
+        },
+        {
+          "op": "set_rate",
+          "role": "Developer",
+          "rate": 24000
+        },
+        {
+          "op": "set_rate",
+          "role": "Project Coordinator",
+          "rate": 14000
+        }
+      ]
+    },
+    {
+      "id": "CO-3",
+      "signed_date": "2027-01-15",
+      "effective_date": "2027-01-16",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Developer",
+          "rate": 26000
+        }
+      ]
+    }
+  ]
+}

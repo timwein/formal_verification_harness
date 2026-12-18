@@ -1,0 +1,44 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0044",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Quorum Peak Technologies, Inc.",
+  "client": "Stonehaven Energy Cooperative",
+  "project_name": "Integration Platform Build-out",
+  "agreement_date": "2025-07-25",
+  "start_date": "2025-08-04",
+  "end_date": "2026-01-07",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Engagement Manager",
+          "rate": 29500
+        },
+        {
+          "role": "Solution Architect",
+          "rate": 29500
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 16000
+        },
+        {
+          "role": "Developer",
+          "rate": 15500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 13500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 62500000
+    }
+  ],
+  "change_orders": []
+}

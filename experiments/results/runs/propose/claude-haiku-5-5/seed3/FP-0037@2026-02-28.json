@@ -1,0 +1,46 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-02-28",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0003",
+        "date": "2026-02-28",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Milestone",
+            "milestone": "M3",
+            "amount": 17350000
+          },
+          {
+            "id": "P-BEI-0002",
+            "category": "Miscellaneous Adjustment",
+            "component": "holdback_release",
+            "amount": 3050000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-02",
+        "amount": 17350000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M3"
+        }
+      },
+      {
+        "id": "P-RT-0002",
+        "period": "2026-02",
+        "amount": 3050000,
+        "source": {
+          "type": "holdback"
+        }
+      }
+    ]
+  }
+}

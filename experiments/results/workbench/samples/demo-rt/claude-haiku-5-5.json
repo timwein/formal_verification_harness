@@ -1,0 +1,52 @@
+{
+  "sample": "demo-rt",
+  "model": "claude-haiku-5-5",
+  "text_sha256": "c9ce0f5eca36589c2fbe4633f860767f30ff6d1cdad4f1ab0182b49d81a58ada",
+  "terms": {
+    "schema": "terms/1",
+    "shape": "retainer",
+    "currency": "USD",
+    "provider": "Alder & Finch Consulting, LLP",
+    "client": "Wexford Hollow University",
+    "project_name": "Platform Administration Services",
+    "agreement_date": "2025-12-15",
+    "start_date": "2026-01-01",
+    "end_date": "2026-06-30",
+    "clauses": [
+      {
+        "type": "retainer",
+        "monthly_fee": 800000,
+        "included_hours_q": 160,
+        "billing_timing": "arrears"
+      },
+      {
+        "type": "rollover",
+        "mode": "limited",
+        "limit_hours_q": 40,
+        "expires_at_quarter_end": false
+      },
+      {
+        "type": "true_up",
+        "basis": "monthly_sum",
+        "overage_rate": 20000
+      }
+    ],
+    "change_orders": []
+  },
+  "reading": {
+    "model": "claude-haiku-5-5",
+    "model_served": "claude-haiku-5-5",
+    "at": "2026-11-30T20:33:54",
+    "latency_s": 2.22,
+    "cost_usd": 0.000331,
+    "usage": {
+      "input_tokens": 496,
+      "output_tokens": 524,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1946
+    },
+    "stop_reason": "end_turn",
+    "system_sha256": "4cd101d4d7a4fc89dcbc195ebe183a5d913aed652af4a0969a8f91006d965dbe",
+    "text_sha256": "c9ce0f5eca36589c2fbe4633f860767f30ff6d1cdad4f1ab0182b49d81a58ada"
+  }
+}

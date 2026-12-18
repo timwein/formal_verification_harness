@@ -1,0 +1,17 @@
+{
+  "contract_id": "TM-0096",
+  "seed": 20261121,
+  "index": 96,
+  "shape": "time_and_materials",
+  "features": [
+    "co_cap_change",
+    "co_new_role"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": false,
+  "generator_version": "1"
+}

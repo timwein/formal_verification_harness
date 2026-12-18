@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-11-30",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-001",
+        "date": "2025-11-30",
+        "items": [
+          {
+            "id": "P-IT-001",
+            "category": "Milestone",
+            "milestone": "M1",
+            "amount": 23200000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-001",
+        "period": "2025-11",
+        "amount": 23200000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M1"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M2 substantial completion (J1) is Client's decision and none is recorded, so M2 is left out"
+  ]
+}

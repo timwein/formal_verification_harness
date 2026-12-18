@@ -1,0 +1,21 @@
+{
+  "contract_id": "RT-0061",
+  "seed": 20261121,
+  "index": 61,
+  "shape": "retainer",
+  "features": [
+    "billing_arrears",
+    "co_retainer_change",
+    "judgment_discretionary_rollover",
+    "rollover_expiry",
+    "rollover_limited",
+    "true_up_monthly_sum"
+  ],
+  "difficulty": "amended",
+  "planned_difficulty": "amended",
+  "n_change_orders": 1,
+  "library_status": "in_library",
+  "partition": "dev",
+  "has_judgment_clause": true,
+  "generator_version": "1"
+}

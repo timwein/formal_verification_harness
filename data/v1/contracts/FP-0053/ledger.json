@@ -1,0 +1,103 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2025-07-25",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Miscellaneous Adjustment",
+          "component": "deposit",
+          "amount": 3100000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2025-09-10",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 1300000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2025-11-03",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 1450000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2025-12-30",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 2900000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-01-30",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 3650000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2025-09",
+      "amount": 4400000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2025-11",
+      "amount": 1450000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2025-12",
+      "amount": 2900000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-01",
+      "amount": 3650000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    }
+  ]
+}

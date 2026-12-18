@@ -1,0 +1,72 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0059",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Customer Portal Redesign",
+  "agreement_date": "2026-05-14",
+  "start_date": "2026-05-25",
+  "end_date": "2026-12-11",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 20700000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 3150000,
+          "target_date": "2026-07-13"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 3750000,
+          "target_date": "2026-08-04"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 3750000,
+          "target_date": "2026-09-11"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 3150000,
+          "target_date": "2026-10-09"
+        },
+        {
+          "id": "M5",
+          "name": "Hypercare Complete",
+          "amount": 3795000,
+          "target_date": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 3105000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-09-14",
+      "effective_date": "2026-09-16",
+      "ops": [
+        {
+          "op": "remove_milestone",
+          "id": "M5",
+          "wip_fee": 1500000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0086",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Castellan Digital, Inc.",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Professional Services Automation Rollout",
+  "agreement_date": "2026-03-06",
+  "start_date": "2026-03-16",
+  "end_date": "2026-12-04",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 17100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Configuration Complete",
+          "amount": 2700000,
+          "target_date": "2026-04-24"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 3600000,
+          "target_date": "2026-05-18"
+        },
+        {
+          "id": "M3",
+          "name": "System Integration Testing Complete",
+          "amount": 1800000,
+          "target_date": "2026-07-01"
+        },
+        {
+          "id": "M4",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 3600000,
+          "target_date": "2026-08-25"
+        },
+        {
+          "id": "M5",
+          "name": "Production Go-Live",
+          "amount": 3600000,
+          "target_date": "2026-09-25"
+        },
+        {
+          "id": "M6",
+          "name": "Hypercare Complete",
+          "amount": 1800000,
+          "target_date": "2026-11-02"
+        }
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-05-04",
+      "effective_date": "2026-05-11",
+      "ops": [
+        {
+          "op": "add_scope_fixed",
+          "milestone": {
+            "id": "M7",
+            "name": "Mobile Access Enablement",
+            "amount": 3400000,
+            "target_date": "2026-07-13"
+          },
+          "fee_increase": 3400000,
+          "holdback_increase": 0
+        }
+      ]
+    },
+    {
+      "id": "CO-2",
+      "signed_date": "2026-07-27",
+      "effective_date": "2026-08-06",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M4",
+              "target_date": "2026-09-16"
+            },
+            {
+              "id": "M5",
+              "target_date": "2026-10-16"
+            },
+            {
+              "id": "M6",
+              "target_date": "2026-11-24"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

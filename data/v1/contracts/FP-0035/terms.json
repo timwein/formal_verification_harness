@@ -1,0 +1,92 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0035",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Sablewood Analytics, Inc.",
+  "client": "Wexford Hollow University",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2026-02-04",
+  "start_date": "2026-02-09",
+  "end_date": "2026-11-09",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 29700000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 5900000,
+          "target_date": "2026-03-17"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 5900000,
+          "target_date": "2026-05-01"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 4700000,
+          "target_date": "2026-06-23"
+        },
+        {
+          "id": "M4",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 5900000,
+          "target_date": "2026-08-07"
+        },
+        {
+          "id": "M5",
+          "name": "System Integration Testing Complete",
+          "amount": 3550000,
+          "target_date": "2026-09-11"
+        },
+        {
+          "id": "M6",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 2265000,
+          "target_date": "2026-10-05"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 500,
+      "amount": 1485000
+    },
+    {
+      "type": "judgment",
+      "id": "J1",
+      "kind": "substantial_completion",
+      "milestone": "M6"
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-07-17",
+      "effective_date": "2026-07-22",
+      "ops": [
+        {
+          "op": "rebaseline",
+          "milestones": [
+            {
+              "id": "M6",
+              "target_date": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "op": "extend_term",
+          "end_date": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

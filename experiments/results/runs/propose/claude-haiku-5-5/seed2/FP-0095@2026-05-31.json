@@ -1,0 +1,35 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-05-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2026-05-31",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Milestone",
+            "milestone": "M3",
+            "amount": 4300000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2026-05",
+        "amount": 4300000,
+        "source": {
+          "type": "milestone",
+          "milestone": "M3"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "M6 Production Go-Live: substantial completion under judgment J1 is for Client to determine, and no determination is recorded, so M6 is not posted"
+  ]
+}

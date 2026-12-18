@@ -1,0 +1,57 @@
+{
+  "schema": "terms/1",
+  "contract_id": "TM-0041",
+  "shape": "time_and_materials",
+  "currency": "USD",
+  "provider": "Alder & Finch Consulting, LLP",
+  "client": "Marlowe & Tate Retail Group, Inc.",
+  "project_name": "Reporting and Analytics Uplift",
+  "agreement_date": "2025-12-08",
+  "start_date": "2025-12-29",
+  "end_date": "2026-06-08",
+  "clauses": [
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 25000
+        },
+        {
+          "role": "Developer",
+          "rate": 17000
+        },
+        {
+          "role": "Consultant",
+          "rate": 17000
+        },
+        {
+          "role": "Business Analyst",
+          "rate": 16500
+        },
+        {
+          "role": "QA Analyst",
+          "rate": 11500
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 45400000
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-1",
+      "signed_date": "2026-05-04",
+      "effective_date": "2026-05-13",
+      "ops": [
+        {
+          "op": "set_rate",
+          "role": "Engagement Manager",
+          "rate": 31500
+        }
+      ]
+    }
+  ]
+}

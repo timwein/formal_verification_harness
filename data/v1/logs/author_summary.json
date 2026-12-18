@@ -1,0 +1,15 @@
+{
+  "model": "claude-fable-5-2",
+  "selected": [
+    "TM-0010"
+  ],
+  "accepted": [
+    "TM-0010"
+  ],
+  "rejected": [],
+  "skipped": [],
+  "not_run": [],
+  "spent_before_usd": 5.1995,
+  "spent_usd": 5.6941,
+  "fidelity_pass_rate": 1.0
+}

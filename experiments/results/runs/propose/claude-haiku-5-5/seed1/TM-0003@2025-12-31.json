@@ -1,0 +1,132 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2025-12-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0001",
+        "date": "2025-12-31",
+        "items": [
+          {
+            "id": "P-BEI-0001",
+            "category": "Timecard",
+            "timecard": "TC-0002",
+            "work_from": "2025-12-01",
+            "work_to": "2025-12-05",
+            "hours_q": 168,
+            "rate": 24000,
+            "amount": 1008000
+          },
+          {
+            "id": "P-BEI-0002",
+            "category": "Timecard",
+            "timecard": "TC-0003",
+            "work_from": "2025-12-11",
+            "work_to": "2025-12-12",
+            "hours_q": 48,
+            "rate": 28000,
+            "amount": 336000
+          },
+          {
+            "id": "P-BEI-0003",
+            "category": "Timecard",
+            "timecard": "TC-0004",
+            "work_from": "2025-12-08",
+            "work_to": "2025-12-12",
+            "hours_q": 128,
+            "rate": 24000,
+            "amount": 768000
+          },
+          {
+            "id": "P-BEI-0004",
+            "category": "Timecard",
+            "timecard": "TC-0005",
+            "work_from": "2025-12-08",
+            "work_to": "2025-12-12",
+            "hours_q": 154,
+            "rate": 24000,
+            "amount": 924000
+          },
+          {
+            "id": "P-BEI-0005",
+            "category": "Timecard",
+            "timecard": "TC-0007",
+            "work_from": "2025-12-15",
+            "work_to": "2025-12-19",
+            "hours_q": 118,
+            "rate": 24000,
+            "amount": 708000
+          },
+          {
+            "id": "P-BEI-0006",
+            "category": "Timecard",
+            "timecard": "TC-0008",
+            "work_from": "2025-12-15",
+            "work_to": "2025-12-19",
+            "hours_q": 158,
+            "rate": 24000,
+            "amount": 948000
+          },
+          {
+            "id": "P-BEI-0007",
+            "category": "Timecard",
+            "timecard": "TC-0009",
+            "work_from": "2025-12-15",
+            "work_to": "2025-12-19",
+            "hours_q": 82,
+            "rate": 10000,
+            "amount": 205000
+          },
+          {
+            "id": "P-BEI-0008",
+            "category": "Timecard",
+            "timecard": "TC-0010",
+            "work_from": "2025-12-22",
+            "work_to": "2025-12-26",
+            "hours_q": 118,
+            "rate": 28000,
+            "amount": 826000
+          },
+          {
+            "id": "P-BEI-0009",
+            "category": "Timecard",
+            "timecard": "TC-0014",
+            "work_from": "2025-12-29",
+            "work_to": "2025-12-31",
+            "hours_q": 76,
+            "rate": 28000,
+            "amount": 532000
+          },
+          {
+            "id": "P-BEI-0010",
+            "category": "Timecard",
+            "timecard": "TC-0017",
+            "work_from": "2025-12-29",
+            "work_to": "2025-12-31",
+            "hours_q": 52,
+            "rate": 10000,
+            "amount": 130000
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0001",
+        "period": "2025-12",
+        "amount": 6385000,
+        "source": {
+          "type": "timecard",
+          "billing_event": "P-BE-0001"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "TC-0006 (A1, week of 2025-12-15) is Submitted, not Approved; not billed. Bill once approved.",
+    "TC-0015 (A2, week of 2025-12-29) is Submitted, not Approved; not billed. Bill once approved.",
+    "TC-0016 (A3, week of 2025-12-29) is Rejected and non-billable; not billed.",
+    "TC-0014 and TC-0017 run into January; only Dec 29-31 is billed here, and the January portion is left for the January posting."
+  ]
+}

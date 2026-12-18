@@ -1,0 +1,52 @@
+{
+  "schema": "terms/1",
+  "contract_id": "FP-0053",
+  "shape": "fixed_price",
+  "currency": "USD",
+  "provider": "Northlake Consulting Group, LLC",
+  "client": "Stonehaven Energy Cooperative",
+  "project_name": "ERP Financials Migration",
+  "agreement_date": "2025-07-25",
+  "start_date": "2025-08-04",
+  "end_date": "2026-02-13",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 12400000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Solution Design Approval",
+          "amount": 4400000,
+          "target_date": "2025-09-11"
+        },
+        {
+          "id": "M2",
+          "name": "Data Migration Dry Run Complete",
+          "amount": 1450000,
+          "target_date": "2025-10-29"
+        },
+        {
+          "id": "M3",
+          "name": "User Acceptance Testing Sign-off",
+          "amount": 2900000,
+          "target_date": "2025-12-15"
+        },
+        {
+          "id": "M4",
+          "name": "Production Go-Live",
+          "amount": 3650000,
+          "target_date": "2026-01-23"
+        }
+      ]
+    },
+    {
+      "type": "upfront_deposit",
+      "amount": 3100000
+    }
+  ],
+  "change_orders": []
+}

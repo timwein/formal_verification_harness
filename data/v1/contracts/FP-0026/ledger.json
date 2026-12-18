@@ -1,0 +1,112 @@
+{
+  "schema": "ledger/1",
+  "billing_events": [
+    {
+      "id": "BE-0001",
+      "date": "2026-02-24",
+      "items": [
+        {
+          "id": "BEI-0001",
+          "category": "Milestone",
+          "milestone": "M1",
+          "amount": 12450000
+        }
+      ]
+    },
+    {
+      "id": "BE-0002",
+      "date": "2026-05-01",
+      "items": [
+        {
+          "id": "BEI-0002",
+          "category": "Milestone",
+          "milestone": "M2",
+          "amount": 12450000
+        }
+      ]
+    },
+    {
+      "id": "BE-0003",
+      "date": "2026-06-09",
+      "items": [
+        {
+          "id": "BEI-0003",
+          "category": "Milestone",
+          "milestone": "M3",
+          "amount": 16650000
+        }
+      ]
+    },
+    {
+      "id": "BE-0004",
+      "date": "2026-07-08",
+      "items": [
+        {
+          "id": "BEI-0004",
+          "category": "Milestone",
+          "milestone": "M4",
+          "amount": 24950000
+        }
+      ]
+    },
+    {
+      "id": "BE-0005",
+      "date": "2026-09-28",
+      "items": [
+        {
+          "id": "BEI-0005",
+          "category": "Milestone",
+          "milestone": "M5",
+          "amount": 20800000
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "RT-0001",
+      "period": "2026-02",
+      "amount": 12450000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M1"
+      }
+    },
+    {
+      "id": "RT-0002",
+      "period": "2026-05",
+      "amount": 12450000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M2"
+      }
+    },
+    {
+      "id": "RT-0003",
+      "period": "2026-06",
+      "amount": 16650000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M3"
+      }
+    },
+    {
+      "id": "RT-0004",
+      "period": "2026-07",
+      "amount": 24950000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M4"
+      }
+    },
+    {
+      "id": "RT-0005",
+      "period": "2026-09",
+      "amount": 20800000,
+      "source": {
+        "type": "milestone",
+        "milestone": "M5"
+      }
+    }
+  ]
+}

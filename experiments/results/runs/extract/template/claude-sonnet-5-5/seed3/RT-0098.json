@@ -1,0 +1,27 @@
+{
+  "shape": "retainer",
+  "provider": "Ironbridge Professional Services, LLC",
+  "client": "Larkspur Medical Devices, Inc.",
+  "project_name": "Revenue Operations Advisory",
+  "agreement_date": "2026-03-02",
+  "start_date": "2026-04-01",
+  "end_date": "2027-03-31",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 680000,
+      "included_hours_q": 120,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "none"
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 26500
+    }
+  ],
+  "change_orders": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "terms/1",
+  "contract_id": "RT-0007",
+  "shape": "retainer",
+  "currency": "USD",
+  "provider": "Halcyon Wharf Partners, LLC",
+  "client": "Tidewater Plains Credit Union",
+  "project_name": "Managed Analytics Support",
+  "agreement_date": "2025-12-05",
+  "start_date": "2026-01-01",
+  "end_date": "2026-06-30",
+  "clauses": [
+    {
+      "type": "retainer",
+      "monthly_fee": 1680000,
+      "included_hours_q": 320,
+      "billing_timing": "arrears"
+    },
+    {
+      "type": "rollover",
+      "mode": "limited",
+      "expires_at_quarter_end": false,
+      "limit_hours_q": 160
+    },
+    {
+      "type": "true_up",
+      "basis": "monthly_sum",
+      "overage_rate": 25000
+    }
+  ],
+  "change_orders": []
+}

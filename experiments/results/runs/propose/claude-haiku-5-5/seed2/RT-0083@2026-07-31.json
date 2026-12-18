@@ -1,0 +1,37 @@
+{
+  "schema": "action/1",
+  "type": "billing_schedule",
+  "as_of": "2026-07-31",
+  "post": {
+    "billing_events": [
+      {
+        "id": "P-BE-0010",
+        "date": "2026-07-01",
+        "items": [
+          {
+            "id": "P-BEI-0010",
+            "category": "Miscellaneous Adjustment",
+            "component": "retainer_fee",
+            "amount": 410000,
+            "month": "2026-07"
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "id": "P-RT-0010",
+        "period": "2026-07",
+        "amount": 410000,
+        "source": {
+          "type": "retainer_fee",
+          "month": "2026-07"
+        }
+      }
+    ]
+  },
+  "needs_person": [
+    "Timecards TC-0015 (Feb 9-15) and TC-0018 (Mar 2-8) are Submitted, not Approved, and are excluded from usage. If they are approved, Q2 (Feb-Apr) would show about 14 quarter-hours of overage ($752.50), which was due on 2026-04-30 and is not in the ledger. A person should decide how to post that retroactive true-up.",
+    "The Q2 true-up (due 2026-04-30) is not in the ledger. Based on approved timecards, Q2 overage is zero, so nothing is posted."
+  ]
+}

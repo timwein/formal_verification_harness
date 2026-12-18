@@ -1,0 +1,76 @@
+{
+  "schema": "terms/1",
+  "contract_id": "HY-0064",
+  "shape": "hybrid",
+  "currency": "USD",
+  "provider": "Tessera Systems Integration, LLC",
+  "client": "Wexford Hollow University",
+  "project_name": "Finance Transformation Program",
+  "agreement_date": "2026-01-26",
+  "start_date": "2026-02-02",
+  "end_date": "2026-09-28",
+  "clauses": [
+    {
+      "type": "fixed_fee",
+      "total": 23100000
+    },
+    {
+      "type": "milestones",
+      "items": [
+        {
+          "id": "M1",
+          "name": "Discovery and Requirements Sign-off",
+          "amount": 4550000,
+          "target_date": "2026-03-12"
+        },
+        {
+          "id": "M2",
+          "name": "Solution Design Approval",
+          "amount": 7550000,
+          "target_date": "2026-04-16"
+        },
+        {
+          "id": "M3",
+          "name": "Configuration Complete",
+          "amount": 7535000,
+          "target_date": "2026-06-09"
+        }
+      ]
+    },
+    {
+      "type": "holdback",
+      "percent_bp": 1500,
+      "amount": 3465000
+    },
+    {
+      "type": "rate_card",
+      "rates": [
+        {
+          "role": "Solution Architect",
+          "rate": 29000
+        },
+        {
+          "role": "Engagement Manager",
+          "rate": 25500
+        },
+        {
+          "role": "Senior Consultant",
+          "rate": 22000
+        },
+        {
+          "role": "Project Coordinator",
+          "rate": 13000
+        }
+      ]
+    },
+    {
+      "type": "billing_cap",
+      "amount": 18000000
+    },
+    {
+      "type": "tm_phase",
+      "start_date": "2026-06-29"
+    }
+  ],
+  "change_orders": []
+}

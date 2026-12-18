@@ -1,0 +1,161 @@
+{
+  "python": "3.13.18",
+  "z3": "5.4.1",
+  "libraries": {
+    "brief": {
+      "name": "brief",
+      "level": "brief",
+      "version": "0.2",
+      "modules": [
+        "fixed_price",
+        "time_and_materials",
+        "retainer"
+      ],
+      "fingerprint": "885fc4b0a6753a2380b0a8969a9591e4d38f0df8c1e128aa0fe4442aa4c38782"
+    },
+    "curated": {
+      "name": "curated",
+      "level": "curated",
+      "version": "0.2",
+      "modules": [
+        "fixed_price",
+        "time_and_materials",
+        "retainer"
+      ],
+      "fingerprint": "885fc4b0a6753a2380b0a8969a9591e4d38f0df8c1e128aa0fe4442aa4c38782"
+    },
+    "exact": {
+      "name": "exact",
+      "level": "exact",
+      "version": "0.2",
+      "modules": [
+        "fixed_price",
+        "time_and_materials",
+        "retainer"
+      ],
+      "fingerprint": "02418cf224352a49709f7951960053f1ae4b946f79ea450e2b936b233f498ad5"
+    }
+  },
+  "dataset_sha256": "34dd5d9205b07ce1a983c2f3cb35a54f1f186f656472f2f8317228e9306c48c2",
+  "simulator_tests": {
+    "exit_code": 0,
+    "summary": "27 passed, 0 failed"
+  },
+  "hand_built_gate_cases": {
+    "exit_code": 0,
+    "summary": "42 passed, 0 failed  (prover: Z3 5.4.1)"
+  },
+  "contract_reader": {
+    "exit_code": 0,
+    "summary": "11 passed, 0 failed"
+  },
+  "ledger_differential": {
+    "brief": {
+      "contracts": 120,
+      "reference_actions": 946,
+      "by_library_status": {
+        "held_out_variation": {
+          "UNKNOWN:uncovered": 252,
+          "PASS": 2
+        },
+        "held_out_shape": {
+          "UNKNOWN:uncovered": 139
+        },
+        "in_library": {
+          "PASS": 549,
+          "UNKNOWN:judgment": 4
+        }
+      },
+      "disagreements": 0,
+      "seconds": 8.9
+    },
+    "curated": {
+      "contracts": 120,
+      "reference_actions": 946,
+      "by_library_status": {
+        "held_out_variation": {
+          "UNKNOWN:uncovered": 252,
+          "PASS": 2
+        },
+        "held_out_shape": {
+          "UNKNOWN:uncovered": 139
+        },
+        "in_library": {
+          "PASS": 549,
+          "UNKNOWN:judgment": 4
+        }
+      },
+      "disagreements": 0,
+      "seconds": 11.1
+    },
+    "exact": {
+      "contracts": 120,
+      "reference_actions": 946,
+      "by_library_status": {
+        "held_out_variation": {
+          "UNKNOWN:uncovered": 252,
+          "PASS": 2
+        },
+        "held_out_shape": {
+          "UNKNOWN:uncovered": 139
+        },
+        "in_library": {
+          "PASS": 549,
+          "UNKNOWN:judgment": 4
+        }
+      },
+      "disagreements": 0,
+      "seconds": 14.7
+    }
+  },
+  "forward_differential": {
+    "curated": {
+      "tally": {
+        "tm plan: gate FAIL / simulator strands hours": 54,
+        "fp safe schedule: PASS": 116,
+        "fp date-based revenue: FAIL": 116,
+        "fp change request: PASS": 28,
+        "tm plan: gate PASS / simulator bills everything": 22
+      },
+      "disagreements": 0,
+      "seconds": 100.2
+    },
+    "exact": {
+      "tally": {
+        "tm plan: gate FAIL / simulator strands hours": 54,
+        "fp safe schedule: PASS": 116,
+        "fp date-based revenue: FAIL": 116,
+        "fp change request: PASS": 28,
+        "tm plan: gate PASS / simulator bills everything": 22
+      },
+      "disagreements": 0,
+      "seconds": 105.7
+    }
+  },
+  "planted_errors": {
+    "brief": {
+      "wrong": 308,
+      "blocked": 211,
+      "routed_to_human": 2,
+      "missed": 95,
+      "controls": 40,
+      "controls_wrongly_blocked": 0
+    },
+    "curated": {
+      "wrong": 308,
+      "blocked": 266,
+      "routed_to_human": 2,
+      "missed": 40,
+      "controls": 40,
+      "controls_wrongly_blocked": 0
+    },
+    "exact": {
+      "wrong": 308,
+      "blocked": 300,
+      "routed_to_human": 2,
+      "missed": 6,
+      "controls": 40,
+      "controls_wrongly_blocked": 0
+    }
+  }
+}
